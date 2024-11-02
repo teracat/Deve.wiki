@@ -1,5 +1,3 @@
-# Home
-
 Welcome to the **Deve** project Wiki. This project is a **template for .NET developers** that provides a structure to start new projects. The main goals of the project are to facilitate the creation of new projects and promote best development practices.
 
 It is designed to be flexible and adaptable, allowing you to change data access strategies without needing to overhaul the entire project.
