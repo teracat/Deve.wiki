@@ -28,3 +28,7 @@
    dotnet new deve -n YourNewProjectName
 
 6. In the folder YourNewProjectName you will have the newly created project
+
+
+**Note:** Don't use punctuation marks in the name, it will also be used as the namespace.
+
