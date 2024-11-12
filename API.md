@@ -6,9 +6,9 @@ You can use the following credentials to test the APIs:
 
 ## Projects
 
-* Common.Api: Contains the Program implementation and Controllers used in both Internal and External. The Middlewares, Filters, Authentication and more are defined in this project and are shared between Internal and External. If you need to differentiate them in some way, you can add a new argument to Program.Main.
-* External.Api: Contains Controllers used only for External projects (third parties).
-* Internal.Api: Contains Controllers used only for Internal projects.
+* **Common.Api**: Contains the Program implementation and Controllers used in both Internal and External. The Middlewares, Filters, Authentication and more are defined in this project and are shared between Internal and External. If you need to differentiate them in some way, you can add a new argument to Program.Main.
+* **External.Api**: Contains Controllers used only for External projects (third parties).
+* **Internal.Api**: Contains Controllers used only for Internal projects.
 
 ## Authentication
 
@@ -29,9 +29,26 @@ The class _DefaultAuthenticationHandler_ in _Common.Api_ project (folder _Auth_)
 
 ## Use cases
 
-* Methods used in both Internal and External: create the Controller in the _Common.Api\Controllers_ folder. Check the _ControllerAuth_ for an example.
-* Methods only for External access: create the Controller in the _External\Api\Controllers_ folder. Check existing classes there.
-* Methods only for Internal access: create the Controller in the _Internal\Api\Controllers_ project. Check existing classes there.
-* Methods to get some data: check the controllers in _External\Api\Controllers_ folder. You can also check the Controller _ControllerStats_ in _Internal\Api\Controllers_.
-* Methods to get, add, update and delete some data: check the controllers in _Internal\Api\Controllers_ folder.
-* Methods to get, add, update and delete some data with some extra method: check the controller _ControllerClient_ in _Internal\Api\Controllers_.
+**Methods used in both Internal and External**
+
+Create the Controller in the _Common.Api\Controllers_ folder. Check the _ControllerAuth_ for an example.
+
+**Methods only for External access**
+
+Create the Controller in the _External\Api\Controllers_ folder. Check existing classes there.
+
+**Methods only for Internal access**
+
+Create the Controller in the _Internal\Api\Controllers_ project. Check existing classes there.
+
+**Methods to get some data**
+
+Check the controllers in _External\Api\Controllers_ folder. You can also check the Controller _ControllerStats_ in _Internal\Api\Controllers_.
+
+**Methods to get, add, update and delete some data**
+
+Check the controllers in _Internal\Api\Controllers_ folder.
+
+**Methods to get, add, update and delete some data with some extra method**
+
+Check the controller _ControllerClient_ in _Internal\Api\Controllers_.
