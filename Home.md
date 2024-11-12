@@ -37,13 +37,13 @@ The following projects have two implementations: Internal & External.
 
 If you plan to use the project for internal use and give access to external parties with restricted functionalities, then you can separate the definitions using both projects.
 
-If you will use it only for internal use, then use only the Internal project but keep the structure; you might need to add the external projects in the future.
+If you will use it only for internal use, then use only the Internal projects but keep the structure; you might need to add the external projects in the future.
 
 ## Client: Embedded vs Sdk
 
 Embedded Clients do not use the SDK; instead, they include the Core in the project so you can deploy an application that does not need an API to be used. This could be an application that accesses a Database which is in the same computer or network.
 
-Sdk Clients use the SDK project, which means that the Api will have to be deployed. It is up to you where the Api is deployed. This is useful if you plan to deploy the Api project to the cloud.
+Sdk Clients use the SDK project, which means that the API will have to be published. It is up to you where the API is published. This is useful if you plan to publish the API project to the cloud.
 
 In the Client applications, you should use the IData interface as the connector to the data. This way, you can change your application from Embedded to Sdk, or vice versa, just by changing the referenced project and the class used as the IData implementation. Just take into account to pick the IData from the Internal/Common project for internal projects.
 
@@ -52,4 +52,4 @@ In the Client applications, you should use the IData interface as the connector 
 - Clients
 - Internal/Api
 - External/Api
-- External/Sdk (Internal will be used directly in your internal clients, it doesn't need to be deployed)
+- External/Sdk (Internal will be used directly in your internal clients, it doesn't need to be published)
