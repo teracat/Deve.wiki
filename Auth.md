@@ -24,3 +24,11 @@ Inherits from [Common\Authenticate\IAuthentication](https://github.com/teracat/D
 - [Auth\Permission\PermissionType](https://github.com/teracat/Deve/blob/main/Auth/Permission/PermissionType.cs): defines the type of action the user is trying to perform.
 - [Auth\Permission\PermissionDataType](https://github.com/teracat/Deve/blob/main/Auth/Permission/PermissionDataType.cs): defines the type of data the user is trying to perform the action on.
 - [Auth\Permission\PermissionResult](https://github.com/teracat/Deve/blob/main/Auth/Permission/PermissionResult.cs): defines the result of the permission check.
+
+Check the implementation of the _IsGranted_ method in [Auth\AuthMain](https://github.com/teracat/Deve/blob/2070b100a57b6d5248d030c43f65f9cdefe1c733/Auth/AuthMain.cs#L76).
+
+In the sample implementation:
+
+- Users, Clients & Stats: only Admins can perform any action on these types of data. 
+- ClientBasic: can be accessed only by authenticated users.
+- City, State & Country: anyone (authenticated and unauthenticated) can Get the data from these types of data but only Admins can Add, Update and Delete them.
