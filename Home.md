@@ -45,7 +45,7 @@ Embedded Clients do not use the SDK; instead, they include the Core in the proje
 
 Sdk Clients use the SDK project, which means that the API will have to be published. It is up to you where the API is published. This is useful if you plan to publish the API project to the cloud.
 
-In the Client applications, you should use the IData interface as the connector to the data. This way, you can change your application from Embedded to Sdk, or vice versa, just by changing the referenced project and the class used as the IData implementation. Just take into account to pick the IData from the Internal/Common project for internal projects.
+In the Client applications, you should use the IData interface as the connector to the data. This way, you can change your application from Embedded to Sdk, or vice versa, just by changing the referenced project and the class used as the IData implementation. Just take into account to pick the [IData](https://github.com/teracat/Deve/blob/main/Internal/Common/Data/IData.cs) from the Internal/Common project for internal projects.
 
 ## Publishable Projects
 
