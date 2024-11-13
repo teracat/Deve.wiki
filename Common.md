@@ -29,6 +29,17 @@ It also includes the different results that the projects can return in every met
 
 The enum [ResultErrorType](https://github.com/teracat/Deve/blob/main/Common/Model/Result/ResultErrorType.cs) contains the different error types the method executions can contain. If you add a new type, you should also all it to the [Resources](https://github.com/teracat/Deve/tree/main/Common/Resources) so it can return the error message depending on the request language.
 
+## [Criteria](https://github.com/teracat/Deve/tree/main/Common/Criteria)
+
+Classes to define the filters to apply when a Get method is invoked. In the Common you add the Criteria used in both External and Internal projects.
+
+You can see a sample in [Common\Criteria\CriteriaClientBasic](https://github.com/teracat/Deve/blob/main/Common/Criteria/CriteriaClientBasic.cs).
+
+## [Localize](https://github.com/teracat/Deve/tree/main/Common/Localize)
+
+[ErrorLocalize](https://github.com/teracat/Deve/blob/main/Common/Localize/ErrorLocalize.cs) is used to return the error description for a [ResultErrorType](https://github.com/teracat/Deve/blob/main/Common/Model/Result/ResultErrorType.cs) in the preferred language using the [ErrorTypesResource](https://github.com/teracat/Deve/blob/main/Common/Resources/ErrorTypesResource.resx).
+
+
 ## [Log](https://github.com/teracat/Deve/tree/main/Common/Log)
 
 The Log class allows to generate logs in any project, you just need to add the Providers you want to use.
