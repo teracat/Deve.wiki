@@ -1,6 +1,6 @@
 Contains the logic implementation. All calls received by API projects are forwarded to the Core.
 
-# [CoreMain](https://github.com/teracat/Deve/blob/main/Core/CoreMain.cs)
+## [CoreMain](https://github.com/teracat/Deve/blob/main/Core/CoreMain.cs)
 
 It implements the [ICore](https://github.com/teracat/Deve/blob/main/Core/ICore.cs) which inherits from [Internal.IData](https://github.com/teracat/Deve/blob/main/Internal/Common/Data/IData.cs).
 
