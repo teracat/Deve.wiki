@@ -23,3 +23,36 @@ Implements the [Internal\Common\Data\IDataAll](https://github.com/teracat/Deve/b
 Check the [CoreCountry](https://github.com/teracat/Deve/blob/main/Core/CoreCountry.cs) to see a sample.
 
 The External API project will use it as IDataGet, but the Internal API project will use as IDataAll.
+
+## [Shield](https://github.com/teracat/Deve/tree/main/Core/Shield)
+
+It's used to protect the Login and RefreshToken methods from being used and unlimited number of times.
+
+Check the [CoreAuth](https://github.com/teracat/Deve/blob/main/Core/CoreAuth.cs) to see how it works:
+
+`var resShield = await Core.Shield.Protect(Core.Options);`
+
+This call will check if the origin has been locked and, if not, will check if the maximum number of attempts has been achieved to lock it.
+
+`await Core.Shield.SetAttemptResult(res.Success, Core.Options);`
+
+This will inform the Shield if the call succeded or not to count the attempts. If it succeeded, the number of attempts is reset.
+
+### [ShieldMain](https://github.com/teracat/Deve/blob/main/Core/Shield/ShieldMain.cs)
+
+Class that implements the protection of a method call to a maximum number of attempts.
+
+### [ShieldConfig](https://github.com/teracat/Deve/blob/main/Core/Shield/ShieldConfig.cs)
+
+Here you can change the configuration for a specific method. See the following class to know what can be configured.
+
+### [ShieldItemConfig](https://github.com/teracat/Deve/blob/main/Core/Shield/ShieldItemConfig.cs)
+
+It defines the default configuration for a protected item.
+
+- MaxInvalidAttempts (default 5): Maximum number of invalid attempts.
+- LockSeconds (default 300): seconds to wait to unlock when a call is locked.
+- MaxAttemptsLockType (default Origin): What to lock if max invalid attempts is reached. It uses the enum [ShieldMaxAttemptsLockType](https://github.com/teracat/Deve/blob/main/Core/Shield/ShieldMaxAttemptsLockType.cs) which defines:
+  - OnlyMethod: only the called method will be locked.
+  - Origin: will lock all the protected methods from the same origin.
+
