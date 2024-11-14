@@ -32,3 +32,9 @@ In the sample implementation:
 - Users, Clients & Stats: only Admins can perform any action on these types of data. 
 - ClientBasic: can be accessed only by authenticated users.
 - City, State & Country: anyone (authenticated and unauthenticated) can Get the data from these types of data but only Admins can Add, Update and Delete them.
+
+The Core uses this method to verify if the caller is granted to call that method.
+
+You can see a sample in the Add method of [CoreBaseAll](https://github.com/teracat/Deve/blob/main/Core/CoreBaseAll.cs). This is the base class of, for example, [CoreClient](https://github.com/teracat/Deve/blob/main/Core/CoreClient.cs).
+
+More information about how the Core works in the [Core Wiki](https://github.com/teracat/Deve/wiki/Core).
