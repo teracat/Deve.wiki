@@ -12,6 +12,24 @@ This user has the Admin role.
 * **External.Api**: Contains Controllers used only for External projects (third parties).
 * **Internal.Api**: Contains Controllers used only for Internal projects.
 
+## Core
+
+All calls received by API projects are forwarded to the Core.
+
+In the [ControllerBaseDeve](https://github.com/teracat/Deve/blob/main/Common.Api/Controllers/ControllerBaseDeve.cs) you can see how an instance of the [ICore](https://github.com/teracat/Deve/blob/main/Core/ICore.cs) is created by calling the [CoreFactory.Get](https://github.com/teracat/Deve/blob/d11c9ebdce35215a19cbb95e8ffdfbf986339b90/Core/CoreFactory.cs#L9) method. In your project, this class will be named ControllerBaseXXX where XXX is the name of your project.
+
+In the API projects the Core instance will not be shared by every call so it can contain different options and different user information that is performing the call.
+
+All the controllers inherits from this class or from another class that inherits from it, so the Core property is available in all the Controllers. You can see a sample using it in any of the Controllers (for example [Internal\Api\Controllers\ControllerCity](https://github.com/teracat/Deve/blob/main/Internal/Api/Controllers/ControllerCity.cs))
+
+## User
+
+The information of the user making the call is obtained using the [Common.Api\Auth\DefaultAuthenticationHandler](https://github.com/teracat/Deve/blob/main/Common.Api/Auth/DefaultAuthenticationHandler.cs) and then in the [Common.Api\Controllers\ControllerBaseAuth](https://github.com/teracat/Deve/blob/main/Common.Api/Controllers/ControllerBaseAuth.cs) the instance that the Core needs is created.
+
+This way, the Core uses an instance for every call which contains information about the user who made the call.
+
+The Core is responsible to check the permissions (using the Auth project, check the [Auth Wiki](https://github.com/teracat/Deve/wiki/Auth#permissions)) in every method to decide if an anonymous user can make that call or if the authenticated user is granted to call it.
+
 ## RateLimiter
 
 In the [Common.Api\Program](https://github.com/teracat/Deve/blob/main/Common.Api/Program.cs), the _RateLimiter_ is added as a service to limit the access to the APIs to avoid brute force attacks.
