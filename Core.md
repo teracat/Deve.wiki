@@ -26,21 +26,35 @@ The External API project will use it as IDataGet, but the Internal API project w
 
 ## [Shield](https://github.com/teracat/Deve/tree/main/Core/Shield)
 
-It's used to protect the Login and RefreshToken methods from being used and unlimited number of times.
-
-Check the [CoreAuth](https://github.com/teracat/Deve/blob/main/Core/CoreAuth.cs) to see how it works:
-
-`var resShield = await Core.Shield.Protect(Core.Options);`
-
-This call will check if the origin has been locked and, if not, will check if the maximum number of attempts has been achieved to lock it.
-
-`await Core.Shield.SetAttemptResult(res.Success, Core.Options);`
-
-This will inform the Shield if the call succeded or not to count the attempts. If it succeeded, the number of attempts is reset.
+It's used to protect the Login and RefreshToken methods from being used an unlimited number of times.
 
 ### [ShieldMain](https://github.com/teracat/Deve/blob/main/Core/Shield/ShieldMain.cs)
 
 Class that implements the protection of a method call to a maximum number of attempts.
+
+It keeps in memory information about the protected calls made from an origin identified by the OriginId in the [DataOptions](https://github.com/teracat/Deve/blob/main/Common/Data/DataOptions.cs). This in memory information is removed after some time using a Timer.
+
+Check the [CoreAuth](https://github.com/teracat/Deve/blob/main/Core/CoreAuth.cs) to see a sample:
+
+`var resShield = await Core.Shield.Protect(Core.Options);`
+
+This call will check if the origin has been locked. It will also check if only the calling method has been locked for that origin.
+
+If it is locked, it will check if the lock time has passed to unlock it.
+
+`await Core.Shield.SetAttemptResult(res.Success, Core.Options);`
+
+This will inform the Shield if the call succeeded or not.
+
+If it didn't succeed, it will increase the number of attempts and will check if the maximum number of attempts has been reached to lock it.
+
+If it succeeded, the number of attempts is reset to 0.
+
+Both methods, Protect and SetAttemptResult, can receive the category and method as arguments, but if not specified the calling class name will be used as the category and the calling method name will be used as the method.
+
+For example, the Login method in CoreAuth don't pass a value to these arguments, so the methods will use "CoreAuth" as the category and "Login" as the method.
+
+For the category argument, the [CallerFilePath] is used, but it will use the full path of the file which made the call, that's why the method BuildConfigKey checks if the category is a fully qualified path and, if so, gets the filename without extension.
 
 ### [ShieldConfig](https://github.com/teracat/Deve/blob/main/Core/Shield/ShieldConfig.cs)
 
@@ -56,3 +70,12 @@ It defines the default configuration for a protected item.
   - OnlyMethod: only the called method will be locked.
   - Origin: will lock all the protected methods from the same origin.
 
+## [DataSourceWrappers](https://github.com/teracat/Deve/tree/main/Core/DataSourceWrappers)
+
+They are used to convert from the class used in the Api and Core projects to the class used in the DataSource project.
+
+For example, the [DataSourceWrapperUser](https://github.com/teracat/Deve/blob/main/Core/DataSourceWrappers/DataSourceWrapperUser.cs) is used in the class [CoreUser](https://github.com/teracat/Deve/blob/main/Core/CoreUser.cs) to process the requests received in the Core, which uses the class [UserPlainPassword](https://github.com/teracat/Deve/blob/main/Internal/Common/Model/UserPlainPassword.cs), and converts it to/from the class used by the [DataSourceUser](https://github.com/teracat/Deve/blob/main/DataSource/DataSourceUser.cs).
+
+The class UserPlainPassword will be used as the class to add or update a User and it will contain the plain password. The DataSourceWrapperUser will convert that plain password received to the password hash that will be stored and that uses the [DataSourceUser](https://github.com/teracat/Deve/blob/main/DataSource/DataSourceUser.cs).
+
+To achieve this, both UserPlainPassword and User inherits from [UserBase](https://github.com/teracat/Deve/blob/main/Internal/Common/Model/UserBase.cs) which contains all the fields of a user but the password.
