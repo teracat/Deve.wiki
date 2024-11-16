@@ -1,3 +1,5 @@
+Library used by the Clients to communicate with the Api.
+
 ## [Common](https://github.com/teracat/Deve/tree/main/Common.Sdk)
 
 Project where common definitions are created for both Internal and External projects.
