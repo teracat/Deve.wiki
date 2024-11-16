@@ -56,7 +56,7 @@ Used to see the requests sent and the responses received in the calls to the API
 
 
 
-## [External SDK](https://github.com/teracat/Deve/tree/main/External/Sdk)
+## [External Sdk](https://github.com/teracat/Deve/tree/main/External/Sdk)
 
 SDK to be used by External projects.
 
@@ -85,7 +85,7 @@ ISdk implementation and main class used to access the External API.
 It contains a property to get the Url that will be used for every environment.
 
 
-## [Internal SDK](https://github.com/teracat/Deve/tree/main/Internal/Sdk)
+## [Internal Sdk](https://github.com/teracat/Deve/tree/main/Internal/Sdk)
 
 SDK to be used by Internal projects.
 
