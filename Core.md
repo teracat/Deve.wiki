@@ -99,7 +99,7 @@ The class UserPlainPassword will be used as the class to add or update a User an
 
 To achieve this, both UserPlainPassword and User inherits from [UserBase](https://github.com/teracat/Deve/blob/main/Internal/Common/Model/UserBase.cs) which contains all the fields of a user but the password.
 
-##Use cases
+## Use cases
 
 **You just need to access some data**
 
@@ -112,3 +112,15 @@ You can see a sample in [CoreClientBasic](https://github.com/teracat/Deve/blob/m
 Inherit from [CoreBaseAll](https://github.com/teracat/Deve/blob/main/Core/CoreBaseAll.cs).
 
 You can see a sample in [CoreCountry](https://github.com/teracat/Deve/blob/main/Core/CoreCountry.cs).
+
+**You need to get, add, update, delete and some additional method**
+
+Inherit from [CoreBaseAll](https://github.com/teracat/Deve/blob/main/Core/CoreBaseAll.cs) and implement some custom interface defined in Internal/Common/Data.
+
+You can see a sample in [CoreClient](https://github.com/teracat/Deve/blob/main/Core/CoreClient.cs).
+
+**You need to return some data which doesn't come from the DataSource**
+
+Inherit from [CoreBase](https://github.com/teracat/Deve/blob/main/Core/CoreBase.cs), create your own interface in Internal\Common\Data and implement it.
+
+You can see a sample in [CoreStats](https://github.com/teracat/Deve/blob/main/Core/CoreStats.cs) where the method _GetClientStatus_ gets the the clients and calculate some statistics which are returned using the class [ClientStats](https://github.com/teracat/Deve/blob/main/Internal/Common/Model/ClientStats.cs) defined in Internal\Common\Model.
