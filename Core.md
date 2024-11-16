@@ -1,5 +1,14 @@
 Contains the logic implementation. All calls received by API projects are forwarded to the Core.
 
+## Shared vs not Shared
+
+The Core instance can be shared or not (check the method Get in [CoreFactory](https://github.com/teracat/Deve/blob/main/Core/CoreFactory.cs)).
+
+- Shared (default): all requests will use the same [CoreMain](https://github.com/teracat/Deve/blob/main/Core/CoreMain.cs) instance. This is used by the Embedded Client (see [Internal\Client\Embedded.Console\Program](https://github.com/teracat/Deve/blob/main/Internal/Client/Embedded.Console/Program.cs)).
+- Not shared: all requests will use its own implementation of the CoreMain instance. This is used by the APIs projects so every call is treated with its own [DataOptions](https://github.com/teracat/Deve/blob/main/Common/Data/DataOptions.cs). The APIs call [CoreFactory.Get](https://github.com/teracat/Deve/blob/main/Core/CoreFactory.cs) with false in the _sharedInstance_ argument so a shared instance is not used.
+
+When the Shared is used, the [CoreAuth](https://github.com/teracat/Deve/blob/main/Core/CoreAuth.cs) will set the User property of the Core when a Login succeeded. This is done so the following calls are authenticated.
+
 ## [CoreMain](https://github.com/teracat/Deve/blob/main/Core/CoreMain.cs)
 
 It implements the [ICore](https://github.com/teracat/Deve/blob/main/Core/ICore.cs) which inherits from [Internal.IData](https://github.com/teracat/Deve/blob/main/Internal/Common/Data/IData.cs).
@@ -14,11 +23,21 @@ The ICore interface is used by Api projects to pass the requests to the Core pro
 
 Implements the [External\Common\Data\IDataGet](https://github.com/teracat/Deve/blob/main/External/Common/Data/IDataGet.cs) to only get data of any type. That interface is defined in the External project, but it can also be used in the Internal projects (Internal\Common references the External\Common).
 
+Classes that inherit from it must define the following properties:
+
+- DataGet: access to the IDataSource property which implements the access to that data.
+- DataType: which data type use to check the permissions on the data.
+
 Check the [CoreClientBasic](https://github.com/teracat/Deve/blob/main/Core/CoreClientBasic.cs) to see a sample. This is used only by the External Api project.
 
 ## [CoreBaseAll](https://github.com/teracat/Deve/blob/main/Core/CoreBaseAll.cs)
 
 Implements the [Internal\Common\Data\IDataAll](https://github.com/teracat/Deve/blob/main/Internal/Common/Data/IDataAll.cs) which inherits from [External\Common\Data\IDataGet](https://github.com/teracat/Deve/blob/main/External/Common/Data/IDataGet.cs) so it can get data but it can also add, update and delete the data.
+
+Classes that inherit from it must define the same properties defined for CoreBaseGet and also the following methods:
+
+- CheckRequired: check that the required fields to add or update that data are not missing in the object that is being added or updated. For example, the [CoreCountry](https://github.com/teracat/Deve/blob/main/Core/CoreCountry.cs) checks that the Name and IsoCode fields are not null or empty.
+- CheckDuplicated: check that the data that is being added or updated doesn't contain some property that's already used in another data of the same type. For example, the [CoreUser](https://github.com/teracat/Deve/blob/main/Core/CoreUser.cs) checks that the Username is not duplicated.
 
 Check the [CoreCountry](https://github.com/teracat/Deve/blob/main/Core/CoreCountry.cs) to see a sample.
 
@@ -79,3 +98,17 @@ For example, the [DataSourceWrapperUser](https://github.com/teracat/Deve/blob/ma
 The class UserPlainPassword will be used as the class to add or update a User and it will contain the plain password. The DataSourceWrapperUser will convert that plain password received to the password hash that will be stored and that uses the [DataSourceUser](https://github.com/teracat/Deve/blob/main/DataSource/DataSourceUser.cs).
 
 To achieve this, both UserPlainPassword and User inherits from [UserBase](https://github.com/teracat/Deve/blob/main/Internal/Common/Model/UserBase.cs) which contains all the fields of a user but the password.
+
+##Use cases
+
+**You just need to access some data**
+
+Inherit from [CoreBaseGet](https://github.com/teracat/Deve/blob/main/Core/CoreBaseGet.cs).
+
+You can see a sample in [CoreClientBasic](https://github.com/teracat/Deve/blob/main/Core/CoreClientBasic.cs).
+
+**You need to access the data but also to be able to add, update and delete**
+
+Inherit from [CoreBaseAll](https://github.com/teracat/Deve/blob/main/Core/CoreBaseAll.cs).
+
+You can see a sample in [CoreCountry](https://github.com/teracat/Deve/blob/main/Core/CoreCountry.cs).
