@@ -23,6 +23,12 @@ The ICore interface is used by Api projects to pass the requests to the Core pro
 
 Implements the [External\Common\Data\IDataGet](https://github.com/teracat/Deve/blob/main/External/Common/Data/IDataGet.cs) to only get data of any type. That interface is defined in the External project, but it can also be used in the Internal projects (Internal\Common references the External\Common).
 
+It needs the following types:
+
+- ModelList: class that will be returned in the Get list method. 
+- Model: class returned in the Get by id.
+- Criteria: class that contains the filters to apply in the Get list method. Criteria is applied in the DataSource layer for better performance.
+
 Classes that inherit from it must define the following properties:
 
 - DataGet: access to the IDataSource property which implements the access to that data.
@@ -33,6 +39,12 @@ Check the [CoreClientBasic](https://github.com/teracat/Deve/blob/main/Core/CoreC
 ## [CoreBaseAll](https://github.com/teracat/Deve/blob/main/Core/CoreBaseAll.cs)
 
 Implements the [Internal\Common\Data\IDataAll](https://github.com/teracat/Deve/blob/main/Internal/Common/Data/IDataAll.cs) which inherits from [External\Common\Data\IDataGet](https://github.com/teracat/Deve/blob/main/External/Common/Data/IDataGet.cs) so it can get data but it can also add, update and delete the data.
+
+It needs the following types:
+
+- ModelList: class that will be returned in the Get list method. 
+- Model: class returned in the Get by id and in the Add/Update methods.
+- Criteria: class that contains the filters to apply in the Get list method. Criteria is applied in the DataSource layer for better performance.
 
 Classes that inherit from it must define the same properties defined for CoreBaseGet and also the following methods:
 
