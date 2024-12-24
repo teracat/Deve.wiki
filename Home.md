@@ -16,6 +16,7 @@ It is designed to be flexible and adaptable, allowing you to change data access 
 ## Project Structure
 
 - **/Auth**: Contains definitions used to authenticate the user, to generate and validate tokens and to check permissions.
+- **/Client**: Presentation layer (application of any type: Console, Service, MAUI, WPF, Web, etc.).
 - **/Common**: Contains definitions used in the other projects and useful methods that can be used in any project.
 - **/Common.Api**: Contains common definitions used in the Api projects.
 - **/Common.Sdk**: Contains common definitions used in the Sdk projects.
@@ -31,7 +32,6 @@ It is designed to be flexible and adaptable, allowing you to change data access 
 The following projects have two implementations: Internal & External.
 
 - **Api**: Allow communication to the Core from another machine or application.
-- **Client**: Presentation layer (application of any type: Console, Service, MAUI, WPF, Web, etc.).
 - **Common**: Definitions used in internal/external projects. The definitions in Internal/Common won't be accessible from External projects.
 - **Sdk**: Library used by the Clients to communicate with the Api.
 
@@ -43,7 +43,7 @@ If you will use it only for internal use, then use only the Internal projects bu
 
 Embedded Clients do not use the SDK; instead, they include the Core in the project so you can deploy an application that does not need an API to be used. This could be an application that accesses a Database which is in the same computer or network.
 
-Sdk Clients use the SDK project, which means that the API will have to be published. It is up to you where the API is published. This is useful if you plan to publish the API project to the cloud.
+Sdk Clients use the SDK project, which means that the API will have to be published. It is up to you where the API is published. This is useful if you plan to publish the API project to the cloud. To test it, you may need to change the URL to connect to in [ApiConstants](https://github.com/teracat/Deve/blob/main/Common/ApiConstants.cs) for External SDK or in [ApiInternalConstants](https://github.com/teracat/Deve/blob/main/Internal/Common/ApiInternalConstants.cs) for Internal SDK.
 
 In the Client applications, you should use the IData interface as the connector to the data. This way, you can change your application from Embedded to Sdk, or vice versa, just by changing the referenced project and the class used as the IData implementation. Just take into account to pick the [IData](https://github.com/teracat/Deve/blob/main/Internal/Common/Data/IData.cs) from the Internal/Common project for internal projects.
 
