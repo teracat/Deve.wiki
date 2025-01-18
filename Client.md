@@ -21,7 +21,7 @@ It is a Service project which registers NetCore provider to Log and performs Ext
 
 ## MAUI
 
-MAUI template which uses the Sdk to perform calls to the Api.
+MAUI sample client which can be used as a template. It uses the External.Sdk to perform calls to the External.Api.
 
 It contains:
 
@@ -33,7 +33,7 @@ It contains:
 
 ## WPF
 
-WPF template which uses the Core to access the data and to update it.
+WPF sample client which can be used as a template. Is uses the Core to access the data and to update it (it can add, update and delete countries and states).
 
 It contains:
 
