@@ -33,6 +33,11 @@ It contains:
 - Colors and Styles 
 - Light and Dark Themes
 
+### Screenshots
+
+<a href="https://raw.githubusercontent.com/teracat/Deve/refs/heads/main/client-maui-login-windows.png" title="Windows: Login Window"><img src="https://raw.githubusercontent.com/teracat/Deve/refs/heads/main/client-maui-login-windows.png" width="500" alt="Windows: Login Window"></a> 
+<a href="https://raw.githubusercontent.com/teracat/Deve/refs/heads/main/client-maui-login-android.png" title="Android: Login Window"><img src="https://raw.githubusercontent.com/teracat/Deve/refs/heads/main/client-maui-login-android.png" width="200" alt="Android: Login Window"></a>
+
 ## [WPF](https://github.com/teracat/Deve/tree/main/Client/Wpf)
 
 WPF sample client which can be used as a template. Is uses the Core (Embedded) to access the data and to update it (it can add, update and delete countries and states).
@@ -46,3 +51,7 @@ It contains:
 - Some custom Control and Style
 - FontAwesome6 icons (Nuget required: FontAwesome6.Svg)
 
+### Screenshots
+
+<a href="https://raw.githubusercontent.com/teracat/Deve/refs/heads/main/client-wpf-login.png" title="Login Window"><img src="https://raw.githubusercontent.com/teracat/Deve/refs/heads/main/client-wpf-login.png" width="200" alt="Login Window"></a> 
+<a href="https://raw.githubusercontent.com/teracat/Deve/refs/heads/main/client-wpf-main.png" title="Main Window"><img src="https://raw.githubusercontent.com/teracat/Deve/refs/heads/main/client-wpf-main.png" width="300" alt="Main Window"></a>
