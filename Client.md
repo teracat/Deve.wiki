@@ -33,7 +33,7 @@ It contains:
 
 ## [WPF](https://github.com/teracat/Deve/tree/main/Client/Wpf)
 
-WPF sample client which can be used as a template. Is uses the Core to access the data and to update it (it can add, update and delete countries and states).
+WPF sample client which can be used as a template. Is uses the Core (Embedded) to access the data and to update it (it can add, update and delete countries and states).
 
 It contains:
 
