@@ -21,7 +21,9 @@ It is a Service project which registers NetCore provider to Log and performs Ext
 
 ## [MAUI](https://github.com/teracat/Deve/tree/main/Client/Maui)
 
-MAUI sample client which can be used as a template. It uses the External.Sdk to perform calls to the External.Api.
+MAUI sample client which can be used as a template. It uses the External.Sdk to perform calls to the External.Api, so you will need to run the External.Api to test the MAUI project. You might also need to change the URL of the Api in the [ApiConstants](https://github.com/teracat/Deve/blob/main/Common/ApiConstants.cs).
+
+It has been tested in Android and Windows.
 
 It contains:
 
