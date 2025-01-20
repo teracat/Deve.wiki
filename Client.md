@@ -1,25 +1,25 @@
 Client app samples are provided to show how to use the Core or the Sdk + Api to access the data.
 
-## Common
+## [Common](https://github.com/teracat/Deve/tree/main/Client/Common)
 Base implementation used in the Console and Service sample projects.
 
-It contains the class ClientSampleExternal which performs some calls to the External Api using the External Sdk. It also contains the ClientSampleInternal which uses the Internal Sdk and Api.
+It contains the class [ClientSampleExternal](https://github.com/teracat/Deve/blob/main/Client/Common/ClientSampleExternal.cs) which performs some calls to the External Api using the External Sdk. It also contains the [ClientSampleInternal](https://github.com/teracat/Deve/blob/main/Client/Common/ClientSampleInternal.cs) which uses the Internal Sdk and Api.
 
-The difference is the class used as the implementation of IData (Deve.External vs Deve.Internal).
+The difference is the class used as the implementation of IData ([Deve.External.IData](https://github.com/teracat/Deve/blob/main/External/Common/Data/IData.cs) vs [Deve.Internal](https://github.com/teracat/Deve/blob/main/Internal/Common/Data/IData.cs)).
 
 You have to take into account the differences between External.IData and Internal.IData (for example: in the Internal.IData you can perform add, edit or delete actions which cannot be performed in the External.IData).
 
 All the results are added to the registered Log Providers.
 
-## Console
+## [Console](https://github.com/teracat/Deve/tree/main/Client/Console)
 
 It is a Console project which registers Console provider to Log and performs External, Internal and Embedded sample calls.
 
-## Service
+## [Service](https://github.com/teracat/Deve/tree/main/Client/Service)
 
 It is a Service project which registers NetCore provider to Log and performs External, Internal and Embedded sample calls.
 
-## MAUI
+## [MAUI](https://github.com/teracat/Deve/tree/main/Client/Maui)
 
 MAUI sample client which can be used as a template. It uses the External.Sdk to perform calls to the External.Api.
 
@@ -31,7 +31,7 @@ It contains:
 - Colors and Styles 
 - Light and Dark Themes
 
-## WPF
+## [WPF](https://github.com/teracat/Deve/tree/main/Client/Wpf)
 
 WPF sample client which can be used as a template. Is uses the Core to access the data and to update it (it can add, update and delete countries and states).
 
