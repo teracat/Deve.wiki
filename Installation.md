@@ -49,3 +49,20 @@ Once the template is installed, you can create new projects using it.
 
 **Note:** Don't use punctuation marks in the name, it will also be used as the namespace.
 
+## Uninstall
+
+### If it was installed from Nuget.org
+
+1. Uninstall the template:
+   ```bash
+   dotnet new uninstall Teracat.Deve
+
+### If it was installed by downloading the repository:
+
+1. Navigate to the path where the project was downloaded:
+   ```bash
+   cd /path
+
+2. Uninstall the template:
+   ```bash
+   dotnet new uninstall ./
