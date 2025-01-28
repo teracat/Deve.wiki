@@ -3,6 +3,19 @@
 - Visual Studio or Visual Studio Code
 
 ## Step-by-Step Installation Guide
+
+You can install the template from Nuget.org or by downloading the repository:
+
+### Install the template from Nuget.org
+
+using this method, you don't need to download the repository.
+
+1. Install the template:
+   ```bash
+   dotnet new install Teracat.Deve
+
+### Install the template downloading the repository
+
 1. Clone the repository:
    ```bash
    git clone https://github.com/teracat/Deve.git
@@ -11,7 +24,7 @@
    ```bash
    cd Deve
 
-3. Create new dotnet template
+3. Create new dotnet template:
    ```bash
    Windows:
    dotnet new install .\
@@ -19,15 +32,19 @@
    Linux:
    dotnet new install ./
 
-4. Navigate to the base path where you want to create your new project
-   ```bash
-   cd ..
+### Create a new project from the template
 
-5. Create the new project:
+Once the template is installed, you can create new projects using it.
+
+1. Navigate to the base path where you want to create your new project
+   ```bash
+   cd /path
+
+2. Create the new project:
    ```bash
    dotnet new deve -n YourNewProjectName
 
-6. In the folder YourNewProjectName you will have the newly created project
+3. In the folder YourNewProjectName you will have the newly created project
 
 
 **Note:** Don't use punctuation marks in the name, it will also be used as the namespace.
