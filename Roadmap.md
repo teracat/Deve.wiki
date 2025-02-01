@@ -1,4 +1,4 @@
-Planned updates and their respective improvements:
+There will be different versions so everyone can choose which implementation prefers (using ReactiveUI, MVVM Toolkit or none).
 
 ***
 
