@@ -2,7 +2,7 @@ Planned updates and their respective improvements:
 
 ***
 
-### Version 1.0 (Initial Release) [Current Release]
+### Version 1.0 (Initial Release)
 - Sample Client apps in WPF & MAUI **do not rely on any additional libraries** (apart from those used for icons, for example). Provides a minimal, lightweight implementation.
 
 🔗 [Branch v1.0](https://github.com/teracat/Deve/tree/v1.0)  
