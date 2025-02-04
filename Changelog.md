@@ -6,6 +6,14 @@ Each version is listed in reverse chronological order, highlighting key changes:
 - **[Changed]** Modifications to existing functionality.
 - **[Fixed]** Bug fixes and stability improvements.
 - **[Removed]** Deprecated or removed features.
+***
+
+## [Version 1.0.4](https://www.nuget.org/packages/Teracat.Deve/1.0.4) (February 4, 2025)
+- **[Added]** Created the VERSION file to check the version used when creating a new project from this template.
+- **[Changed]** Refactored the sample client projects in WPF and MAUI to incorporate Dependency Injection.
+- **[Changed]** Changed the order of projects in the solution files to place the default project first in each solution.
+- **[Changed]** Changes in MAUI and WPF Client samples to simplify data loading in details Views.
+- **[Fixed]** Removed the redirection from HTTP to HTTPS and changed the default URLs Constants to use HTTPS to avoid an error when retrieving the clients list in the MAUI Client sample.
 
 ***
 
