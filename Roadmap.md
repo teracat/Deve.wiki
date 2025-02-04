@@ -6,7 +6,7 @@ There will be different versions so everyone can choose which implementation pre
 - Sample Client apps in WPF & MAUI **do not rely on any additional libraries** (apart from those used for icons, for example). Provides a minimal, lightweight implementation.
 
 🌿 [Branch v1.0](https://github.com/teracat/Deve/tree/v1.0)  
-📦 [NuGet v1.0.3](https://www.nuget.org/packages/Teracat.Deve/1.0.3)
+📦 [NuGet v1.0.4](https://www.nuget.org/packages/Teracat.Deve/1.0.4)
 
 ***
 
