@@ -23,6 +23,10 @@ It is a Service project which registers NetCore provider to Log and performs Ext
 
 MAUI sample client which can be used as a template. It uses the Internal.Sdk to perform calls to the Internal.Api, so you will need to run the Internal.Api to test the MAUI project. You might also need to change the URL of the Api in the [ApiInternalConstants](https://github.com/teracat/Deve/blob/main/Internal/Common/ApiInternalConstants.cs).
 
+To test it on an Android device or emulator, you might need to use a tool like [ngrok](https://ngrok.com/).
+
+`ngrok http https://localhost:7245 --host-header=localhost:7245`
+
 It has been tested in Android and Windows.
 
 It contains:
@@ -32,6 +36,7 @@ It contains:
 - Translatable strings
 - Colors and Styles 
 - Light and Dark Themes
+- Dependency Injection
 
 ### Screenshots
 
@@ -50,6 +55,8 @@ It contains:
 - Colors and Styles
 - Some custom Control and Style
 - FontAwesome6 icons (Nuget required: FontAwesome6.Svg)
+- Dependency Injection
+
 
 ### Screenshots
 
