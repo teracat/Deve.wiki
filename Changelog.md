@@ -9,13 +9,22 @@ Each version is listed in reverse chronological order, highlighting key changes:
 
 ***
 
+## [Version 1.1.1](https://www.nuget.org/packages/Teracat.Deve/1.1.1) (February 8, 2025)
+- **[Added]** Tests for the MAUI Client sample.
+
 ## [Version 1.1.0](https://www.nuget.org/packages/Teracat.Deve/1.1.0) (February 5, 2025)
 - **[Added]** Sample Client apps in WPF & MAUI will use MVVM Toolkit to simplify state management and improve code maintainability.
 
 ***
 
+## [Version 1.0.7](https://www.nuget.org/packages/Teracat.Deve/1.0.7) (February 8, 2025)
+- **[Removed]** TargetFrameworks to ensure tests pass in GitHub Actions.
+
+## [Version 1.0.6](https://www.nuget.org/packages/Teracat.Deve/1.0.6) (February 8, 2025)
+- **[Added]** Tests for the MAUI Client sample.
+
 ## [Version 1.0.5](https://www.nuget.org/packages/Teracat.Deve/1.0.5) (February 5, 2025)
-- **[Added]** Added x:DataType to XAML files in the MAUI Client sample.
+- **[Added]** x:DataType to XAML files in the MAUI Client sample.
 
 ***
 
