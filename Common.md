@@ -40,15 +40,15 @@ You can see a sample in [Common\Criteria\CriteriaClientBasic](https://github.com
 [ErrorLocalize](https://github.com/teracat/Deve/blob/main/Common/Localize/ErrorLocalize.cs) is used to return the error description for a [ResultErrorType](https://github.com/teracat/Deve/blob/main/Common/Model/Result/ResultErrorType.cs) in the preferred language using the [ErrorTypesResource](https://github.com/teracat/Deve/blob/main/Common/Resources/ErrorTypesResource.resx).
 
 
-## [Log](https://github.com/teracat/Deve/tree/main/Common/Log)
+## [Log](https://github.com/teracat/Deve/tree/main/Common/Logging/Log.cs)
 
 The Log class allows to generate logs in any project, you just need to add the Providers you want to use.
 
 There are some basic providers included in the Common library:
 
-- [Console](https://github.com/teracat/Deve/blob/main/Common/Log/LogProviderConsole.cs): it can be added using this code: `Log.Providers.AddConsole();`
-- [Debug](https://github.com/teracat/Deve/blob/main/Common/Log/LogProviderDebug.cs): it can be added using this code: `Log.Providers.AddDebug();`
-- [Trace](https://github.com/teracat/Deve/blob/main/Common/Log/LogProviderTrace.cs): it can be added using this code: `Log.Providers.AddTrace();`
+- [Console](https://github.com/teracat/Deve/blob/main/Common/Logging/LogProviderConsole.cs): it can be added using this code: `Log.Providers.AddConsole();`
+- [Debug](https://github.com/teracat/Deve/blob/main/Common/Logging/LogProviderDebug.cs): it can be added using this code: `Log.Providers.AddDebug();`
+- [Trace](https://github.com/teracat/Deve/blob/main/Common/Logging/LogProviderTrace.cs): it can be added using this code: `Log.Providers.AddTrace();`
 
 There are some extra Log providers that require additional Nugget packages:
 
