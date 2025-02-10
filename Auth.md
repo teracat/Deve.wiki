@@ -1,8 +1,8 @@
 The [Auth](https://github.com/teracat/Deve/tree/main/Auth) project is responsible for verifying user credentials and creating and validating tokens for the API projects. It is also responsible for checking permissions.
 
-## [ITokenManager](https://github.com/teracat/Deve/blob/main/Auth/TokenManager/ITokenManager.cs)
+## [ITokenManager](https://github.com/teracat/Deve/blob/main/Auth/TokenManagers/ITokenManager.cs)
 Responsible to create and validate tokens.
-The default implementation uses the ICrypt to encrypt/decrypt the token content: [Auth\TokenManager\TokenManagerCrypt](https://github.com/teracat/Deve/blob/main/Auth/TokenManager/TokenManagerCrypt.cs).
+The default implementation uses the ICrypt to encrypt/decrypt the token content: [Auth\TokenManagers\TokenManagerCrypt](https://github.com/teracat/Deve/blob/main/Auth/TokenManagers/TokenManagerCrypt.cs).
 There is also an implementation to use JWT: [Extra\Auth.Jwt\TokenManagerJwt](https://github.com/teracat/Deve/blob/main/Extra/Auth.Jwt/TokenManagerJwt.cs) in the project [Extra\Auth.Jwt](https://github.com/teracat/Deve/tree/main/Extra/Auth.Jwt). The API projects are configured to use it. If you remove it, then the Crypt implementation will be used by default.
 
 ## [ICrypt](https://github.com/teracat/Deve/blob/main/Auth/Crypt/ICrypt.cs)
@@ -21,11 +21,11 @@ Inherits from [Common\Authenticate\IAuthentication](https://github.com/teracat/D
 
 ## Permissions
 
-- [Auth\Permission\PermissionType](https://github.com/teracat/Deve/blob/main/Auth/Permission/PermissionType.cs): defines the type of action the user is trying to perform.
-- [Auth\Permission\PermissionDataType](https://github.com/teracat/Deve/blob/main/Auth/Permission/PermissionDataType.cs): defines the type of data the user is trying to perform the action on.
-- [Auth\Permission\PermissionResult](https://github.com/teracat/Deve/blob/main/Auth/Permission/PermissionResult.cs): defines the result of the permission check.
+- [Auth\Permissions\PermissionType](https://github.com/teracat/Deve/blob/main/Auth/Permissions/PermissionType.cs): defines the type of action the user is trying to perform.
+- [Auth\Permissions\PermissionDataType](https://github.com/teracat/Deve/blob/main/Auth/Permissions/PermissionDataType.cs): defines the type of data the user is trying to perform the action on.
+- [Auth\Permissions\PermissionResult](https://github.com/teracat/Deve/blob/main/Auth/Permissions/PermissionResult.cs): defines the result of the permission check.
 
-Check the implementation of the _IsGranted_ method in [Auth\AuthMain](https://github.com/teracat/Deve/blob/2070b100a57b6d5248d030c43f65f9cdefe1c733/Auth/AuthMain.cs#L76).
+Check the implementation of the _IsGranted_ method in [Auth\AuthMain](https://github.com/teracat/Deve/blob/main/Auth/AuthMain.cs#L85).
 
 In the sample implementation:
 
