@@ -4,7 +4,7 @@ Contains the logic implementation. All calls received by API projects are forwar
 
 The Core instance can be shared or not (check the method Get in [CoreFactory](https://github.com/teracat/Deve/blob/main/Core/CoreFactory.cs)).
 
-- Shared (default): all requests will use the same [CoreMain](https://github.com/teracat/Deve/blob/main/Core/CoreMain.cs) instance. This is used by the Embedded Client (see [Internal\Client\Embedded.Console\Program](https://github.com/teracat/Deve/blob/main/Internal/Client/Embedded.Console/Program.cs)).
+- Shared (default): all requests will use the same [CoreMain](https://github.com/teracat/Deve/blob/main/Core/CoreMain.cs) instance. This is used by Embedded Clients (see [Clients\Console\Program](https://github.com/teracat/Deve/blob/main/Clients/Console/Program.cs#L52) or [Clients\Service\Worker](https://github.com/teracat/Deve/blob/main/Clients/Service/Worker.cs#L40), both use [Clients\Common\ClientSampleExecutors](https://github.com/teracat/Deve/blob/main/Clients/Common/ClientSampleExecutors.cs#L30)).
 - Not shared: all requests will use its own implementation of the CoreMain instance. This is used by the APIs projects so every call is treated with its own [DataOptions](https://github.com/teracat/Deve/blob/main/Common/Data/DataOptions.cs). The APIs call [CoreFactory.Get](https://github.com/teracat/Deve/blob/main/Core/CoreFactory.cs) with false in the _sharedInstance_ argument so a shared instance is not used.
 
 When the Shared is used, the [CoreAuth](https://github.com/teracat/Deve/blob/main/Core/CoreAuth.cs) will set the User property of the Core when a Login succeeded. This is done so the following calls are authenticated.
