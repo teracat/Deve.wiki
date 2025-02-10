@@ -32,7 +32,7 @@ The class used in the Get(criteria) can be different from the class used in the 
 
 ## [CriteriaHandler](https://github.com/teracat/Deve/tree/main/DataSource/CriteriaHandler)
 
-They can be used to apply the criteria in different classes. You can see a sample in [CriteriaHandlerClient](https://github.com/teracat/Deve/blob/main/DataSource/CriteriaHandler/CriteriaHandlerClient.cs) which is used from [DataSourceClientBasic](https://github.com/teracat/Deve/blob/main/DataSource/DataSourceClientBasic.cs) and [DataSourceClient](https://github.com/teracat/Deve/blob/main/DataSource/DataSourceClient.cs).
+They can be used to apply the criteria in different classes. You can see a sample in [CriteriaHandlerClient](https://github.com/teracat/Deve/blob/main/DataSource/CriteriaHandlers/CriteriaHandlerClient.cs) which is used from [DataSourceClientBasic](https://github.com/teracat/Deve/blob/main/DataSource/DataSourceClientBasic.cs) and [DataSourceClient](https://github.com/teracat/Deve/blob/main/DataSource/DataSourceClient.cs).
 
 The Criteria logic is applied in the DataSource layer for better performance.
 
