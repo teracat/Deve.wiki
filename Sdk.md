@@ -48,13 +48,13 @@ Base class from the SdkMain implementations in Internal and External projects.
 
 Helper class to format URL Query parameters and values.
 
-### [LoggingHandler](https://github.com/teracat/Deve/tree/main/Common.Sdk/LoggingHandler)
+### [LoggingHandlers](https://github.com/teracat/Deve/tree/main/Common.Sdk/LoggingHandlers)
 
 Used to see the requests sent and the responses received in the calls to the APIs.
 
-- [LoggingHandlerBase](https://github.com/teracat/Deve/blob/main/Common.Sdk/LoggingHandler/LoggingHandlerBase.cs): base class for logging requests and responses.
-- [LoggingHandlerConsole](https://github.com/teracat/Deve/blob/main/Common.Sdk/LoggingHandler/LoggingHandlerConsole.cs): see the requests and responses in the Console.
-- [LoggingHandlerLog](https://github.com/teracat/Deve/blob/main/Common.Sdk/LoggingHandler/LoggingHandlerLog.cs): see the requests and responses in the Logs (more info in [Log Wiki](https://github.com/teracat/Deve/wiki/Common#log)).
+- [LoggingHandlerBase](https://github.com/teracat/Deve/blob/main/Common.Sdk/LoggingHandlers/LoggingHandlerBase.cs): base class for logging requests and responses.
+- [LoggingHandlerConsole](https://github.com/teracat/Deve/blob/main/Common.Sdk/LoggingHandlers/LoggingHandlerConsole.cs): see the requests and responses in the Console.
+- [LoggingHandlerLog](https://github.com/teracat/Deve/blob/main/Common.Sdk/LoggingHandlers/LoggingHandlerLog.cs): see the requests and responses in the Logs (more info in [Log Wiki](https://github.com/teracat/Deve/wiki/Common#log)).
 
 
 
@@ -78,7 +78,7 @@ Base class used when only Get methods are needed.
 
 Get an instance of the Sdk main class using the environment defined by the first argument.
 
-You can pass a [LoggingHandlerBase](https://github.com/teracat/Deve/blob/main/Common.Sdk/LoggingHandler/LoggingHandlerBase.cs) implementation to see the requests sent and the responses received.
+You can pass a [LoggingHandlerBase](https://github.com/teracat/Deve/blob/main/Common.Sdk/LoggingHandlers/LoggingHandlerBase.cs) implementation to see the requests sent and the responses received.
 
 ### [SdkMain](https://github.com/teracat/Deve/blob/main/External/Sdk/SdkMain.cs)
 
@@ -105,7 +105,7 @@ It inherits from [External.Sdk.SdkBaseGet](https://github.com/teracat/Deve/blob/
 
 Get an instance of the Sdk main class using the environment defined by the first argument.
 
-You can pass a [LoggingHandlerBase](https://github.com/teracat/Deve/blob/main/Common.Sdk/LoggingHandler/LoggingHandlerBase.cs) implementation to see the requests sent and the responses received.
+You can pass a [LoggingHandlerBase](https://github.com/teracat/Deve/blob/main/Common.Sdk/LoggingHandlers/LoggingHandlerBase.cs) implementation to see the requests sent and the responses received.
 
 ### [SdkMain](https://github.com/teracat/Deve/blob/main/Internal/Sdk/SdkMain.cs)
 
