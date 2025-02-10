@@ -72,7 +72,7 @@ Once the template is installed, you can create new projects using it.
 
 If you don't want to use the latest version, you can install an older version of the template:  
 
-1. Choose the version you want (check the [Roadmap](https://github.com/teracat/Deve/wiki/Roadmap) section of the Wiki for more details).  
+1. Choose the version you want (check the [Versions](https://github.com/teracat/Deve/wiki/Versions) section of the Wiki for more details).  
 
 2. Install the template with that version:  
    ```bash  
