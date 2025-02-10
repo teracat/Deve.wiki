@@ -49,12 +49,12 @@ The helper class [Common.Api\Helpers\TooManyRequestsMiddleware](https://github.c
 
 ## Authentication
 
-They use, by default, the [Extra\Auth.Jwt\TokenManagerJwt](https://github.com/teracat/Deve/blob/main/Extra/Auth.Jwt/TokenManagerJwt.cs) implementation of [Auth\TokenManager\ITokenManager](https://github.com/teracat/Deve/blob/main/Auth/TokenManager/ITokenManager.cs) (which is responsible of the token creation and validation). To use the JWT implementation, the [Extra\Auth.Jwt](https://github.com/teracat/Deve/tree/main/Extra/Auth.Jwt) project is added to [Common.Api](https://github.com/teracat/Deve/tree/main/Common.Api).
+They use, by default, the [Extra\Auth.Jwt\TokenManagerJwt](https://github.com/teracat/Deve/blob/main/Extra/Auth.Jwt/TokenManagerJwt.cs) implementation of [Auth\TokenManagers\ITokenManager](https://github.com/teracat/Deve/blob/main/Auth/TokenManagers/ITokenManager.cs) (which is responsible of the token creation and validation). To use the JWT implementation, the [Extra\Auth.Jwt](https://github.com/teracat/Deve/tree/main/Extra/Auth.Jwt) project is added to [Common.Api](https://github.com/teracat/Deve/tree/main/Common.Api).
 If you don't want to use JWT, you can remove that project from the references and remove the following line from [Common.Api\Program](https://github.com/teracat/Deve/blob/main/Common.Api/Program.cs):
 
 `TokenManagerFactory.Set(ApiConstants.AuthDefaultScheme, new TokenManagerJwt());`
 
-If you remove it, the default [Auth\TokenManager\TokenManagerCrypt](https://github.com/teracat/Deve/blob/main/Auth/TokenManager/TokenManagerCrypt.cs) implementation will be used to generate and validate the tokens. You can change the default [ITokenManager](https://github.com/teracat/Deve/blob/main/Auth/TokenManager/ITokenManager.cs) in [Auth\TokenManager\TokenManagerFactory](https://github.com/teracat/Deve/blob/main/Auth/TokenManager/TokenManagerFactory.cs).
+If you remove it, the default [Auth\TokenManagers\TokenManagerCrypt](https://github.com/teracat/Deve/blob/main/Auth/TokenManagers/TokenManagerCrypt.cs) implementation will be used to generate and validate the tokens. You can change the default [ITokenManager](https://github.com/teracat/Deve/blob/main/Auth/TokenManagers/ITokenManager.cs) in [Auth\TokenManagers\TokenManagerFactory](https://github.com/teracat/Deve/blob/main/Auth/TokenManagers/TokenManagerFactory.cs).
 
 In both options, you should change the key used to encrypt/decrypt the key:
 - For JWT, you should change the Keys in [Extra\Auth.Jwt\TokenManagerJwt](https://github.com/teracat/Deve/blob/main/Extra/Auth.Jwt/TokenManagerJwt.cs).
