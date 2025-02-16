@@ -50,21 +50,18 @@ The helper class [Common.Api\Helpers\TooManyRequestsMiddleware](https://github.c
 ## Authentication
 
 They use, by default, the [Extra\Auth.Jwt\TokenManagerJwt](https://github.com/teracat/Deve/blob/main/Extra/Auth.Jwt/TokenManagerJwt.cs) implementation of [Auth\TokenManagers\ITokenManager](https://github.com/teracat/Deve/blob/main/Auth/TokenManagers/ITokenManager.cs) (which is responsible of the token creation and validation). To use the JWT implementation, the [Extra\Auth.Jwt](https://github.com/teracat/Deve/tree/main/Extra/Auth.Jwt) project is added to [Common.Api](https://github.com/teracat/Deve/tree/main/Common.Api).
-If you don't want to use JWT, you can remove that project from the references and remove the following line from [Common.Api\Program](https://github.com/teracat/Deve/blob/main/Common.Api/Program.cs):
+If you don't want to use JWT, you can remove that project from the references and remove the lines which creates the TokenManagerJwt and that check the keys are valid from [Common.Api\Program](https://github.com/teracat/Deve/blob/main/Common.Api/Program.cs):
 
-`TokenManagerFactory.Set(ApiConstants.AuthDefaultScheme, new TokenManagerJwt());`
+If you remove it, you should uncomment the lines just after to use the [Auth\TokenManagers\TokenManagerCrypt](https://github.com/teracat/Deve/blob/main/Auth/TokenManagers/TokenManagerCrypt.cs) with DataProtectionProvider.
 
-If you remove it, the default [Auth\TokenManagers\TokenManagerCrypt](https://github.com/teracat/Deve/blob/main/Auth/TokenManagers/TokenManagerCrypt.cs) implementation will be used to generate and validate the tokens. You can change the default [ITokenManager](https://github.com/teracat/Deve/blob/main/Auth/TokenManagers/ITokenManager.cs) in [Auth\TokenManagers\TokenManagerFactory](https://github.com/teracat/Deve/blob/main/Auth/TokenManagers/TokenManagerFactory.cs).
-
-In both options, you should change the key used to encrypt/decrypt the key:
-- For JWT, you should change the Keys in [Extra\Auth.Jwt\TokenManagerJwt](https://github.com/teracat/Deve/blob/main/Extra/Auth.Jwt/TokenManagerJwt.cs).
-- For Crypt, you should change the Keys in [Auth\AuthConstants](https://github.com/teracat/Deve/blob/main/Auth/AuthConstants.cs).
+**Important:**
+To use JWT, you must change the Keys in [Internal\Api\appsettings.json](https://github.com/teracat/Deve/blob/main/Internal/Api/appsettings.json).
 
 The token will expire after the hours defined in the following constant in [Auth\AuthConstants](https://github.com/teracat/Deve/blob/main/Auth/AuthConstants.cs):
 
 `public const int TokenExpiresInHours = 24;`
 
-The class [Common.Api\Auth\DefaultAuthenticationHandler](https://github.com/teracat/Deve/blob/main/Common.Api/Auth/DefaultAuthenticationHandler.cs) will take the token from the _Authorization_ header and will use the _ITokenManager_ assigned to the scheme to validate it.
+The class [Common.Api\Auth\DefaultAuthenticationHandler](https://github.com/teracat/Deve/blob/main/Common.Api/Auth/DefaultAuthenticationHandler.cs) will take the token from the _Authorization_ header and will use the _ITokenManager_ to validate it.
 
 ## Use cases
 
