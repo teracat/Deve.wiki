@@ -3,12 +3,12 @@ The [Auth](https://github.com/teracat/Deve/tree/main/Auth) project is responsibl
 ## [ITokenManager](https://github.com/teracat/Deve/blob/main/Auth/TokenManagers/ITokenManager.cs)
 Responsible to create and validate tokens.
 The default implementation uses the ICrypt to encrypt/decrypt the token content: [Auth\TokenManagers\TokenManagerCrypt](https://github.com/teracat/Deve/blob/main/Auth/TokenManagers/TokenManagerCrypt.cs).
-There is also an implementation to use JWT: [Extra\Auth.Jwt\TokenManagerJwt](https://github.com/teracat/Deve/blob/main/Extra/Auth.Jwt/TokenManagerJwt.cs) in the project [Extra\Auth.Jwt](https://github.com/teracat/Deve/tree/main/Extra/Auth.Jwt). The API projects are configured to use it. If you remove it, then the Crypt implementation will be used by default.
+There is also an implementation to use JWT: [Extra\Auth.Jwt\TokenManagerJwt](https://github.com/teracat/Deve/blob/main/Extra/Auth.Jwt/TokenManagerJwt.cs) in the project [Extra\Auth.Jwt](https://github.com/teracat/Deve/tree/main/Extra/Auth.Jwt). The API projects are configured to use it. If you remove it, then the TokenManagerCrypt implementation should be used with DataProtectionProvider (see comments in code).
 
 ## [ICrypt](https://github.com/teracat/Deve/blob/main/Auth/Crypt/ICrypt.cs)
 Used to encrypt/decrypt strings.
 The default implementation uses AES: [Auth\Crypt\CryptAes](https://github.com/teracat/Deve/blob/main/Auth/Crypt/CryptAes.cs).
-If you use it, you MUST change the keys used to encrypt\decrypt defined in the [Auth\AuthConstants.cs](https://github.com/teracat/Deve/blob/main/Auth/AuthConstants.cs) file.
+The default constructor (used by the default constructor of TokenManagerCrypt) auto generates Key and IV to encrypt/decrypt data, so if you don't use your own keys, new keys will be used on every instance.
 
 ## [IHash](https://github.com/teracat/Deve/blob/main/Auth/Hash/IHash.cs)
 Used to calc the hash of the user password.
