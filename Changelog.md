@@ -14,7 +14,7 @@ Each version is listed in reverse chronological order, highlighting key changes:
 
 ## [Version 1.1.2](https://www.nuget.org/packages/Teracat.Deve/1.1.2) (February 16, 2025)
 - **[Added]** Tests for the WPF Client sample.
-- **[Changed]** Refactored code to resolve Codacy issues (removed hard-coded encryption keys and IVs, added curly braces, removed redundant base() calls, and more). Check [PR #25](https://github.com/teracat/Deve/pull/25) for the complete list.
+- **[Changed]** Improved code quality by addressing issues detected by Codacy (removed hard-coded encryption keys and IVs, added curly braces, removed redundant base() calls, and more). Check [PR #25](https://github.com/teracat/Deve/pull/25) for the complete list.
 - **[Changed]** ITokenManager is now used with dependency injection (removed TokenManagerFactory).
 - **[Changed]** Updated namespaces for clarity and consistency.
 - **[Added]** Locking in LogProviders to avoid errors in tests.
