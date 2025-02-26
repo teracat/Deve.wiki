@@ -9,6 +9,14 @@ Each version is listed in reverse chronological order, highlighting key changes:
 
 ***
 
+## [Version 1.1.4](https://www.nuget.org/packages/Teracat.Deve/1.1.4) (February 26, 2025)
+- **[Added]** Added comments for clarity.
+- **[Changed]** Refactored code to use Dependency Injection for creating `ICore` in the API projects.
+- **[Changed]** Refactored code to use Dependency Injection for creating `IData` in the Client sample projects.
+- **[Changed]** Refactored code to also use Dependency Injection for `IHash`, `ITokenManager`, `IDataOptions`, `IDataSourceConfig`, `IDataSource`, and `IAuth`, ensuring proper injection when creating `ICore` and `IData` instances.
+- **[Changed]** Simplified Fixtures in Tests.
+- **[Removed]** Removed some Factory classes that became unnecessary.
+
 ## [Version 1.1.3](https://www.nuget.org/packages/Teracat.Deve/1.1.3) (February 16, 2025)
 - **[Added]** Curly braces added to single-line if statements.
 
@@ -29,6 +37,13 @@ Each version is listed in reverse chronological order, highlighting key changes:
 
 ***
 
+## [Version 1.0.9](https://www.nuget.org/packages/Teracat.Deve/1.0.9) (February 26, 2025)
+- **[Added]** Added comments for clarity.
+- **[Changed]** Refactored code to use Dependency Injection for creating `ICore` in the API projects.
+- **[Changed]** Refactored code to use Dependency Injection for creating `IData` in the Client sample projects.
+- **[Changed]** Refactored code to also use Dependency Injection for `IHash`, `ITokenManager`, `IDataOptions`, `IDataSourceConfig`, `IDataSource`, and `IAuth`, ensuring proper injection when creating `ICore` and `IData` instances.
+- **[Changed]** Simplified Fixtures in Tests.
+- **[Removed]** Removed some Factory classes that became unnecessary.
 
 ## [Version 1.0.8](https://www.nuget.org/packages/Teracat.Deve/1.0.8) (February 16, 2025)
 - **[Added]** Tests for the WPF Client sample.
