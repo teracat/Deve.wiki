@@ -38,6 +38,8 @@ It contains:
 - Light and Dark Themes
 - Dependency Injection
 
+If you get an error on the MAUI project when building the Deve.All solution, try performing a Rebuild on the MAUI project.
+
 ### Screenshots
 
 <a href="https://raw.githubusercontent.com/teracat/Deve/refs/heads/main/client-maui-login-windows.png" title="Windows: Login View"><img src="https://raw.githubusercontent.com/teracat/Deve/refs/heads/main/client-maui-login-windows.png" width="500" alt="Windows: Login View"></a> 
