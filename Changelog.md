@@ -9,6 +9,10 @@ Each version is listed in reverse chronological order, highlighting key changes:
 
 ***
 
+## [Version 1.1.5](https://www.nuget.org/packages/Teracat.Deve/1.1.5) (March 19, 2025)
+- **[Added]** Null checks and tests for methods in the `Utils` class.
+- **[Fixed]** Language was not properly set in `ServiceProvider` in the WPF project, causing errors received from the Core to be in the wrong language.
+
 ## [Version 1.1.4](https://www.nuget.org/packages/Teracat.Deve/1.1.4) (February 26, 2025)
 - **[Added]** Added comments for clarity.
 - **[Changed]** Refactored code to use Dependency Injection for creating `ICore` in the API projects.
@@ -36,6 +40,10 @@ Each version is listed in reverse chronological order, highlighting key changes:
 - **[Added]** Sample Client apps in WPF & MAUI will use MVVM Toolkit to simplify state management and improve code maintainability.
 
 ***
+
+## [Version 1.0.10](https://www.nuget.org/packages/Teracat.Deve/1.0.10) (March 19, 2025)
+- **[Added]** Null checks and tests for methods in the `Utils` class.
+- **[Fixed]** Language was not properly set in `ServiceProvider` in the WPF project, causing errors received from the Core to be in the wrong language.
 
 ## [Version 1.0.9](https://www.nuget.org/packages/Teracat.Deve/1.0.9) (February 26, 2025)
 - **[Added]** Added comments for clarity.
