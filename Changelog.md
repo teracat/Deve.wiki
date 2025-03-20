@@ -9,6 +9,12 @@ Each version is listed in reverse chronological order, highlighting key changes:
 
 ***
 
+## [Version 1.2.0](https://www.nuget.org/packages/Teracat.Deve/1.2.0) (March 20, 2025)
+- **[Changed]** Migrated WPF and MAUI projects to ReactiveUI, replacing the MVVM Toolkit.
+
+<br><br>
+***
+
 ## [Version 1.1.5](https://www.nuget.org/packages/Teracat.Deve/1.1.5) (March 19, 2025)
 - **[Added]** Null checks and tests for methods in the `Utils` class.
 - **[Fixed]** Language was not properly set in `ServiceProvider` in the WPF project, causing errors received from the Core to be in the wrong language.
@@ -39,6 +45,7 @@ Each version is listed in reverse chronological order, highlighting key changes:
 ## [Version 1.1.0](https://www.nuget.org/packages/Teracat.Deve/1.1.0) (February 5, 2025)
 - **[Added]** Sample Client apps in WPF & MAUI will use MVVM Toolkit to simplify state management and improve code maintainability.
 
+<br><br>
 ***
 
 ## [Version 1.0.10](https://www.nuget.org/packages/Teracat.Deve/1.0.10) (March 19, 2025)
