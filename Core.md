@@ -1,11 +1,11 @@
 Contains the logic implementation. All calls received by API projects are forwarded to the Core.
 
-## Shared vs not Shared
+## Embedded vs Not Embedded 
 
-The Core instance can be shared or not (check the method Get in [CoreFactory](https://github.com/teracat/Deve/blob/main/Core/CoreFactory.cs)).
+The Core instance can be shared to be used in Embedded Client projects.
 
-- Shared (default): all requests will use the same [CoreMain](https://github.com/teracat/Deve/blob/main/Core/CoreMain.cs) instance. This is used by Embedded Clients (see [Clients\Console\Program](https://github.com/teracat/Deve/blob/main/Clients/Console/Program.cs#L52) or [Clients\Service\Worker](https://github.com/teracat/Deve/blob/main/Clients/Service/Worker.cs#L40), both use [Clients\Common\ClientSampleExecutors](https://github.com/teracat/Deve/blob/main/Clients/Common/ClientSampleExecutors.cs#L30)).
-- Not shared: all requests will use its own implementation of the CoreMain instance. This is used by the APIs projects so every call is treated with its own [DataOptions](https://github.com/teracat/Deve/blob/main/Common/Data/DataOptions.cs). The APIs call [CoreFactory.Get](https://github.com/teracat/Deve/blob/main/Core/CoreFactory.cs) with false in the _sharedInstance_ argument so a shared instance is not used.
+- Embedded: all requests will use the same [CoreMain](https://github.com/teracat/Deve/blob/main/Core/CoreMain.cs) instance. This is used by Embedded Clients (see [Clients\Console\Program](https://github.com/teracat/Deve/blob/main/Clients/Console/Program.cs#L52) or [Clients\Service\Worker](https://github.com/teracat/Deve/blob/main/Clients/Service/Worker.cs#L40), both use [Clients\Common\ClientSampleExecutors](https://github.com/teracat/Deve/blob/main/Clients/Common/ClientSampleExecutors.cs#L30)).
+- Not Embedded: all requests will use its own implementation of the Core instance. This is used by the APIs projects so every call is treated with its own [DataOptions](https://github.com/teracat/Deve/blob/main/Common/Data/DataOptions.cs).
 
 When the Shared is used, the [CoreAuth](https://github.com/teracat/Deve/blob/main/Core/CoreAuth.cs) will set the User property of the Core when a Login succeeded. This is done so the following calls are authenticated.
 
@@ -136,3 +136,61 @@ You can see a sample in [CoreClient](https://github.com/teracat/Deve/blob/main/C
 Inherit from [CoreBase](https://github.com/teracat/Deve/blob/main/Core/CoreBase.cs), create your own interface in Internal\Common\Data and implement it.
 
 You can see a sample in [CoreStats](https://github.com/teracat/Deve/blob/main/Core/CoreStats.cs) where the method _GetClientStatus_ gets the the clients and calculate some statistics which are returned using the class [ClientStats](https://github.com/teracat/Deve/blob/main/Internal/Common/Model/ClientStats.cs) defined in Internal\Common\Model.
+
+
+## Cache
+
+The **Core** layer in Deve includes built-in support for caching to optimize performance and reduce redundant data access operations. This is particularly useful when certain data does not change frequently and can be reused across requests.
+
+### ICache Interface
+
+All cache implementations in Deve follow the [`ICache`](https://github.com/teracat/Deve/blob/main/Common/Cache/ICache.cs) interface. This interface defines the basic contract for a cache service:
+
+- `TryGet<T>(key, out value)`: Attempts to retrieve a cached value.
+- `Set<T>(key, value)`: Stores a value with an optional expiration time.
+- `Remove(key)`: Removes a specific key from the cache.
+- `DefaultExpiry`: Optional default expiration if none is provided.
+
+This abstraction allows switching between different caching strategies without changing the code that uses the cache.
+
+### Available Implementations
+
+#### SimpleInMemoryCache
+
+This implementation stores data in a thread-safe `ConcurrentDictionary` and supports **automatic cleanup** of expired entries using a `Timer`.
+
+- **Best for:** Lightweight applications and development/testing scenarios.
+- **Note:** Cached data is lost when the application restarts.
+- **Default behavior:** 5-minute expiration with cleanup every 5 minutes.
+
+[Common\Cache\SimpleInMemoryCaches](https://github.com/teracat/Deve/blob/main/Common/Cache/SimpleInMemoryCache.cs)
+
+#### InMemoryCache (Microsoft.Extensions.Caching.Memory)
+
+This implementation uses the .NET built-in `MemoryCache` for better control over expiration policies and memory usage.
+
+- **Best for:** ASP.NET Core apps or any production app that needs in-memory caching.
+- **Customizable:** Supports configuration via `MemoryCacheOptions`.
+
+[Extra\Cache.Memory\InMemoryCache](https://github.com/teracat/Deve/blob/main/Extra/Cache.Memory/InMemoryCache.cs)
+
+#### RedisCache
+
+This implementation uses **Redis** as the backing cache, allowing distributed caching in multi-instance environments.
+
+- **Best for:** Scalable and cloud-based deployments.
+- **Serialization:** Uses `System.Text.Json`.
+- **Logging & configuration:** Supports custom config and logs via `StackExchange.Redis`.
+
+[Extra\Cache.Redis\RedisCache](https://github.com/teracat/Deve/blob/main/Extra/Cache.Redis/RedisCache.cs)
+
+### Integration in Core
+
+In [CoreBaseAll](https://github.com/teracat/Deve/blob/main/Core/CoreBaseAll.cs), there are virtual methods to **clear cache entries** after a change (add, update, delete):
+
+```csharp
+private Task RemoveFromCache(long id) => Task.Run(() =>
+{
+  Cache?.Remove(UtilsCore.GetCacheKeyForType<Model>(id));
+});
+
