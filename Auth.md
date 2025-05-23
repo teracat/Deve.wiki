@@ -3,7 +3,7 @@ The [Auth](https://github.com/teracat/Deve/tree/main/Auth) project is responsibl
 ## [ITokenManager](https://github.com/teracat/Deve/blob/main/Auth/TokenManagers/ITokenManager.cs)
 Responsible to create and validate tokens.
 The default implementation uses the ICrypt to encrypt/decrypt the token content: [Auth\TokenManagers\TokenManagerCrypt](https://github.com/teracat/Deve/blob/main/Auth/TokenManagers/TokenManagerCrypt.cs).
-There is also an implementation to use JWT: [Extra\Auth.Jwt\TokenManagerJwt](https://github.com/teracat/Deve/blob/main/Extra/Auth.Jwt/TokenManagerJwt.cs) in the project [Extra\Auth.Jwt](https://github.com/teracat/Deve/tree/main/Extra/Auth.Jwt). The API projects are configured to use it. If you remove it, then the TokenManagerCrypt implementation should be used with DataProtectionProvider (see comments in code).
+There is also an implementation to use JWT: [Extra\Auth.Jwt\TokenManagerJwt](https://github.com/teracat/Deve/blob/main/Extra/Auth.Jwt/TokenManagerJwt.cs) in the project [Extra\Auth.Jwt](https://github.com/teracat/Deve/tree/main/Extra/Auth.Jwt). The API projects are configured to use it. If you remove it, then the TokenManagerCrypt implementation should be used with DataProtectionProvider ([see comments in code](https://github.com/teracat/Deve/blob/0d74fbc3b865a11376b8e6cae15a5a685f659e72/Common.Api/Program.cs#L169)).
 
 ## [ICrypt](https://github.com/teracat/Deve/blob/main/Auth/Crypt/ICrypt.cs)
 Used to encrypt/decrypt strings.
