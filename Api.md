@@ -8,7 +8,8 @@ This user has the Admin role.
 
 ## Projects
 
-* **Common.Api**: Contains the Program implementation and Controllers used in both Internal and External. The Middlewares, Filters, Authentication and more are defined in this project and are shared between Internal and External. If you need to differentiate them in some way, you can add a new argument to Program.Main.
+* **Common.Api**: Contains the Program implementation and Controllers used in both Internal and External. The Middlewares, Filters, Authentication and more are defined in this project and are shared between Internal and External.  
+
 * **External.Api**: Contains Controllers used only for External projects (third parties).
 * **Internal.Api**: Contains Controllers used only for Internal projects.
 
@@ -16,15 +17,15 @@ This user has the Admin role.
 
 All calls received by API projects are forwarded to the Core.
 
-In the [ControllerBaseDeve](https://github.com/teracat/Deve/blob/main/Common.Api/Controllers/ControllerBaseDeve.cs) you can see how an instance of the [ICore](https://github.com/teracat/Deve/blob/main/Core/ICore.cs) is created by calling the [CoreFactory.Get](https://github.com/teracat/Deve/blob/d11c9ebdce35215a19cbb95e8ffdfbf986339b90/Core/CoreFactory.cs#L9) method. In your project, this class will be named ControllerBaseXXX where XXX is the name of your project.
+Each Controller receives an instance of the Core class that it needs. The Core classes are injected in the Program class using the method defined in [ServiceCollectionExtensions](Common.Api/Helpers/ServiceCollectionExtensions.cs).
 
-In the API projects the Core instance will not be shared by every call so it can contain different options and different user information that is performing the call.
+In the API projects the Core instances will not be shared by every call so it can contain different options and different user information that is performing the call.
 
-All the controllers inherits from this class or from another class that inherits from it, so the Core property is available in all the Controllers. You can see a sample using it in any of the Controllers (for example [Internal\Api\Controllers\ControllerCity](https://github.com/teracat/Deve/blob/main/Internal/Api/Controllers/ControllerCity.cs))
+For example, the [Internal\Api\Controllers\ControllerCountry](https://github.com/teracat/Deve/blob/main/Internal/Api/Controllers/ControllerCountry.cs) needs [IDataCountry](https://github.com/teracat/Deve/blob/main/Internal/Common/Data/IDataCountry.cs) which is implemented by [CoreCountry](https://github.com/teracat/Deve/blob/main/Core/CoreCountry.cs).
 
 ## User
 
-The information of the user making the call is obtained using the [Common.Api\Auth\DefaultAuthenticationHandler](https://github.com/teracat/Deve/blob/main/Common.Api/Auth/DefaultAuthenticationHandler.cs) and then in the [Common.Api\Controllers\ControllerBaseAuth](https://github.com/teracat/Deve/blob/main/Common.Api/Controllers/ControllerBaseAuth.cs) the instance that the Core needs is created.
+The information of the user making the call is obtained using the [Common.Api\Auth\DefaultAuthenticationHandler](https://github.com/teracat/Deve/blob/main/Common.Api/Auth/DefaultAuthenticationHandler.cs) and then the class [Common.Api\Auth\ContextAccessorUserIdentityService](https://github.com/teracat/Deve/blob/main/Common.Api/Auth/ContextAccessorUserIdentityService.cs) is injected as the implementation of the interface [Auth\UserIdentityService\IUserIdentityService](https://github.com/teracat/Deve/blob/main/Auth/UserIdentityService/IUserIdentityService.cs#L6) that the Core classes need.
 
 This way, the Core uses an instance for every call which contains information about the user who made the call.
 
@@ -80,8 +81,7 @@ Create the Controller in the [Internal\Api\Controllers](https://github.com/terac
 **Methods to get some data**
 
 They can inherit from:
-- [ControllerBaseAuth](https://github.com/teracat/Deve/blob/main/Common.Api/Controllers/ControllerBaseAuth.cs) if it will require the user to be authenticated. The permissions are checked in the [Core](https://github.com/teracat/Deve/tree/main/Core) project.
-- [ControllerBaseXXX](https://github.com/teracat/Deve/blob/main/Common.Api/Controllers/ControllerBaseDeve.cs) if no authentication will be required. XXX will be the name of your project when created from this template (check [Installation](https://github.com/teracat/Deve/wiki/Installation) section), in this repository its name is _ControllerBaseDeve_.
+- [ControllerBaseXXX](https://github.com/teracat/Deve/blob/main/Common.Api/Controllers/ControllerBaseDeve.cs). XXX will be the name of your project when created from this template (check [Installation](https://github.com/teracat/Deve/wiki/Installation) section), in this repository its name is _ControllerBaseDeve_.
 - [ControllerBaseGet](https://github.com/teracat/Deve/blob/main/Common.Api/Controllers/ControllerBaseGet.cs) which simplifies the implementation.
 
 Check the controllers in [External\Api\Controllers](https://github.com/teracat/Deve/tree/main/External/Api/Controllers) folder, for example [External\Api\Controllers\ControllerCountry](https://github.com/teracat/Deve/blob/main/External/Api/Controllers/ControllerCountry.cs).
