@@ -9,11 +9,27 @@ Each version is listed in reverse chronological order, highlighting key changes:
 
 ***
 
+## [Version 1.2.1](https://www.nuget.org/packages/Teracat.Deve/1.2.1) (May 27, 2025)
+- **[Added]** Cache layer in Core to reduce repetitive calls to the DataSource.
+- **[Added]** API versioning via URL path in API projects.
+- **[Added]** Introduced `IUserIdentityService`.
+- **[Changed]** Set default value of `TotalCount` to 0 in `ResultGetList`.
+- **[Removed]** `ControllerBaseAuth`, since authentication and user context are now handled directly in Core classes via Dependency Injection.
+- **[Removed]** Unnecessary NuGet package references from the `Deve.Clients.Console` project.
+
 ## [Version 1.2.0](https://www.nuget.org/packages/Teracat.Deve/1.2.0) (March 20, 2025)
 - **[Changed]** Migrated WPF and MAUI projects to ReactiveUI, replacing the MVVM Toolkit.
 
 <br><br>
 ***
+
+## [Version 1.1.6](https://www.nuget.org/packages/Teracat.Deve/1.1.6) (May 27, 2025)
+- **[Added]** Cache layer in Core to reduce repetitive calls to the DataSource.
+- **[Added]** API versioning via URL path in API projects.
+- **[Added]** Introduced `IUserIdentityService`.
+- **[Changed]** Set default value of `TotalCount` to 0 in `ResultGetList`.
+- **[Removed]** `ControllerBaseAuth`, since authentication and user context are now handled directly in Core classes via Dependency Injection.
+- **[Removed]** Unnecessary NuGet package references from the `Deve.Clients.Console` project.
 
 ## [Version 1.1.5](https://www.nuget.org/packages/Teracat.Deve/1.1.5) (March 19, 2025)
 - **[Added]** Null checks and tests for methods in the `Utils` class.
@@ -47,6 +63,14 @@ Each version is listed in reverse chronological order, highlighting key changes:
 
 <br><br>
 ***
+
+## [Version 1.0.11](https://www.nuget.org/packages/Teracat.Deve/1.0.11) (May 27, 2025)
+- **[Added]** Cache layer in Core to reduce repetitive calls to the DataSource.
+- **[Added]** API versioning via URL path in API projects.
+- **[Added]** Introduced `IUserIdentityService`.
+- **[Changed]** Set default value of `TotalCount` to 0 in `ResultGetList`.
+- **[Removed]** `ControllerBaseAuth`, since authentication and user context are now handled directly in Core classes via Dependency Injection.
+- **[Removed]** Unnecessary NuGet package references from the `Deve.Clients.Console` project.
 
 ## [Version 1.0.10](https://www.nuget.org/packages/Teracat.Deve/1.0.10) (March 19, 2025)
 - **[Added]** Null checks and tests for methods in the `Utils` class.
