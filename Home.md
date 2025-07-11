@@ -67,7 +67,7 @@ In the .docker directory there are the following files:
 - https/dev_cert.pfx: certificate file to be able to use HTTPS in the development container.
 
 ### How to use it
-1. Enter the .docker directory:
+1. Enter the [.docker](https://github.com/teracat/Deve/tree/main/.docker) directory:
    ```bash
    cd .docker
 
