@@ -53,3 +53,31 @@ In the Client applications, you should use the IData interface as the connector 
 - Internal/Api
 - External/Api
 - External/Sdk (Internal will be used directly in your internal clients, it doesn't need to be published)
+
+## Docker
+You can run Deve.External.Api and Deve.Internal.Api using Docker and docker-compose, making it easier to test or deploy the API projects in isolated environments.
+
+### Files
+In the .docker directory there are the following files:
+- Dockerfile.ApiInternal: used to containerize the Deve.Internal.Api project.
+- Dockerfile.ApiExternal: used to containerize the Deve.External.Api project.
+- compose.yml: base file to run the APIs and Redis containers.
+- compose.override.yml: definitions file for development.
+- compose.prod.yml: definitions file for production.
+- https/dev_cert.pfx: certificate file to be able to use HTTPS in the development container.
+
+### How to use it
+1. Enter the .docker directory:
+   ```bash
+   cd .docker
+
+2. Run the following command to build and start the containers (using development definitions):
+   ```bash
+   docker-compose -f compose.yml -f compose.override.yml up --build
+
+3. Access External API at: https://localhost:7175/swagger/index.html or http://localhost:8081/swagger/index.html
+
+4. Access Internal API at: https://localhost:7245/swagger/index.html or http://localhost:8080/swagger/index.html
+
+
+Redis will be available and used automatically.
