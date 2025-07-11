@@ -15,7 +15,7 @@ There will be different versions so everyone can choose which implementation pre
 ✖ Adds an external dependency.  
 
 🌿 [Branch main](https://github.com/teracat/Deve/tree/main)  
-📦 [NuGet v1.2.1](https://www.nuget.org/packages/Teracat.Deve/1.2.1)  
+📦 [NuGet v1.2.2](https://www.nuget.org/packages/Teracat.Deve/1.2.2)  
 
 ***
 
@@ -32,7 +32,7 @@ There will be different versions so everyone can choose which implementation pre
 ✖ Requires more manual state management compared to ReactiveUI.  
 
 🌿 [Branch v1.1](https://github.com/teracat/Deve/tree/v1.1)  
-📦 [NuGet v1.1.6](https://www.nuget.org/packages/Teracat.Deve/1.1.6)  
+📦 [NuGet v1.1.7](https://www.nuget.org/packages/Teracat.Deve/1.1.7)  
 
 ***
 
@@ -40,6 +40,6 @@ There will be different versions so everyone can choose which implementation pre
 - Sample Client apps in WPF & MAUI **do not rely on any additional libraries** (apart from those used for icons, for example). Provides a minimal, lightweight implementation.
 
 🌿 [Branch v1.0](https://github.com/teracat/Deve/tree/v1.0)  
-📦 [NuGet v1.0.11](https://www.nuget.org/packages/Teracat.Deve/1.0.11)  
+📦 [NuGet v1.0.12](https://www.nuget.org/packages/Teracat.Deve/1.0.12)  
 
 ***
