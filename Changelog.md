@@ -8,6 +8,14 @@ Each version is listed in reverse chronological order, highlighting key changes:
 - **[Removed]** Deprecated or removed features.
 
 ***
+## [Version 1.2.2](https://www.nuget.org/packages/Teracat.Deve/1.2.2) (July 11, 2025)
+- **[Fixed]** GetCacheKeyForType method in UtilsCore to generate correct cache keys.
+- **[Fixed]** CreateToken in TokenManagerCrypt to use the provided scheme argument instead of AuthDefaultScheme.
+- **[Fixed]** some typos in comments and region identifiers.
+- **[Fixed]** collection modification issue in CleanOldData method of ShieldMain.
+- **[Added]** TestCoreUtils to cover methods in CoreUtils class.
+- **[Changed]** Use Redis cache if RedisCacheConnection setting is defined.
+- **[Added]** Dockerfiles to containerize External and Internal API projects.
 
 ## [Version 1.2.1](https://www.nuget.org/packages/Teracat.Deve/1.2.1) (May 27, 2025)
 - **[Added]** Cache layer in Core to reduce repetitive calls to the DataSource.
@@ -22,6 +30,15 @@ Each version is listed in reverse chronological order, highlighting key changes:
 
 <br><br>
 ***
+
+## [Version 1.1.7](https://www.nuget.org/packages/Teracat.Deve/1.1.7) (July 11, 2025)
+- **[Fixed]** GetCacheKeyForType method in UtilsCore to generate correct cache keys.
+- **[Fixed]** CreateToken in TokenManagerCrypt to use the provided scheme argument instead of AuthDefaultScheme.
+- **[Fixed]** some typos in comments and region identifiers.
+- **[Fixed]** collection modification issue in CleanOldData method of ShieldMain.
+- **[Added]** TestCoreUtils to cover methods in CoreUtils class.
+- **[Changed]** Use Redis cache if RedisCacheConnection setting is defined.
+- **[Added]** Dockerfiles to containerize External and Internal API projects.
 
 ## [Version 1.1.6](https://www.nuget.org/packages/Teracat.Deve/1.1.6) (May 27, 2025)
 - **[Added]** Cache layer in Core to reduce repetitive calls to the DataSource.
@@ -63,6 +80,15 @@ Each version is listed in reverse chronological order, highlighting key changes:
 
 <br><br>
 ***
+
+## [Version 1.0.12](https://www.nuget.org/packages/Teracat.Deve/1.0.12) (July 11, 2025)
+- **[Fixed]** GetCacheKeyForType method in UtilsCore to generate correct cache keys.
+- **[Fixed]** CreateToken in TokenManagerCrypt to use the provided scheme argument instead of AuthDefaultScheme.
+- **[Fixed]** some typos in comments and region identifiers.
+- **[Fixed]** collection modification issue in CleanOldData method of ShieldMain.
+- **[Added]** TestCoreUtils to cover methods in CoreUtils class.
+- **[Changed]** Use Redis cache if RedisCacheConnection setting is defined.
+- **[Added]** Dockerfiles to containerize External and Internal API projects.
 
 ## [Version 1.0.11](https://www.nuget.org/packages/Teracat.Deve/1.0.11) (May 27, 2025)
 - **[Added]** Cache layer in Core to reduce repetitive calls to the DataSource.
