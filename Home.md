@@ -79,5 +79,10 @@ In the .docker directory there are the following files:
 
 4. Access Internal API at: https://localhost:7245/swagger/index.html or http://localhost:8080/swagger/index.html
 
+<br><br>
+Redis will be available and used automatically.  
 
-Redis will be available and used automatically.
+If you want to build the production images, run this command instead:
+
+   ```bash
+   docker-compose -f compose.yml -f compose.prod.yml up --build
