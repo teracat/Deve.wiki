@@ -8,6 +8,9 @@ Each version is listed in reverse chronological order, highlighting key changes:
 - **[Removed]** Deprecated or removed features.
 
 ***
+## [Version 1.2.3](https://www.nuget.org/packages/Teracat.Deve/1.2.3) (July 12, 2025)
+- **[Changed]** Update Docker setup to allow dev and prod images simultaneously.
+
 ## [Version 1.2.2](https://www.nuget.org/packages/Teracat.Deve/1.2.2) (July 11, 2025)
 - **[Fixed]** GetCacheKeyForType method in UtilsCore to generate correct cache keys.
 - **[Fixed]** CreateToken in TokenManagerCrypt to use the provided scheme argument instead of AuthDefaultScheme.
@@ -30,6 +33,9 @@ Each version is listed in reverse chronological order, highlighting key changes:
 
 <br><br>
 ***
+
+## [Version 1.1.8](https://www.nuget.org/packages/Teracat.Deve/1.1.8) (July 12, 2025)
+- **[Changed]** Update Docker setup to allow dev and prod images simultaneously.
 
 ## [Version 1.1.7](https://www.nuget.org/packages/Teracat.Deve/1.1.7) (July 11, 2025)
 - **[Fixed]** GetCacheKeyForType method in UtilsCore to generate correct cache keys.
@@ -80,6 +86,9 @@ Each version is listed in reverse chronological order, highlighting key changes:
 
 <br><br>
 ***
+
+## [Version 1.0.13](https://www.nuget.org/packages/Teracat.Deve/1.0.13) (July 12, 2025)
+- **[Changed]** Update Docker setup to allow dev and prod images simultaneously.
 
 ## [Version 1.0.12](https://www.nuget.org/packages/Teracat.Deve/1.0.12) (July 11, 2025)
 - **[Fixed]** GetCacheKeyForType method in UtilsCore to generate correct cache keys.
