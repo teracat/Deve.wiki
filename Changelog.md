@@ -8,6 +8,13 @@ Each version is listed in reverse chronological order, highlighting key changes:
 - **[Removed]** Deprecated or removed features.
 
 ***
+
+## [Version 1.2.4](https://www.nuget.org/packages/Teracat.Deve/1.2.4) (October 10, 2025)
+- **[Added]** Debug and Error methods with args to Log.
+- **[Added]** Serilog as a supported Log provider.
+- **[Added]** Tests for Logs.
+- **[Fixed]** log4net config by adding filters to each appender.
+
 ## [Version 1.2.3](https://www.nuget.org/packages/Teracat.Deve/1.2.3) (July 12, 2025)
 - **[Changed]** Update Docker setup to allow dev and prod images simultaneously.
 
@@ -33,6 +40,12 @@ Each version is listed in reverse chronological order, highlighting key changes:
 
 <br><br>
 ***
+
+## [Version 1.1.9](https://www.nuget.org/packages/Teracat.Deve/1.1.9) (October 10, 2025)
+- **[Added]** Debug and Error methods with args to Log.
+- **[Added]** Serilog as a supported Log provider.
+- **[Added]** Tests for Logs.
+- **[Fixed]** log4net config by adding filters to each appender.
 
 ## [Version 1.1.8](https://www.nuget.org/packages/Teracat.Deve/1.1.8) (July 12, 2025)
 - **[Changed]** Update Docker setup to allow dev and prod images simultaneously.
@@ -86,6 +99,12 @@ Each version is listed in reverse chronological order, highlighting key changes:
 
 <br><br>
 ***
+
+## [Version 1.0.14](https://www.nuget.org/packages/Teracat.Deve/1.0.14) (October 10, 2025)
+- **[Added]** Debug and Error methods with args to Log.
+- **[Added]** Serilog as a supported Log provider.
+- **[Added]** Tests for Logs.
+- **[Fixed]** log4net config by adding filters to each appender.
 
 ## [Version 1.0.13](https://www.nuget.org/packages/Teracat.Deve/1.0.13) (July 12, 2025)
 - **[Changed]** Update Docker setup to allow dev and prod images simultaneously.
