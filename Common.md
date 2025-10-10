@@ -55,11 +55,18 @@ There are some extra Log providers that require additional Nugget packages:
 - [Log4net](https://github.com/teracat/Deve/blob/main/Extra/Log.Log4net/LogProviderLog4net.cs): it can be added using this code (after adding the project [Extra/Log.Log4net](https://github.com/teracat/Deve/tree/main/Extra/Log.Log4net) as a reference): `Log.Providers.AddLog4net();`
 - [NLog](https://github.com/teracat/Deve/blob/main/Extra/Log.NLog/LogProviderNLog.cs): it can be added using this code (after adding the project [Extra/Log.NLog](https://github.com/teracat/Deve/tree/main/Extra/Log.NLog) as a reference): `Log.Providers.AddNLog();`
 - [NetCore](https://github.com/teracat/Deve/blob/main/Extra/Log.NetCore/LogProviderNetCore.cs): it can be added using this code (after adding the project [Extra/Log.NetCore](https://github.com/teracat/Deve/tree/main/Extra/Log.NetCore) as a reference): `Log.Providers.AddNetCore(logger);`
+- [SeriLog](https://github.com/teracat/Deve/blob/main/Extra/Log.Serilog/LogProviderSerilog.cs): it can be added using this code (after adding the project [Extra/Log.Serilog](https://github.com/teracat/Deve/tree/main/Extra/Log.Serilog) as a reference): `Log.Providers.AddSerilog();`
 
 To log some message, you can do it like this:
 
 - Debug: `Log.Debug("Some text");`
 - Error: `Log.Error("Some text");`
 - Exception: `Log.Error(ex);`
+
+You can also include arguments in log messages. Depending on the logging provider, these arguments may be processed (e.g., structured logging) or simply replaced in the message string:
+
+- Debug: `Log.Debug("Some text with {Argument}", "Value");`
+- Error: `Log.Error("Some text with {Argument}", "Value");`
+
 
 This messages with be sent to all the providers registered in _Log.Providers_.
