@@ -73,7 +73,7 @@ In the .docker directory there are the following files:
 
 2. Run the following command to build and start the containers (using development definitions):
    ```bash
-   docker-compose -f compose.yml -f compose.override.yml up --build
+   docker compose -f compose.yml -f compose.override.yml up --build
 
 3. Access External API at: https://localhost:7175/swagger/index.html or http://localhost:8081/swagger/index.html
 
@@ -85,4 +85,4 @@ Redis will be available and used automatically.
 If you want to build the production images, run this command instead:
 
    ```bash
-   docker-compose -f compose.yml -f compose.prod.yml up --build
+   docker compose -f compose.yml -f compose.prod.yml up --build
