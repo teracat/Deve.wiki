@@ -72,7 +72,7 @@ In the .docker directory there are the following files:
    cd .docker
    ```
 
-2. Run the following command to build and start the containers using the development configuration (on Windows, Docker Desktop must be running):
+2. Run the following command to build and start the containers using the development configuration:
    ```bash
    docker compose -f compose.yml -f compose.override.yml up --build
    ```
