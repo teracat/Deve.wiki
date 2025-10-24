@@ -55,7 +55,7 @@ In the Client applications, you should use the IData interface as the connector 
 - External/Sdk (Internal will be used directly in your internal clients, it doesn't need to be published)
 
 ## Docker
-You can run Deve.External.Api and Deve.Internal.Api using Docker and docker-compose, making it easier to test or deploy the API projects in isolated environments.
+You can run Deve.External.Api and Deve.Internal.Api using Docker and docker compose, making it easier to test or deploy the API projects in isolated environments.
 
 ### Files
 In the .docker directory there are the following files:
@@ -70,10 +70,12 @@ In the .docker directory there are the following files:
 1. Enter the [.docker](https://github.com/teracat/Deve/tree/main/.docker) directory:
    ```bash
    cd .docker
+   ```
 
-2. Run the following command to build and start the containers (using development definitions):
+2. Run the following command to build and start the containers using the development configuration (on Windows, Docker Desktop must be running):
    ```bash
    docker compose -f compose.yml -f compose.override.yml up --build
+   ```
 
 3. Access External API at: https://localhost:7175/swagger/index.html or http://localhost:8081/swagger/index.html
 
@@ -81,8 +83,14 @@ In the .docker directory there are the following files:
 
 <br><br>
 Redis will be available and used automatically.  
+<br>
 
-If you want to build the production images, run this command instead:
-
+If you want to build and start the production images, run this command instead:
    ```bash
-   docker compose -f compose.yml -f compose.prod.yml up --build
+   docker compose -f compose.yml -f compose.prod.yml up --build  
+   ```
+
+If you want to build but not start the production images, run this command instead::
+   ```bash
+   docker compose -f compose.yml -f compose.prod.yml up --build --no-start  
+   ```
