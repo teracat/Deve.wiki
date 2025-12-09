@@ -1,9 +1,12 @@
-There will be different versions so everyone can choose which implementation prefers (using ReactiveUI, MVVM Toolkit or none).
+There will be different versions so everyone can choose which implementation prefers: using ReactiveUI, MVVM Toolkit or none.
 
 ***
 
-### Version 1.2+ - Current Release
+### Version 2.2+ - .NET 10 (ReactiveUI)
 - Sample Client apps in WPF & MAUI **use ReactiveUI** to enhance reactivity and UI responsiveness.
+- .NET 10
+- Observability: OpenTelemetry, Application Insights, Sentry (including Prometheus, Grafana and Zipkin)
+- Continuous Deployment: Azure Web App or Azure Kubernetes Service (AKS)
 
 **Pros:**  
 ✔ Powerful reactive programming model.  
@@ -15,12 +18,15 @@ There will be different versions so everyone can choose which implementation pre
 ✖ Adds an external dependency.  
 
 🌿 [Branch main](https://github.com/teracat/Deve/tree/main)  
-📦 [NuGet v1.2.4](https://www.nuget.org/packages/Teracat.Deve/1.2.4)  
+📦 NuGet v2.2.0 (not published yet)  
 
 ***
 
-### Version 1.1 - Previous Release
+### Version 2.1 - .NET 10 (MVVM Toolkit)
 - Sample Client apps in WPF & MAUI **use MVVM Toolkit** to simplify state management and improve code maintainability.
+- .NET 10
+- Observability: OpenTelemetry, Application Insights, Sentry (including Prometheus, Grafana and Zipkin)
+- Continuous Deployment: Azure Web App or Azure Kubernetes Service (AKS)
 
 **Pros:**  
 ✔ Lightweight and efficient.  
@@ -31,15 +37,67 @@ There will be different versions so everyone can choose which implementation pre
 ✖ Lacks advanced reactive capabilities.  
 ✖ Requires more manual state management compared to ReactiveUI.  
 
-🌿 [Branch v1.1](https://github.com/teracat/Deve/tree/v1.1)  
-📦 [NuGet v1.1.9](https://www.nuget.org/packages/Teracat.Deve/1.1.9)  
+🌿 [Branch v2.1](https://github.com/teracat/Deve/tree/v2.1)  
+📦 NuGet v2.1.0 (not published yet)  
 
 ***
 
-### Version 1.0 - Initial Release
+### Version 2.0 - .NET 10 (without additional libraries)
 - Sample Client apps in WPF & MAUI **do not rely on any additional libraries** (apart from those used for icons, for example). Provides a minimal, lightweight implementation.
+- .NET 10
+- Observability: OpenTelemetry, Application Insights, Sentry (including Prometheus, Grafana and Zipkin)
+- Continuous Deployment: Azure Web App or Azure Kubernetes Service (AKS)
 
-🌿 [Branch v1.0](https://github.com/teracat/Deve/tree/v1.0)  
+🌿 [Branch v2.0](https://github.com/teracat/Deve/tree/v2.0)  
+📦 NuGet v2.0.0 (not published yet)  
+
+***
+***
+
+### Version 1.2+ - .NET 8 (ReactiveUI)
+- Sample Client apps in WPF & MAUI **use ReactiveUI** to enhance reactivity and UI responsiveness.  
+- .NET 8  
+
+**Pros:**  
+✔ Powerful reactive programming model.  
+✔ Enables declarative UI interactions.  
+✔ Reduces boilerplate code for state management.
+
+**Cons:**  
+✖ Introduces a steeper learning curve.  
+✖ Adds an external dependency.  
+
+🌿 [Tag v1.2.4](https://github.com/teracat/Deve/tree/v1.2.4)  
+📦 [NuGet v1.2.4](https://www.nuget.org/packages/Teracat.Deve/1.2.4)  
+⚠️ No longer maintained  
+
+***
+
+### Version 1.1 - .NET 8 (MVVM Toolkit)
+- Sample Client apps in WPF & MAUI **use MVVM Toolkit** to simplify state management and improve code maintainability.  
+- .NET 8  
+
+**Pros:**  
+✔ Lightweight and efficient.  
+✔ Integrates well with existing .NET tooling.  
+✔ Provides a simple way to implement MVVM without additional dependencies.
+
+**Cons:**  
+✖ Lacks advanced reactive capabilities.  
+✖ Requires more manual state management compared to ReactiveUI.  
+
+🌿 [Tag v1.1.9](https://github.com/teracat/Deve/tree/v1.1.9)  
+📦 [NuGet v1.1.9](https://www.nuget.org/packages/Teracat.Deve/1.1.9)  
+⚠️ No longer maintained  
+
+***
+
+### Version 1.0 - .NET 8 (without additional libraries)
+- Sample Client apps in WPF & MAUI **do not rely on any additional libraries** (apart from those used for icons, for example). Provides a minimal, lightweight implementation.  
+- .NET 8  
+
+🌿 [Tag v1.0.14](https://github.com/teracat/Deve/tree/v1.0.14)  
 📦 [NuGet v1.0.14](https://www.nuget.org/packages/Teracat.Deve/1.0.14)  
+⚠️ No longer maintained  
 
 ***
