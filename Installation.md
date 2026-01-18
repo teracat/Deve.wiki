@@ -26,10 +26,6 @@ using this method, you don't need to download the repository.
 
 3. Create new dotnet template:
    ```bash
-   Windows:
-   dotnet new install .\
-
-   Linux:
    dotnet new install ./
 
 ### Create a new project from the template
