@@ -21,7 +21,7 @@ It is designed to be flexible and adaptable, allowing you to change data access 
 - **/Common.Api**: Contains common definitions used in the Api project.
 - **/Core**: Contains core IData implementation to be used in embedded applications.
 - **/Extra**: Projects that use additional nugget packages like Log Providers that can be included in your projects to use other Log providers (NLog, log4net or NetCore system). In the Common there are some basic Log Providers (Console, Debug and Trace). There is also the Auth.Jwt to use JWT tokens.
-- **Sdk**: Library used by the Clients to communicate with the Api.
+- **Sdk**: Library used by the Clients to communicate with the Api (Http).
 - **/Tests**: Tests on the other projects.
 
 ## Client: Embedded vs Sdk
