@@ -1,1 +1,0 @@
-[Home](https://github.com/teracat/Deve/wiki/Home-v2)
