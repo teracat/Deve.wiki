@@ -1,3 +1,6 @@
+> **Note:** This documentation refers to Version 2.
+> For the old Version 1 documentation, see the [Installation v1](https://github.com/teracat/Deve/wiki/Installation-v1).
+
 ## Prerequisites
 - .NET 10
 - Visual Studio or Visual Studio Code
