@@ -64,10 +64,27 @@ dotnet new deve-module -n Sales -P MyProject --allow-scripts yes
 ```bash
 dotnet new deve-crud -n Orders -S Order -M Sales -P MyProject --allow-scripts yes
 ```
-It will create these methods: Add, Delete, GetById, GetList and Update.
-Also, all the needed classes will be created (Requests, Responses, Core, Mappers, Repository and Validator).
 
-4. 
+This command will generate the following methods: Add, Delete, GetById, GetList and Update.
+It will also create all required classes (Requests, Responses, Core, Mappers, Repository, and Validator).
+
+4. Add new query to get a list of items:
+
+```bash
+dotnet new deve-crud-query-list -n GetPending -PL Orders -S Order -M Sales -P MyProject --allow-scripts yes
+```
+
+5. Add a new query to get a single response item:
+
+```bash
+dotnet new deve-crud-query -n GetLast -PL Orders -S Order -M Sales -P MyProject --allow-scripts yes
+```
+
+6. Add a new command:
+
+```bash
+dotnet new deve-crud-command -n UpdateStatus -PL Orders -S Order -M Sales -P MyProject --allow-scripts yes
+```
 
 ## Uninstall
 
