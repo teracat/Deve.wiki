@@ -1,5 +1,5 @@
 > **Note:** This documentation refers to Version 1.
-> For the updated Version 2 documentation, see the [Installation page](https://github.com/teracat/Deve/wiki/Installation).
+> For the updated Version 2 documentation, see [Installation](https://github.com/teracat/Deve/wiki/Installation).
 
 ## Prerequisites
 - .NET 8
