@@ -19,11 +19,13 @@ It is designed to be flexible and adaptable, allowing you to change data access 
 ## Project Structure
 
 - **/Api**: Allow communication to the Core from another machine or application.
-- **/Client**: Client apps (application of any type: Console, Service, MAUI, WPF, Web, etc.).
+- **/Clients**: Client apps (application of any type: Console, Service, MAUI, WPF, Web, etc.).
 - **/Common**: Contains definitions used in the other projects and useful methods that can be used in any project.
 - **/Common.Api**: Contains common definitions used in the Api project.
+- **/Common.Modules**: Contains common definitions used in Module projects.
 - **/Core**: Contains core IData implementation to be used in embedded applications.
 - **/Extra**: Projects that use additional nugget packages like Log Providers that can be included in your projects to use other Log providers (NLog, log4net or NetCore system). In the Common there are some basic Log Providers (Console, Debug and Trace). There is also the Auth.Jwt to use JWT tokens.
+- **/Modules**: Contains the code for each Module.
 - **Sdk**: Library used by the Clients to communicate with the Api (Http).
 - **/Tests**: Tests on the other projects.
 
@@ -31,7 +33,7 @@ It is designed to be flexible and adaptable, allowing you to change data access 
 
 Embedded Clients do not use the SDK; instead, they include the Core in the project so you can deploy an application that does not need an API to be used. This could be an application that accesses a Database which is in the same computer or network.
 
-Sdk Clients use the SDK project, which means that the API will have to be published. It is up to you where the API is published. This is useful if you plan to publish the API project to the cloud. To test it, you may need to change the URL to connect to in [ApiConstants](https://github.com/teracat/Deve/blob/main/Common/ApiConstants.cs) for External SDK or in [ApiInternalConstants](https://github.com/teracat/Deve/blob/main/Internal/Common/ApiInternalConstants.cs) for Internal SDK.
+Sdk Clients use the SDK project, which means that the API will have to be published. It is up to you where the API is published. This is useful if you plan to publish the API project to the cloud. To test it, you may need to change the URL to connect to in [SdkConstants](https://github.com/teracat/Deve/blob/main/Sdk/SdkConstants.cs).
 
 In the Client applications, you should use the IData interface as the connector to the data. This way, you can change your application from Embedded to Sdk, or vice versa, just by changing the referenced project and the class used as the IData implementation.
 
@@ -39,6 +41,7 @@ In the Client applications, you should use the IData interface as the connector 
 
 - Clients
 - Api
+- Sdk (optional)
 
 ## Docker
 You can run Deve.Api using Docker and docker compose, making it easier to test or deploy the API project in an isolated environment.
@@ -50,6 +53,12 @@ In the .docker directory there are the following files:
 - compose.override.yml: definitions file for development.
 - compose.prod.yml: definitions file for production.
 - https/dev_cert.pfx: certificate file to be able to use HTTPS in the development container.
+- Dockerfile.Grafana: used to containerize Grafana.
+- Dockerfile.Prometheus: used to containerize Prometheus.
+- grafana/provisioning/dashboards/*: Dashboards imported to Grafana.
+- grafana/provisioning/datasources/datasource.yml: To configure Prometheus as the data source for Grafana dashboards.
+- prometheus/prometheus.dev.yml: Used in development environment to target the local api.
+- prometheus/prometheus.prod.yml: Used in production environment (AKS) to target the api node.
 
 ### How to use it
 1. Enter the [.docker](https://github.com/teracat/Deve/tree/main/.docker) directory:
