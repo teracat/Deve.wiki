@@ -45,7 +45,7 @@ Once the template is installed, you can create new projects using it.
 
 **Note:** Don't use punctuation marks in the name, it will also be used as the namespace.
 
-### New commands in Version 2
+## New commands in Version 2
 
 1. Enter into the new project folder:
 
