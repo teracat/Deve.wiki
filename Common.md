@@ -1,3 +1,6 @@
+> **Note:** This documentation refers to Version 2.
+> For the old Version 1 documentation, see the [Common v1](https://github.com/teracat/Deve/wiki/Common-v1).
+
 Library used in all the other projects with definitions and methods that are common.
 
 ## Constants
@@ -5,42 +8,42 @@ Library used in all the other projects with definitions and methods that are com
 There are two classes which defines constants:
 
 - [Constants](https://github.com/teracat/Deve/blob/main/Common/Constants.cs): define constants that can be used in any project (for example, the languages available).
-- [ApiConstants](https://github.com/teracat/Deve/blob/main/Common/ApiConstants.cs): contains constants used by the API and SDK projects (for example: the URL to access the APIs from SDK or the paths and methods used for the communication).
+- [SdkConstants](https://github.com/teracat/Deve/blob/main/Sdk/SdkConstants.cs): contains constants used by the SDK project (for example: the URL to access the APIs from SDK or the paths and methods used for the communication).
+- ModuleConstants: each module has its own Constants file (for example: [CustomersConstants](https://github.com/teracat/Deve/blob/main/Common/Customers/CustomersConstants.cs))
 
 ## [Utils](https://github.com/teracat/Deve/blob/main/Common/Utils.cs)
 
-Contains methods that can be used in any project. For example, some methods to generate the Result that is returned by every method in DataSource, Core, API and SDK.
+Contains methods that can be used in any project.
 
-## [IDataCommon](https://github.com/teracat/Deve/blob/main/Common/Data/IDataCommon.cs)
+## [IData](https://github.com/teracat/Deve/blob/main/Common/Data/IData.cs)
 
-Base interface for _IData_ in the Internal and External projects. These will have to be implemented in Core, Api and Sdk projects.
+Interface used to access all the methods. It will contain a property for every module which will have its own interface.
 
-For example, it includes the IAuthenticate which is used to Login.
+For example, it includes the [IAutData](https://github.com/teracat/Deve/blob/main/Common/Auth/IAuthData.cs) which is used to Login.
 
-## [Model](https://github.com/teracat/Deve/tree/main/Common/Model)
+## [Dto](https://github.com/teracat/Deve/tree/main/Common/Dto)
 
-Includes classes definitions that can be used in any project. For example: the ClientBasic that is used from both Internal and External implementations.
+It includes the different results that the projects can return in every method execution:
 
-It also includes the different results that the projects can return in every method execution:
+- [IResult](https://github.com/teracat/Deve/blob/main/Common/Dto/Responses/Results/IResult.cs): interface that must be implemented by all the Result classes.
+- [Result](https://github.com/teracat/Deve/blob/main/Common/Dto/Responses/Results/Result.cs): basic result type with error information and if the execution succeeded.
+- [ResultGet](https://github.com/teracat/Deve/blob/main/Common/Dto/Responses/Results/ResultGet.cs): adds the Data property to get the information that method returns.
+- [ResultGetList](https://github.com/teracat/Deve/blob/main/Common/Dto/Responses/Results/ResultGetList.cs): adds some extra properties to get a list of objects which can be limited to a maximum number of items (based on the Limit property of the request).
 
-- [Result](https://github.com/teracat/Deve/blob/main/Common/Model/Result/Result.cs): basic result type with error information and if the execution succeeded.
-- [ResultGet](https://github.com/teracat/Deve/blob/main/Common/Model/Result/ResultGet.cs): inherits from Result and adds the Data property to get the information that method returns.
-- [ResultGetList](https://github.com/teracat/Deve/blob/main/Common/Model/Result/ResultGetList.cs): inherits from Result and adds some extra properties to get a list of objects which can be limited to a maximum number of items (based on the Limit property of the request).
+The enum [ResultErrorType](https://github.com/teracat/Deve/blob/main/Common/Dto/Responses/Results/ResultErrorType.cs) contains the different error types the method executions can contain. If you add a new type, you should also all it to the [Resources](https://github.com/teracat/Deve/tree/main/Common/Resources) so it can return the error message depending on the request language.
 
-The enum [ResultErrorType](https://github.com/teracat/Deve/blob/main/Common/Model/Result/ResultErrorType.cs) contains the different error types the method executions can contain. If you add a new type, you should also all it to the [Resources](https://github.com/teracat/Deve/tree/main/Common/Resources) so it can return the error message depending on the request language.
+## Requests & Responses
 
-## [Criteria](https://github.com/teracat/Deve/tree/main/Common/Criteria)
+Classes to define the request and response of every method are in every module folder.
 
-Classes to define the filters to apply when a Get method is invoked. In the Common you add the Criteria used in both External and Internal projects.
-
-You can see a sample in [Common\Criteria\CriteriaClientBasic](https://github.com/teracat/Deve/blob/main/Common/Criteria/CriteriaClientBasic.cs).
+You can see a sample in [Common\Customers\Countries](https://github.com/teracat/Deve/tree/main/Common/Customers/Countries).
 
 ## [Localize](https://github.com/teracat/Deve/tree/main/Common/Localize)
 
 [ErrorLocalize](https://github.com/teracat/Deve/blob/main/Common/Localize/ErrorLocalize.cs) is used to return the error description for a [ResultErrorType](https://github.com/teracat/Deve/blob/main/Common/Model/Result/ResultErrorType.cs) in the preferred language using the [ErrorTypesResource](https://github.com/teracat/Deve/blob/main/Common/Resources/ErrorTypesResource.resx).
 
 
-## [Log](https://github.com/teracat/Deve/tree/main/Common/Logging/Log.cs)
+## [Log](https://github.com/teracat/Deve/blob/main/Common/Logging/Log.cs)
 
 The Log class allows to generate logs in any project, you just need to add the Providers you want to use.
 
