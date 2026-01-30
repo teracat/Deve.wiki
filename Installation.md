@@ -1,5 +1,5 @@
 ## Prerequisites
-- .NET 8
+- .NET 10
 - Visual Studio or Visual Studio Code
 
 ## Step-by-Step Installation Guide
@@ -38,12 +38,36 @@ Once the template is installed, you can create new projects using it.
 
 2. Create the new project:
    ```bash
-   dotnet new deve -n YourNewProjectName
+   dotnet new deve -n MyProject
 
-3. In the folder YourNewProjectName you will have the newly created project
+3. In the folder MyProject you will have the newly created project
 
 
 **Note:** Don't use punctuation marks in the name, it will also be used as the namespace.
+
+### New commands in Version 2
+
+1. Enter into the new project folder:
+
+```bash
+cd MyProject
+```
+
+2. Create a new module:
+
+```bash
+dotnet new deve-module -n Sales -P MyProject --allow-scripts yes
+```
+
+3. Create new CRUD methods:
+
+```bash
+dotnet new deve-crud -n Orders -S Order -M Sales -P MyProject --allow-scripts yes
+```
+It will create these methods: Add, Delete, GetById, GetList and Update.
+Also, all the needed classes will be created (Requests, Responses, Core, Mappers, Repository and Validator).
+
+4. 
 
 ## Uninstall
 
