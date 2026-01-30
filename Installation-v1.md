@@ -1,0 +1,83 @@
+> **Note:** This documentation refers to Version 1.
+> For the updated Version 2 documentation, see the [Installation page](https://github.com/teracat/Deve/wiki/Installation).
+
+## Prerequisites
+- .NET 8
+- Visual Studio or Visual Studio Code
+
+## Step-by-Step Installation Guide
+
+You can install the template from Nuget.org or by downloading the repository:
+
+### Install the template from Nuget.org
+
+using this method, you don't need to download the repository.
+
+1. Install the template:
+   ```bash
+   dotnet new install Teracat.Deve
+
+### Install the template downloading the repository
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/teracat/Deve.git
+
+2. Navigate to the project directory:
+   ```bash
+   cd Deve
+
+3. Create new dotnet template:
+   ```bash
+   dotnet new install ./
+
+### Create a new project from the template
+
+Once the template is installed, you can create new projects using it.
+
+1. Navigate to the base path where you want to create your new project
+   ```bash
+   cd /path
+
+2. Create the new project:
+   ```bash
+   dotnet new deve -n YourNewProjectName
+
+3. In the folder YourNewProjectName you will have the newly created project
+
+
+**Note:** Don't use punctuation marks in the name, it will also be used as the namespace.
+
+## Uninstall
+
+### If it was installed from Nuget.org
+
+1. Uninstall the template:
+   ```bash
+   dotnet new uninstall Teracat.Deve
+
+### If it was installed by downloading the repository:
+
+1. Navigate to the path where the project was downloaded:
+   ```bash
+   cd /path
+
+2. Uninstall the template:
+   ```bash
+   dotnet new uninstall ./
+
+
+## Install an Older Version  
+
+If you don't want to use the latest version, you can install an older version of the template:  
+
+1. Choose the version you want (check the [Versions](https://github.com/teracat/Deve/wiki/Versions) section of the Wiki for more details).  
+
+2. Install the template with that version:  
+   ```bash  
+   dotnet new install Teracat.Deve::x.x.x  
+
+3. Now you can create a new project.
+
+You can also find older version branches in the repository.  
+
