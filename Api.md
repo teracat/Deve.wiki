@@ -1,3 +1,6 @@
+> **Note:** This documentation refers to Version 2.
+> For the old Version 1 documentation, see the [Api v1](https://github.com/teracat/Deve/wiki/Api-v1).
+
 ## Credentials
 You can use the following credentials to test the APIs:
 
@@ -8,32 +11,34 @@ This user has the Admin role.
 
 ## Projects
 
-* **Common.Api**: Contains the Program implementation and Controllers used in both Internal and External. The Middlewares, Filters, Authentication and more are defined in this project and are shared between Internal and External.  
+* **Common.Api**: Contains the [ApiBuilder](https://github.com/teracat/Deve/blob/main/Common.Api/ApiBuilder.cs) implementation and some Helpers to be used in the Api project. The Middlewares, Filters, Authentication and more are defined in this project and can be shared in different Api projects when needed.  
 
-* **External.Api**: Contains Controllers used only for External projects (third parties).
-* **Internal.Api**: Contains Controllers used only for Internal projects.
+* **Common.Modules**: Containes common definitions used by Modules.  
 
-## Core
+* **Api**: Main Api project to run all modules endpoints.  
 
-All calls received by API projects are forwarded to the Core.
+* **Core**: Implementation of the IData to be used in embedded Clients.  
 
-Each Controller receives an instance of the Core class that it needs. The Core classes are injected in the Program class using the method defined in [ServiceCollectionExtensions](Common.Api/Helpers/ServiceCollectionExtensions.cs).
+* **Modules**: Contains a folder for each module which will contain all the endpoints, queries and commands, handlers and validators.
 
-In the API projects the Core instances will not be shared by every call so it can contain different options and different user information that is performing the call.
+Each Module has its own Core class which implements its own IData interface. For example, The Customers module defines the [ICustomersData](https://github.com/teracat/Deve/blob/main/Common/Customers/ICustomersData.cs) in the Common project. The implementation is the [Core](https://github.com/teracat/Deve/blob/main/Modules/Customers/Core.cs) class in its own project.
 
-For example, the [Internal\Api\Controllers\ControllerCountry](https://github.com/teracat/Deve/blob/main/Internal/Api/Controllers/ControllerCountry.cs) needs [IDataCountry](https://github.com/teracat/Deve/blob/main/Internal/Common/Data/IDataCountry.cs) which is implemented by [CoreCountry](https://github.com/teracat/Deve/blob/main/Core/CoreCountry.cs).
 
 ## User
 
-The information of the user making the call is obtained using the [Common.Api\Auth\DefaultAuthenticationHandler](https://github.com/teracat/Deve/blob/main/Common.Api/Auth/DefaultAuthenticationHandler.cs) and then the class [Common.Api\Auth\ContextAccessorUserIdentityService](https://github.com/teracat/Deve/blob/main/Common.Api/Auth/ContextAccessorUserIdentityService.cs) is injected as the implementation of the interface [Auth\UserIdentityService\IUserIdentityService](https://github.com/teracat/Deve/blob/main/Auth/UserIdentityService/IUserIdentityService.cs#L6) that the Core classes need.
+The information of the user making the call is obtained using the [Common.Api\Auth\DefaultAuthenticationHandler](https://github.com/teracat/Deve/blob/main/Common.Api/Auth/DefaultAuthenticationHandler.cs) and then the class [Common.Api\Auth\HttpContextUserIdentityService](https://github.com/teracat/Deve/blob/main/Common.Api/Auth/HttpContextUserIdentityService.cs) is injected as the implementation of the interface [Common.Modules\Auth\UserIdentityService\IUserIdentityService](https://github.com/teracat/Deve/blob/main/Common.Modules/Auth/UserIdentityService/IUserIdentityService.cs) that the Core classes need.
 
-This way, the Core uses an instance for every call which contains information about the user who made the call.
+This way, it's used an instance for every call which contains information about the user who made the call.  
 
-The Core is responsible to check the permissions (using the Auth project, check the [Auth Wiki](https://github.com/teracat/Deve/wiki/Auth#permissions)) in every method to decide if an anonymous user can make that call or if the authenticated user is granted to call it.
+Every endpoint is responsible to check the permissions in every method to decide if an anonymous user can make that call or if the authenticated user is granted to call it. To classes are provided to simplify it:  
+
+* [Common.Modules\Behaviors\MustBeAdminBehavior](https://github.com/teracat/Deve/blob/main/Common.Modules/Behaviors/MustBeAdminBehavior.cs): Used to required the user to have the Admin role (Example: to add a new User the Admin role is required using the class [Modules\Identity\Users\Add\IsAdminBehavior](https://github.com/teracat/Deve/blob/main/Modules/Identity/Users/Add/IsAdminBehavior.cs))  
+
+* [Common.Modules\Behaviors\MustBeAuthenticatedBehavior](https://github.com/teracat/Deve/blob/main/Common.Modules/Behaviors/MustBeAuthenticatedBehavior.cs): Used to required the user to have the Admin role (Example: to get a client's information the user must be authenticated [Modules\Customers\Clients\GetById\IsAuthenticatedBehavior](https://github.com/teracat/Deve/blob/main/Modules/Customers/Clients/GetById/IsAuthenticatedBehavior.cs))  
 
 ## RateLimiter
 
-In the [Common.Api\Program](https://github.com/teracat/Deve/blob/main/Common.Api/Program.cs), the _RateLimiter_ is added as a service to limit the access to the APIs to avoid brute force attacks.
+In the [Common.Api\ApiBuilder](https://github.com/teracat/Deve/blob/main/Common.Api/ApiBuilder.cs), the _RateLimiter_ is added as a service to limit the access to the APIs to avoid brute force attacks.
 It's prepared to have different settings depending on whether the request is authenticated or not. You can change the limits in the [Common.Api\Helpers\RateLimiterHelper](https://github.com/teracat/Deve/blob/main/Common.Api/Helpers/RateLimiterHelper.cs) class.
 The default implementation sets the following limits:
 - Unauthenticated requests: allow a maximum of 20 request per minute without queue.
@@ -43,59 +48,25 @@ You can learn more about the RateLimiter in [Rate limiting middleware in ASP.NET
 
 ## StatusCode
 
-The API passes all the requests to the Core. The Core process them an returns a [Common\Model\Result\Result](https://github.com/teracat/Deve/blob/main/Common/Model/Result/Result.cs) which might contain multiple errors.
-The class [Common.Api\Helpers\ResultResponseFilter](https://github.com/teracat/Deve/blob/main/Common.Api/Helpers/ResultResponseFilter.cs) is used to translate the first error received from the Core (if any) and translate it to change the response _StatusCode_ depending on the error Type.
+The Endpoint uses the module custom IData to pass the request to the Core. The Core will call the Handler and a [Common\Dto\Responses\Results\IResult](https://github.com/teracat/Deve/blob/main/Common/Dto/Responses/Results/IResult.cs) which might contain multiple errors.
+The class [Common.Modules\ResultResponseFilter](https://github.com/teracat/Deve/blob/main/Common.Modules/ResultResponseFilter.cs) is used to translate the first error received from the Handler (if any) and translate it to change the response _StatusCode_ depending on the error Type.
 
 The helper class [Common.Api\Helpers\TooManyRequestsMiddleware](https://github.com/teracat/Deve/blob/main/Common.Api/Helpers/TooManyRequestsMiddleware.cs) returns the body with the error information when the _StatusCode_ is _TooManyRequests_ (generated by the RateLimiter). This is done so the API always returns a body with information about the result, regardless of the _StatusCode_.
 
+In the ApiBuilder, and ExceptionHandler is added to return the same format when an unhandled exception is thwown.
+
 ## Authentication
 
-They use, by default, the [Extra\Auth.Jwt\TokenManagerJwt](https://github.com/teracat/Deve/blob/main/Extra/Auth.Jwt/TokenManagerJwt.cs) implementation of [Auth\TokenManagers\ITokenManager](https://github.com/teracat/Deve/blob/main/Auth/TokenManagers/ITokenManager.cs) (which is responsible of the token creation and validation). To use the JWT implementation, the [Extra\Auth.Jwt](https://github.com/teracat/Deve/tree/main/Extra/Auth.Jwt) project is added to [Common.Api](https://github.com/teracat/Deve/tree/main/Common.Api).
-If you don't want to use JWT, you can remove that project from the references and remove the lines which creates the TokenManagerJwt and that check the keys are valid from [Common.Api\Program](https://github.com/teracat/Deve/blob/main/Common.Api/Program.cs):
+They use, by default, the [Extra\Auth.Jwt\JwtTokenManager](https://github.com/teracat/Deve/blob/main/Extra/Auth.Jwt/JwtTokenManager.cs) implementation of [Common.Modules\Auth\TokenManagers\ITokenManager](https://github.com/teracat/Deve/blob/main/Common.Modules/Auth/TokenManagers/ITokenManager.cs) (which is responsible of the token creation and validation). To use the JWT implementation, the [Extra\Auth.Jwt](https://github.com/teracat/Deve/tree/main/Extra/Auth.Jwt) project is added to [Common.Api](https://github.com/teracat/Deve/tree/main/Common.Api).
+If you don't want to use JWT, you can remove that project from the references and remove the lines which create the JwtTokenManager and that check the keys are valid from [Common.Api\ApiBuilder](https://github.com/teracat/Deve/blob/main/Common.Api/ApiBuilder.cs):
 
-If you remove it, you should uncomment the lines just after to use the [Auth\TokenManagers\TokenManagerCrypt](https://github.com/teracat/Deve/blob/main/Auth/TokenManagers/TokenManagerCrypt.cs) with DataProtectionProvider.
+If you remove it, you should uncomment the lines just after to use the [Common.Modules\Auth\TokenManagers\TokenManagerCrypt](https://github.com/teracat/Deve/blob/main/Common.Modules/Auth/TokenManagers/TokenManagerCrypt.cs) with DataProtectionProvider.
 
 **Important:**
-To use JWT, you must change the Keys in [Internal\Api\appsettings.json](https://github.com/teracat/Deve/blob/main/Internal/Api/appsettings.json).
+To use JWT, you must change the Keys in [Api\appsettings.json](https://github.com/teracat/Deve/blob/main/Api/appsettings.json).
 
-The token will expire after the hours defined in the following constant in [Auth\AuthConstants](https://github.com/teracat/Deve/blob/main/Auth/AuthConstants.cs):
+The token will expire after the hours defined in the following constant in [Common\Auth\AuthConstants](https://github.com/teracat/Deve/blob/main/Common/Auth/AuthConstants.cs):
 
 `public const int TokenExpiresInHours = 24;`
 
 The class [Common.Api\Auth\DefaultAuthenticationHandler](https://github.com/teracat/Deve/blob/main/Common.Api/Auth/DefaultAuthenticationHandler.cs) will take the token from the _Authorization_ header and will use the _ITokenManager_ to validate it.
-
-## Use cases
-
-**Methods used in both Internal and External**
-
-Create the Controller in the [Common.Api\Controllers](https://github.com/teracat/Deve/tree/main/Common.Api/Controllers) folder. Check the [Common.Api\Controllers\ControllerAuth](https://github.com/teracat/Deve/blob/main/Common.Api/Controllers/ControllerAuth.cs) for an example.
-
-**Methods only for External access**
-
-Create the Controller in the [External\Api\Controllers](https://github.com/teracat/Deve/tree/main/External/Api/Controllers) folder. Check existing classes there (for example [ControllerCountry](https://github.com/teracat/Deve/blob/main/External/Api/Controllers/ControllerCountry.cs)).
-
-**Methods only for Internal access**
-
-Create the Controller in the [Internal\Api\Controllers](https://github.com/teracat/Deve/tree/main/Internal/Api/Controllers) project. Check existing classes there (for example [ControllerUser](https://github.com/teracat/Deve/blob/main/Internal/Api/Controllers/ControllerUser.cs)).
-
-**Methods to get some data**
-
-They can inherit from:
-- [ControllerBaseXXX](https://github.com/teracat/Deve/blob/main/Common.Api/Controllers/ControllerBaseDeve.cs). XXX will be the name of your project when created from this template (check [Installation](https://github.com/teracat/Deve/wiki/Installation) section), in this repository its name is _ControllerBaseDeve_.
-- [ControllerBaseGet](https://github.com/teracat/Deve/blob/main/Common.Api/Controllers/ControllerBaseGet.cs) which simplifies the implementation.
-
-Check the controllers in [External\Api\Controllers](https://github.com/teracat/Deve/tree/main/External/Api/Controllers) folder, for example [External\Api\Controllers\ControllerCountry](https://github.com/teracat/Deve/blob/main/External/Api/Controllers/ControllerCountry.cs).
-
-You can also check the Controller [Internal\Api\Controllers\ControllerStats](https://github.com/teracat/Deve/blob/main/Internal/Api/Controllers/ControllerStats.cs) in _Internal\Api\Controllers_.
-
-**Methods to get, add, update and delete some data**
-
-They should inherit from [ControllerBaseAll](https://github.com/teracat/Deve/blob/main/Common.Api/Controllers/ControllerBaseAll.cs).
-
-Check the controllers in [Internal\Api\Controllers](https://github.com/teracat/Deve/tree/main/Internal/Api/Controllers) folder. For example [Internal\Api\Controllers\ControllerCountry](https://github.com/teracat/Deve/blob/main/Internal/Api/Controllers/ControllerCountry.cs).
-
-**Methods to get, add, update and delete some data with some extra method**
-
-They should inherit from [ControllerBaseAll](https://github.com/teracat/Deve/blob/main/Common.Api/Controllers/ControllerBaseAll.cs) too and add the extra methods needed.
-
-Check the controller [Internal\Api\Controllers\ControllerClient](https://github.com/teracat/Deve/blob/main/Internal/Api/Controllers/ControllerClient.cs).
