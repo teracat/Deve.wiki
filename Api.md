@@ -30,11 +30,7 @@ The information of the user making the call is obtained using the [Common.Api\Au
 
 This way, it's used an instance for every call which contains information about the user who made the call.  
 
-Every endpoint is responsible to check the permissions in every method to decide if an anonymous user can make that call or if the authenticated user is granted to call it. To classes are provided to simplify it:  
-
-* [Common.Modules\Behaviors\MustBeAdminBehavior](https://github.com/teracat/Deve/blob/main/Common.Modules/Behaviors/MustBeAdminBehavior.cs): Used to required the user to have the Admin role (Example: to add a new User the Admin role is required using the class [Modules\Identity\Users\Add\IsAdminBehavior](https://github.com/teracat/Deve/blob/main/Modules/Identity/Users/Add/IsAdminBehavior.cs))  
-
-* [Common.Modules\Behaviors\MustBeAuthenticatedBehavior](https://github.com/teracat/Deve/blob/main/Common.Modules/Behaviors/MustBeAuthenticatedBehavior.cs): Used to required the user to have the Admin role (Example: to get a client's information the user must be authenticated [Modules\Customers\Clients\GetById\IsAuthenticatedBehavior](https://github.com/teracat/Deve/blob/main/Modules/Customers/Clients/GetById/IsAuthenticatedBehavior.cs))  
+Read more about [permissions in the Auth page](https://github.com/teracat/Deve/wiki/Auth#permissions).
 
 ## RateLimiter
 
