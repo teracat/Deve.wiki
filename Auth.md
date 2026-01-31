@@ -1,26 +1,22 @@
 > **Note:** This documentation refers to Version 2.
 > For the old Version 1 documentation, see the [Auth v1](https://github.com/teracat/Deve/wiki/Auth-v1).
 
-The [Auth](https://github.com/teracat/Deve/tree/main/Auth) module is responsible for verifying user credentials and creating and validating tokens for the API projects. It is also responsible for checking permissions.
+The [Auth](https://github.com/teracat/Deve/tree/main/Modules/Auth) module is responsible for verifying user credentials and creating and validating tokens for the API projects. It is also responsible for checking permissions.
 
-## [ITokenManager](https://github.com/teracat/Deve/blob/main/Auth/TokenManagers/ITokenManager.cs)
+## [ITokenManager](https://github.com/teracat/Deve/blob/main/Common.Modules/Auth/TokenManagers/ITokenManager.cs)
 Responsible to create and validate tokens.
-The default implementation uses the ICrypt to encrypt/decrypt the token content: [Auth\TokenManagers\TokenManagerCrypt](https://github.com/teracat/Deve/blob/main/Auth/TokenManagers/TokenManagerCrypt.cs).
-There is also an implementation to use JWT: [Extra\Auth.Jwt\TokenManagerJwt](https://github.com/teracat/Deve/blob/main/Extra/Auth.Jwt/TokenManagerJwt.cs) in the project [Extra\Auth.Jwt](https://github.com/teracat/Deve/tree/main/Extra/Auth.Jwt). The API projects are configured to use it. If you remove it, then the TokenManagerCrypt implementation should be used with DataProtectionProvider ([see comments in code](https://github.com/teracat/Deve/blob/0d74fbc3b865a11376b8e6cae15a5a685f659e72/Common.Api/Program.cs#L169)).
+The default implementation uses the ICrypt to encrypt/decrypt the token content: [Common.Modules\Auth\TokenManagers\TokenManagerCrypt](https://github.com/teracat/Deve/blob/main/Common.Modules/Auth/TokenManagers/TokenManagerCrypt.cs).
+There is also an implementation to use JWT: [Extra\Auth.Jwt\JwtTokenManager](https://github.com/teracat/Deve/blob/main/Extra/Auth.Jwt/JwtTokenManager.cs) in the project [Extra\Auth.Jwt](https://github.com/teracat/Deve/tree/main/Extra/Auth.Jwt). The API project is configured to use it. If you remove it, then the TokenManagerCrypt implementation should be used with DataProtectionProvider ([see comments in code](https://github.com/teracat/Deve/blob/b12b5c6b8ee4bedd0c98d35f21af9cab9868219c/Common.Api/ApiBuilder.cs#L331)).
 
-## [ICrypt](https://github.com/teracat/Deve/blob/main/Auth/Crypt/ICrypt.cs)
+## [ICrypt](https://github.com/teracat/Deve/blob/main/Common/Crypt/ICrypt.cs)
 Used to encrypt/decrypt strings.
-The default implementation uses AES: [Auth\Crypt\CryptAes](https://github.com/teracat/Deve/blob/main/Auth/Crypt/CryptAes.cs).
+The default implementation uses AES: [Common\Crypt\CryptAes](https://github.com/teracat/Deve/blob/main/Common/Crypt/CryptAes.cs).
 The default constructor (used by the default constructor of TokenManagerCrypt) auto generates Key and IV to encrypt/decrypt data, so if you don't use your own keys, new keys will be used on every instance.
 
 ## [IHash](https://github.com/teracat/Deve/blob/main/Auth/Hash/IHash.cs)
 Used to calc the hash of the user password.
-The default implementation uses SHA512.
+The default implementation uses [SHA512](https://github.com/teracat/Deve/blob/main/Common/Hash/HashSha512.cs).
 
-## [IAuth](https://github.com/teracat/Deve/blob/main/Auth/IAuth.cs)
-Inherits from [Common\Authenticate\IAuthentication](https://github.com/teracat/Deve/blob/main/Common/Authenticate/IAuthenticate.cs) and adds some extra properties useful in the [Core](https://github.com/teracat/Deve/tree/main/Core) project. It defines a method to check the permissions for the user (if it is authenticated):
-
-`Task<PermissionResult> IsGranted(UserIdentity? user, PermissionType type, PermissionDataType dataType);`
 
 ## Permissions
 
