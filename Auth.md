@@ -1,4 +1,7 @@
-The [Auth](https://github.com/teracat/Deve/tree/main/Auth) project is responsible for verifying user credentials and creating and validating tokens for the API projects. It is also responsible for checking permissions.
+> **Note:** This documentation refers to Version 2.
+> For the old Version 1 documentation, see the [Auth v1](https://github.com/teracat/Deve/wiki/Auth-v1).
+
+The [Auth](https://github.com/teracat/Deve/tree/main/Auth) module is responsible for verifying user credentials and creating and validating tokens for the API projects. It is also responsible for checking permissions.
 
 ## [ITokenManager](https://github.com/teracat/Deve/blob/main/Auth/TokenManagers/ITokenManager.cs)
 Responsible to create and validate tokens.
@@ -21,20 +24,10 @@ Inherits from [Common\Authenticate\IAuthentication](https://github.com/teracat/D
 
 ## Permissions
 
-- [Auth\Permissions\PermissionType](https://github.com/teracat/Deve/blob/main/Auth/Permissions/PermissionType.cs): defines the type of action the user is trying to perform.
-- [Auth\Permissions\PermissionDataType](https://github.com/teracat/Deve/blob/main/Auth/Permissions/PermissionDataType.cs): defines the type of data the user is trying to perform the action on.
-- [Auth\Permissions\PermissionResult](https://github.com/teracat/Deve/blob/main/Auth/Permissions/PermissionResult.cs): defines the result of the permission check.
+In version 2, each endpoint is responsible to check if the user is authorized to perform that action.
 
-Check the implementation of the _IsGranted_ method in [Auth\AuthMain](https://github.com/teracat/Deve/blob/main/Auth/AuthMain.cs#L85).
+Every endpoint is responsible to check the permissions in every method to decide if an anonymous user can make that call or if the authenticated user is granted to call it. Two classes are provided to simplify it:  
 
-In the sample implementation:
+* [Common.Modules\Behaviors\MustBeAdminBehavior](https://github.com/teracat/Deve/blob/main/Common.Modules/Behaviors/MustBeAdminBehavior.cs): Used to required the user to have the Admin role (Example: to add a new User the Admin role is required using the class [Modules\Identity\Users\Add\IsAdminBehavior](https://github.com/teracat/Deve/blob/main/Modules/Identity/Users/Add/IsAdminBehavior.cs))  
 
-- Users, Clients & Stats: only Admins can perform any action on these types of data. 
-- ClientBasic: can be accessed only by authenticated users.
-- City, State & Country: anyone (authenticated and unauthenticated) can Get the data from these types of data but only Admins can Add, Update and Delete them.
-
-The Core uses this method to verify if the caller is granted to call that method.
-
-You can see a sample in the Add method of [CoreBaseAll](https://github.com/teracat/Deve/blob/main/Core/CoreBaseAll.cs). This is the base class of, for example, [CoreClient](https://github.com/teracat/Deve/blob/main/Core/CoreClient.cs).
-
-More information about how the Core works in the [Core Wiki](https://github.com/teracat/Deve/wiki/Core).
+* [Common.Modules\Behaviors\MustBeAuthenticatedBehavior](https://github.com/teracat/Deve/blob/main/Common.Modules/Behaviors/MustBeAuthenticatedBehavior.cs): Used to required the user to have the Admin role (Example: to get a client's information the user must be authenticated [Modules\Customers\Clients\GetById\IsAuthenticatedBehavior](https://github.com/teracat/Deve/blob/main/Modules/Customers/Clients/GetById/IsAuthenticatedBehavior.cs))  
