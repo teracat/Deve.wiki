@@ -123,7 +123,7 @@ This implementation uses **Redis** as the backing cache, allowing distributed ca
 
 ### Integration
 
-You can check the usage in [Modules\Customers\Clients\GetById\Handler](https://github.com/teracat/Deve/blob/main/Modules/Customers/Clients/GetById/Handler.cs).
+You can see a sample in [Modules\Customers\Clients\GetById\Handler](https://github.com/teracat/Deve/blob/main/Modules/Customers/Clients/GetById/Handler.cs).
 
 ```csharp
 var cacheKey = Utils.GetCacheKeyForType<ClientResponse>(request.Id);
