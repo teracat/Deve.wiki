@@ -1,3 +1,6 @@
+> **Note:** This documentation refers to Version 1.
+> In Version 2, the project DataSource has been removed. Instead, the Repository class is used in every feature inside the module project.
+
 Contains data access logic from database, files or any other data source.
 
 ## [IDataSource](https://github.com/teracat/Deve/blob/main/DataSource/IDataSource.cs)
