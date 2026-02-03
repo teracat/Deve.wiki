@@ -1,27 +1,26 @@
+> **Note:** This documentation refers to Version 2.
+> For the old Version 1 documentation, see the [Clients v1](https://github.com/teracat/Deve/wiki/Clients-v1).
+
 Client app samples are provided to show how to use the Core or the Sdk + Api to access the data.
 
 ## [Common](https://github.com/teracat/Deve/tree/main/Clients/Common)
 Base implementation used in the Console and Service sample projects.
 
-It contains the class [ClientSampleExternal](https://github.com/teracat/Deve/blob/main/Clients/Common/ClientSampleExternal.cs) which performs some calls to the External Api using the External Sdk. It also contains the [ClientSampleInternal](https://github.com/teracat/Deve/blob/main/Clients/Common/ClientSampleInternal.cs) which uses the Internal Sdk and Api.
-
-The difference is the class used as the implementation of IData ([Deve.External.IData](https://github.com/teracat/Deve/blob/main/External/Common/Data/IData.cs) vs [Deve.Internal](https://github.com/teracat/Deve/blob/main/Internal/Common/Data/IData.cs)).
-
-You have to take into account the differences between External.IData and Internal.IData (for example: in the Internal.IData you can perform add, edit or delete actions which cannot be performed in the External.IData).
+It contains the class [SampleClient](https://github.com/teracat/Deve/blob/main/Clients/Common/SampleClient.cs) which performs some calls to the Api using the Sdk project.
 
 All the results are added to the registered Log Providers.
 
 ## [Console](https://github.com/teracat/Deve/tree/main/Clients/Console)
 
-It is a Console project which registers Console provider to Log and performs External, Internal and Embedded sample calls.
+It is a Console project which registers Console provider to Log and performs Sdk and Embedded sample calls.
 
 ## [Service](https://github.com/teracat/Deve/tree/main/Clients/Service)
 
-It is a Service project which registers NetCore provider to Log and performs External, Internal and Embedded sample calls.
+It is a Service project which registers NetCore provider to Log and performs Sdk and Embedded sample calls.
 
 ## [MAUI](https://github.com/teracat/Deve/tree/main/Clients/Maui)
 
-MAUI sample client which can be used as a template. It uses the Internal.Sdk to perform calls to the Internal.Api, so you will need to run the Internal.Api to test the MAUI project. You might also need to change the URL of the Api in the [ApiInternalConstants](https://github.com/teracat/Deve/blob/main/Internal/Common/ApiInternalConstants.cs).
+MAUI sample client which can be used as a template. It uses the Sdk to perform calls to the Api, so you will need to run the Api to test the MAUI project. You might also need to change the URL of the Api in the [SdkConstants](https://github.com/teracat/Deve/blob/main/Sdk/SdkConstants.cs).
 
 To test it on an Android device or emulator, you might need to use a tool like [ngrok](https://ngrok.com/).
 
@@ -34,7 +33,7 @@ It contains:
 - Some sample Page
 - Some sample ViewModel
 - Translatable strings
-- Colors and Styles 
+- Colors and Styles
 - Light and Dark Themes
 - Dependency Injection
 
