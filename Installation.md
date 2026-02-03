@@ -62,32 +62,44 @@ cd MyProject
 dotnet new deve-module -n Sales -P MyProject --allow-scripts yes
 ```
 
-3. Create new CRUD methods:
+3. Create a new feature with CRUD methods:
 
 ```bash
-dotnet new deve-crud -n Orders -S Order -M Sales -P MyProject --allow-scripts yes
+dotnet new deve-feature-crud -n Orders -S Order -M Sales -P MyProject --allow-scripts yes
 ```
 
 This command will generate the following methods: Add, Delete, GetById, GetList and Update.
 It will also create all required classes (Requests, Responses, Core, Mappers, Repository, and Validator).
 
-4. Add new query to get a list of items:
+4. Add a new query to get a list of items:
 
 ```bash
-dotnet new deve-crud-query-list -n GetPending -PL Orders -S Order -M Sales -P MyProject --allow-scripts yes
+dotnet new deve-method-query-list -n GetPending -PL Orders -S Order -M Sales -P MyProject --allow-scripts yes
 ```
 
 5. Add a new query to get a single response item:
 
 ```bash
-dotnet new deve-crud-query -n GetLast -PL Orders -S Order -M Sales -P MyProject --allow-scripts yes
+dotnet new deve-method-query -n GetLast -PL Orders -S Order -M Sales -P MyProject --allow-scripts yes
 ```
 
 6. Add a new command:
 
 ```bash
-dotnet new deve-crud-command -n UpdateStatus -PL Orders -S Order -M Sales -P MyProject --allow-scripts yes
+dotnet new deve-method-command -n UpdateStatus -PL Orders -S Order -M Sales -P MyProject --allow-scripts yes
 ```
+
+7. Create a new feature with no methods:
+
+```bash
+dotnet new deve-feature-empty -n Deliveries -S Delivery -M Sales -P MyProject --allow-scripts yes
+```
+After creating an empty feature, you must add at least one method, for example:
+
+```bash
+dotnet new deve-method-command -n SetDelivered -PL Deliveries -S Delivery -M Sales -P MyProject --allow-scripts yes
+```
+
 
 ## Uninstall
 
