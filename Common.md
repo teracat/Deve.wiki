@@ -74,7 +74,7 @@ You can also include arguments in log messages. Depending on the logging provide
 
 This messages with be sent to all the providers registered in _Log.Providers_.
 
-## Cache
+## [Cache](https://github.com/teracat/Deve/blob/main/Common/Cache/)
 
 The **Common** project in Deve includes built-in support for caching to optimize performance and reduce redundant data access operations. This is particularly useful when certain data does not change frequently and can be reused across requests.
 
@@ -143,3 +143,54 @@ When a Client is updated or deleted, the client response data is deleted from th
 var cacheKey = Utils.GetCacheKeyForType<ClientResponse>(id);
 cache.Remove(cacheKey);
 ```
+
+
+## [Shield](https://github.com/teracat/Deve/tree/main/Common.Modules/Shield)
+
+It's used to protect the Login and RefreshToken methods from being used an unlimited number of times.
+
+### [ShieldMain](https://github.com/teracat/Deve/blob/main/Common.Modules/Shield/ShieldMain.cs)
+
+Class that implements the protection of a method call to a maximum number of attempts.
+
+It keeps in-memory information about the protected calls made from an origin identified by the OriginId in the [DataOptions](https://github.com/teracat/Deve/blob/main/Common/Data/DataOptions.cs). This in-memory information is removed after some time using a Timer.
+
+Check the [Modules\Auth\Login\Handler](https://github.com/teracat/Deve/blob/main/Modules/Auth/Login/Handler.cs) to see a sample:
+
+```csharp
+var resShield = await shield.Protect(options, shieldItemConfig);
+if (!resShield.Success)
+{
+    return Result.FailGet<LoginResponse>(resShield);
+}
+```
+
+This call will check if the origin has been locked. It will also check if only the calling method has been locked for that origin.
+
+If it is locked, it will check if the lock time has passed to unlock it.
+
+```csharp
+await shield.SetAttemptResult(succeeded, options, shieldItemConfig);
+```
+
+This will inform the Shield if the call succeeded or not.
+
+If it has not been successful, it will increase the number of attempts and will check if the maximum number of attempts has been reached to lock it.
+
+If it succeeded, the number of attempts is reset to 0.
+
+Both methods, Protect and SetAttemptResult, can receive the category and method as arguments, but if not specified the calling class name will be used as the category and the calling method name will be used as the method.
+
+For example, the Login Handler doesn't pass a value to these arguments, so the methods will use "Deve.Auth.Login.Handler" as the category and "HandleAsync" as the method.
+
+For the category argument, the [CallerFilePath] is used, but it will use the full path of the file which made the call, that's why the method BuildConfigKey checks if the category is a fully qualified path and, if so, gets the filename without extension.
+
+### [ShieldItemConfig](https://github.com/teracat/Deve/blob/main/Common.Modules/Shield/ShieldItemConfig.cs)
+
+It defines the default configuration for a protected item.
+
+- MaxInvalidAttempts (default 5): Maximum number of invalid attempts.
+- LockSeconds (default 300): seconds to wait to unlock when a call is locked.
+- MaxAttemptsLockType (default Origin): What to lock if max invalid attempts is reached. It uses the enum [ShieldMaxAttemptsLockType](https://github.com/teracat/Deve/blob/main/Common.Modules/Shield/ShieldMaxAttemptsLockType.cs) which defines:
+  - OnlyMethod: only the called method will be locked.
+  - Origin: will lock all the protected methods from the same origin.
