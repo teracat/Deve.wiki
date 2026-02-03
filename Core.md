@@ -1,59 +1,28 @@
-Contains the logic implementation. All calls received by API projects are forwarded to the Core.
+> **Note:** This documentation refers to Version 2.
+> For the old Version 1 documentation, see the [Core v1](https://github.com/teracat/Deve/wiki/Core-v1).
 
-## Embedded vs Not Embedded 
+Contains the embedded version of the IData implementation.
+
+## Embedded vs Not Embedded
 
 The Core instance can be shared to be used in Embedded Client projects.
 
-- Embedded: all requests will use the same [CoreMain](https://github.com/teracat/Deve/blob/main/Core/CoreMain.cs) instance. This is used by Embedded Clients (see [Clients\Console\Program](https://github.com/teracat/Deve/blob/main/Clients/Console/Program.cs#L52) or [Clients\Service\Worker](https://github.com/teracat/Deve/blob/main/Clients/Service/Worker.cs#L40), both use [Clients\Common\ClientSampleExecutors](https://github.com/teracat/Deve/blob/main/Clients/Common/ClientSampleExecutors.cs#L30)).
-- Not Embedded: all requests will use its own implementation of the Core instance. This is used by the APIs projects so every call is treated with its own [DataOptions](https://github.com/teracat/Deve/blob/main/Common/Data/DataOptions.cs).
+- Embedded: the client will use the [MainCore](https://github.com/teracat/Deve/blob/main/Core/MainCore.cs) instance which will call every module Core implementation. This is used by Embedded Clients (see [Clients\Console\Program](https://github.com/teracat/Deve/blob/main/Clients/Console/Program.cs#L39) or [Clients\Service\Worker](https://github.com/teracat/Deve/blob/main/Clients/Service/Worker.cs#L33), both use [Clients\Common\SampleExecutorsClient](https://github.com/teracat/Deve/blob/main/Clients/Common/SampleExecutorsClient.cs#L17)).
 
-When the Shared is used, the [CoreAuth](https://github.com/teracat/Deve/blob/main/Core/CoreAuth.cs) will set the User property of the Core when a Login succeeded. This is done so the following calls are authenticated.
+> For example:  
+> [MainCore](https://github.com/teracat/Deve/blob/main/Core/MainCore.cs) -> ICustomersData ([Customers.Core](https://github.com/teracat/Deve/blob/main/Modules/Customers/Core.cs)) -> ICountryData ([Countries.Core](https://github.com/teracat/Deve/blob/main/Modules/Customers/Countries/Core.cs)) -> [Countries.GetList.Handler](https://github.com/teracat/Deve/blob/main/Modules/Customers/Countries/GetList/Handler.cs) which gets called by the mediator  
 
-## [CoreMain](https://github.com/teracat/Deve/blob/main/Core/CoreMain.cs)
 
-It implements the [ICore](https://github.com/teracat/Deve/blob/main/Core/ICore.cs) which inherits from [Internal.IData](https://github.com/teracat/Deve/blob/main/Internal/Common/Data/IData.cs).
+- Not Embedded: all requests will be made from the Sdk project to the Api project, which will receive the request in the endpoint, and it will use the Core implementation in that feature to finally call the Handler.
 
-For internal client projects, the [Internal.IData](https://github.com/teracat/Deve/blob/main/Internal/Common/Data/IData.cs) is the interface that should be used to access the data because it's implemented by the [ICore](https://github.com/teracat/Deve/blob/main/Core/ICore.cs) and the [Internal ISdk](https://github.com/teracat/Deve/blob/main/Internal/Sdk/ISdk.cs).
+> For example:  
+> [MainSdk](https://github.com/teracat/Deve/blob/main/Sdk/MainSdk.cs) -> ICustomersData ([CustomersSdk](https://github.com/teracat/Deve/blob/main/Sdk/Customers/CustomersSdk.cs)) -> ICountryData ([CountrySdk](https://github.com/teracat/Deve/blob/main/Sdk/Customers/CountrySdk.cs)) -> Http call -> [Countries.GetList.Endpoint](https://github.com/teracat/Deve/blob/main/Modules/Customers/Countries/GetList/Endpoint.cs) -> ICountryData ([Countries.Core](https://github.com/teracat/Deve/blob/main/Modules/Customers/Countries/Core.cs)) -> [Countries.GetList.Handler](https://github.com/teracat/Deve/blob/main/Modules/Customers/Countries/GetList/Handler.cs) which gets called by the mediator  
 
-It has to implement all the methods available for Internal and External projects.
+The [Login.Handler](https://github.com/teracat/Deve/blob/main/Modules/Auth/Login/Handler.cs) will update the UserIdentity property in the [IUserIdentityService](https://github.com/teracat/Deve/blob/main/Common.Modules/Auth/UserIdentityService/IUserIdentityService.cs), so when in Embedded project, the [EmbeddedUserIdentityService](https://github.com/teracat/Deve/blob/main/Common.Modules/Auth/UserIdentityService/EmbeddedUserIdentityService.cs) will get updated and the user identity will be used in the following calls.
 
-The ICore interface is used by Api projects to pass the requests to the Core project by using the 
+## [MainCore](https://github.com/teracat/Deve/blob/main/Core/MainCore.cs)
 
-## [CoreBaseGet](https://github.com/teracat/Deve/blob/main/Core/CoreBaseGet.cs)
-
-Implements the [External\Common\Data\IDataGet](https://github.com/teracat/Deve/blob/main/External/Common/Data/IDataGet.cs) to only get data of any type. That interface is defined in the External project, but it can also be used in the Internal projects (Internal\Common references the External\Common).
-
-It needs the following types:
-
-- ModelList: class that will be returned in the Get list method. 
-- Model: class returned in the Get by id.
-- Criteria: class that contains the filters to apply in the Get list method. Criteria is applied in the DataSource layer for better performance.
-
-Classes that inherit from it must define the following properties:
-
-- DataGet: access to the IDataSource property which implements the access to that data.
-- DataType: which data type use to check the permissions on the data.
-
-Check the [CoreClientBasic](https://github.com/teracat/Deve/blob/main/Core/CoreClientBasic.cs) to see a sample. This is used only by the External Api project.
-
-## [CoreBaseAll](https://github.com/teracat/Deve/blob/main/Core/CoreBaseAll.cs)
-
-Implements the [Internal\Common\Data\IDataAll](https://github.com/teracat/Deve/blob/main/Internal/Common/Data/IDataAll.cs) which inherits from [External\Common\Data\IDataGet](https://github.com/teracat/Deve/blob/main/External/Common/Data/IDataGet.cs) so it can get data but it can also add, update and delete the data.
-
-It needs the following types:
-
-- ModelList: class that will be returned in the Get list method. 
-- Model: class returned in the Get by id and in the Add/Update methods.
-- Criteria: class that contains the filters to apply in the Get list method. Criteria is applied in the DataSource layer for better performance.
-
-Classes that inherit from it must define the same properties defined for CoreBaseGet and also the following methods:
-
-- CheckRequired: check that the required fields to add or update that data are not missing in the object that is being added or updated. For example, the [CoreCountry](https://github.com/teracat/Deve/blob/main/Core/CoreCountry.cs) checks that the Name and IsoCode fields are not null or empty.
-- CheckDuplicated: check that the data that is being added or updated doesn't contain some property that's already used in another data of the same type. For example, the [CoreUser](https://github.com/teracat/Deve/blob/main/Core/CoreUser.cs) checks that the Username is not duplicated.
-
-Check the [CoreCountry](https://github.com/teracat/Deve/blob/main/Core/CoreCountry.cs) to see a sample.
-
-The External API project will use it as IDataGet, but the Internal API project will use as IDataAll.
+It implements the [IData](https://github.com/teracat/Deve/blob/main/Common/Data/IData.cs) interface.
 
 ## [Shield](https://github.com/teracat/Deve/tree/main/Core/Shield)
 
@@ -100,43 +69,6 @@ It defines the default configuration for a protected item.
 - MaxAttemptsLockType (default Origin): What to lock if max invalid attempts is reached. It uses the enum [ShieldMaxAttemptsLockType](https://github.com/teracat/Deve/blob/main/Core/Shield/ShieldMaxAttemptsLockType.cs) which defines:
   - OnlyMethod: only the called method will be locked.
   - Origin: will lock all the protected methods from the same origin.
-
-## [DataSourceWrappers](https://github.com/teracat/Deve/tree/main/Core/DataSourceWrappers)
-
-They are used to convert from the class used in the Api and Core projects to the class used in the DataSource project.
-
-For example, the [DataSourceWrapperUser](https://github.com/teracat/Deve/blob/main/Core/DataSourceWrappers/DataSourceWrapperUser.cs) is used in the class [CoreUser](https://github.com/teracat/Deve/blob/main/Core/CoreUser.cs) to process the requests received in the Core, which uses the class [UserPlainPassword](https://github.com/teracat/Deve/blob/main/Internal/Common/Model/UserPlainPassword.cs), and converts it to/from the class used by the [DataSourceUser](https://github.com/teracat/Deve/blob/main/DataSource/DataSourceUser.cs).
-
-The class UserPlainPassword will be used as the class to add or update a User and it will contain the plain password. The DataSourceWrapperUser will convert that plain password received to the password hash that will be stored and that uses the [DataSourceUser](https://github.com/teracat/Deve/blob/main/DataSource/DataSourceUser.cs).
-
-To achieve this, both UserPlainPassword and User inherits from [UserBase](https://github.com/teracat/Deve/blob/main/Internal/Common/Model/UserBase.cs) which contains all the fields of a user but the password.
-
-## Use cases
-
-**You just need to access some data**
-
-Inherit from [CoreBaseGet](https://github.com/teracat/Deve/blob/main/Core/CoreBaseGet.cs).
-
-You can see a sample in [CoreClientBasic](https://github.com/teracat/Deve/blob/main/Core/CoreClientBasic.cs).
-
-**You need to access the data but also to be able to add, update and delete**
-
-Inherit from [CoreBaseAll](https://github.com/teracat/Deve/blob/main/Core/CoreBaseAll.cs).
-
-You can see a sample in [CoreCountry](https://github.com/teracat/Deve/blob/main/Core/CoreCountry.cs).
-
-**You need to get, add, update, delete and some additional method**
-
-Inherit from [CoreBaseAll](https://github.com/teracat/Deve/blob/main/Core/CoreBaseAll.cs) and implement some custom interface defined in Internal/Common/Data.
-
-You can see a sample in [CoreClient](https://github.com/teracat/Deve/blob/main/Core/CoreClient.cs).
-
-**You need to return some data which doesn't come from the DataSource**
-
-Inherit from [CoreBase](https://github.com/teracat/Deve/blob/main/Core/CoreBase.cs), create your own interface in Internal\Common\Data and implement it.
-
-You can see a sample in [CoreStats](https://github.com/teracat/Deve/blob/main/Core/CoreStats.cs) where the method _GetClientStatus_ gets the the clients and calculate some statistics which are returned using the class [ClientStats](https://github.com/teracat/Deve/blob/main/Internal/Common/Model/ClientStats.cs) defined in Internal\Common\Model.
-
 
 ## Cache
 
