@@ -73,3 +73,73 @@ You can also include arguments in log messages. Depending on the logging provide
 
 
 This messages with be sent to all the providers registered in _Log.Providers_.
+
+## Cache
+
+The **Common** project in Deve includes built-in support for caching to optimize performance and reduce redundant data access operations. This is particularly useful when certain data does not change frequently and can be reused across requests.
+
+### ICache Interface
+
+All cache implementations in Deve follow the [`ICache`](https://github.com/teracat/Deve/blob/main/Common/Cache/ICache.cs) interface. This interface defines the basic contract for a cache service:
+
+- `TryGet<T>(key, out value)`: Attempts to retrieve a cached value.
+- `Set<T>(key, value)`: Stores a value.
+- `Set<T>(string key, T value, TimeSpan? expiry)`: Stores a value with an optional expiration time.
+- `Remove(key)`: Removes a specific key from the cache.
+- `DefaultExpiry`: Optional default expiration if none is provided.
+
+This abstraction allows switching between different caching strategies without changing the code that uses the cache.
+
+### Available Implementations
+
+#### SimpleInMemoryCache
+
+This implementation stores data in a thread-safe `ConcurrentDictionary` and supports **automatic cleanup** of expired entries using a `Timer`.
+
+- **Best for:** Lightweight applications and development/testing scenarios.
+- **Note:** Cached data is lost when the application restarts.
+- **Default behavior:** 5-minute expiration with cleanup every 5 minutes.
+
+[Common\Cache\SimpleInMemoryCaches](https://github.com/teracat/Deve/blob/main/Common/Cache/SimpleInMemoryCache.cs)
+
+#### InMemoryCache (Microsoft.Extensions.Caching.Memory)
+
+This implementation uses the .NET built-in `MemoryCache` for better control over expiration policies and memory usage.
+
+- **Best for:** ASP.NET Core apps or any production app that needs in-memory caching.
+- **Customizable:** Supports configuration via `MemoryCacheOptions`.
+
+[Extra\Cache.Memory\InMemoryCache](https://github.com/teracat/Deve/blob/main/Extra/Cache.Memory/InMemoryCache.cs)
+
+#### RedisCache
+
+This implementation uses **Redis** as the backing cache, allowing distributed caching in multi-instance environments.
+
+- **Best for:** Scalable and cloud-based deployments.
+- **Serialization:** Uses `System.Text.Json`.
+- **Logging & configuration:** Supports custom config and logs via `StackExchange.Redis`.
+
+[Extra\Cache.Redis\RedisCache](https://github.com/teracat/Deve/blob/main/Extra/Cache.Redis/RedisCache.cs)
+
+### Integration
+
+You can check the usage in [Modules\Customers\Clients\GetById\Handler](https://github.com/teracat/Deve/blob/main/Modules/Customers/Clients/GetById/Handler.cs).
+
+```csharp
+var cacheKey = Utils.GetCacheKeyForType<ClientResponse>(request.Id);
+if (cache.TryGet(cacheKey, out ClientResponse value))
+{
+    return Result.OkGet(value);
+}
+
+...
+
+cache.Set(cacheKey, response);
+```
+
+When a Client is updated or deleted, the client response data is deleted from the Cache. You can see it in [Modules\Customers\Clients\Notifications\ClientUpdatedDeletedHandler](https://github.com/teracat/Deve/blob/main/Modules/Customers/Clients/Notifications/ClientUpdatedDeletedHandler.cs)
+
+```csharp
+var cacheKey = Utils.GetCacheKeyForType<ClientResponse>(id);
+cache.Remove(cacheKey);
+```
