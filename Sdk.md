@@ -55,6 +55,6 @@ You can pass a _HttpMessageHandler_ implementation to see the requests sent and 
 
 ### [MainSdk](https://github.com/teracat/Deve/blob/main/Sdk/MainSdk.cs)
 
-ISdk implementation and main class used to access the Api.
+ISdk implementation and main class used to access the Api. The ISdk interface inherits from IData.
 
 It contains a property to get the Url that will be used for every environment.
