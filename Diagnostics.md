@@ -23,5 +23,23 @@ By default, it uses the [Prometheus](https://prometheus.io/docs/introduction/ove
 
 ## Sentry
 
+[Sentry.io](https://sentry.io/) is an application performance monitoring & error tracking software.
+
+You can create a free account at [https://sentry.io/welcome/](https://sentry.io/welcome/).
+
+If you want to use Sentry, add the project Deve.Diagnostics.Sentry.AspNetCore as a reference in the Common.Api project, uncomment the following line in ApiBuilder and define your DSN in the appsettings:
+
+```csharp
+builder.WebHost.AddDiagnosticsSentry();
+```
+
+To use OpenTelemetry with Sentry, you need to add the Extra\Sentry.OpenTelemetry package.
+
+You can also use Sentry in the MAUI Client: add the project Deve.Diagnostics.Sentry.Maui as a reference, uncomment the following line and change the DSN with your own. You should also modify the [ServiceProviderHelper(https://github.com/teracat/Deve/blob/main/Clients/Maui/Helpers/ServiceProviderHelper.cs) file to use Sentry instead of OpenTelemetry.
+
+```csharp
+.AddDiagnosticsSentry(sentryDsn: "Use your DSN")
+```
+
 ## Azure Application Insights
 
