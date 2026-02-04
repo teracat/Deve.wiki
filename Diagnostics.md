@@ -22,3 +22,6 @@ By default, it uses the [Prometheus](https://prometheus.io/docs/introduction/ove
 > _Azure Monitor Application Insights is an OpenTelemetry feature of [Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/overview) that offers application performance monitoring (APM) for live web applications_
 
 ## Sentry
+
+## Azure Application Insights
+
