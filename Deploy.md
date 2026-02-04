@@ -2,6 +2,22 @@ The project comes with some GitHub workflows to help you deploy it. These are th
 
 ## Azure App Service
 
+The Api project can be deployed to an Azure App Service.
+
 
 ## AKS
 
+Using the docker images and the Helm templates, you can deploy the following services to AKS (Azure Kubernetes Service):
+
+- Api
+- Redis
+- Prometheus
+- Zipkin
+- Grafana
+
+To protect the monitoring services (prometheus, zipkin and grafana) the following services are also deployed:
+
+- Keykloak
+- PostgresSQL
+
+All the services will be accessible throw HTTPS using a Let's encrypt certificate.
