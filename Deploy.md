@@ -116,3 +116,211 @@ To protect the monitoring services (prometheus, zipkin and grafana) the followin
 - PostgresSQL
 
 All the services will be accessible throw HTTPS using a Let's encrypt certificate.
+
+#### Persistence
+- PostgreSQL persists data for Keycloak and Grafana.
+- Prometheus persists to a PVC.
+- Zipkin keeps data in memory (to be improved in future versions).
+
+### Prerequisites
+- A GitHub repository with GitHub Actions enabled.
+- An Azure subscription.
+
+### 1. Create the GitHub Environment
+Create a GitHub environment named **production** (or adjust workflows if you do not use environments).
+
+> Official docs  
+> - Create/manage environments: https://docs.github.com/en/actions/deployment/targeting-different-environments/using-environments-for-deployment  
+> - Configure GitHub secrets: https://docs.github.com/en/actions/security-guides/encrypted-secrets  
+> - Configure GitHub variables: https://docs.github.com/en/actions/learn-github-actions/variables
+
+### 2. Create an Azure Account
+Create an Azure account if you do not have one.
+
+> Official docs  
+> - Azure account creation: https://azure.microsoft.com/free/
+
+### 3. Create Azure Container Registry (ACR)
+Create an ACR and save the following values for GitHub:
+- **ACR_LOGIN_SERVER**
+- **ACR_USERNAME**
+- **ACR_PASSWORD**
+
+> Official docs  
+> - Create an ACR: https://learn.microsoft.com/azure/container-registry/container-registry-get-started-portal
+
+### 4. Create AKS Cluster
+Create an AKS cluster and save:
+- **AKS_CLUSTER_NAME**
+- **AKS_RESOURCE_GROUP**
+
+During integrations, select the ACR from the previous step and **disable managed Grafana and Prometheus**.
+
+> Official docs  
+> - Create an AKS cluster: https://learn.microsoft.com/azure/aks/kubernetes-walkthrough-portal
+> - Integrate ACR with AKS: https://learn.microsoft.com/azure/aks/cluster-container-registry-integration
+
+### 5. Create Azure Credentials for GitHub Actions
+Generate Azure credentials and store them in **AZURE_CREDENTIALS**.
+
+Run in Azure Cloud Shell (replace `<SubscriptionId>`):
+```
+az ad sp create-for-rbac --name "github-actions-deploy" --role Contributor --scopes /subscriptions/<SubscriptionId> --json-auth
+```
+
+- Create a service principal for GitHub Actions (official docs): https://learn.microsoft.com/azure/developer/github/connect-from-azure?tabs=azure-portal%2Clinux#create-a-service-principal
+
+### 6. Create JWT and OAuth2 Proxy Secrets
+Create the following GitHub secrets:
+
+**JWT (32 characters each)**
+- `JWT_SIGNING_SECRET_KEY`
+- `JWT_ENCRYPTION_SECRET_KEY`
+
+**Base64 32-byte secrets**
+- `COOKIE_SECRET`
+- `SECRET_GRAFANA`
+- `SECRET_PROMETHEUS`
+- `SECRET_ZIPKIN`
+
+- OAuth2 Proxy secret generation (official docs): https://oauth2-proxy.github.io/oauth2-proxy/configuration/overview/
+
+### 7. Configure Public IP and DNS
+Find the AKS public IP resource in the **MC_*** resource group and set:
+- **AKS_PUBLIC_IP**
+
+Then configure DNS for your domain and map all subdomains to the AKS public IP (recommended: CNAME to Azure Public IP DNS label).
+
+> Official docs  
+> - Azure Public IP + DNS label: https://learn.microsoft.com/azure/virtual-network/ip-services/public-ip-addresses
+> - Azure DNS setup: https://learn.microsoft.com/azure/dns/dns-getstarted-portal
+
+### 8. Configure Keycloak Admin and Monitoring Access
+Set the admin password in the GitHub secret:
+- **KEYCLOAK_ADMIN_PASSWORD**
+
+The admin user is used to manage monitoring access in Keycloak.
+
+Monitoring realm and groups:
+- Realm: `monitoring`
+- Groups: `monitoring_admin`, `monitoring_editor`, `monitoring_viewer`, `grafana-only-viewer`
+- Roles inside groups: `grafana-admin`, `grafana-editor`, `grafana-viewer`, `prometheus-access`, `zipkin-access`
+
+> Official docs  
+> - Keycloak documentation: https://www.keycloak.org/documentation
+
+### 9. Configure PostgreSQL User Password
+Set the GitHub secret:
+- **DB_USERS_PASSWORD**
+
+This password is used by the PostgreSQL users for Keycloak and Grafana persistence.
+
+### 10. Required GitHub Variables
+Set these GitHub variables:
+- `DEPLOY_TYPE=aks`
+- `LETSENCRYPT_EMAIL=<email for certificate issuance>`
+- `HOST_API`
+- `HOST_GRAFANA`
+- `HOST_KEYCLOAK`
+- `HOST_OAUTH2`
+- `HOST_PROMETHEUS`
+- `HOST_ZIPKIN`
+- `HOST_ROOT` (leading dot)
+
+#### Example values
+```
+HOST_API=api.deve.teracat.com
+HOST_GRAFANA=grafana.deve.teracat.com
+HOST_KEYCLOAK=auth.deve.teracat.com
+HOST_OAUTH2=oauth2.deve.teracat.com
+HOST_PROMETHEUS=prometheus.deve.teracat.com
+HOST_ZIPKIN=zipkin.deve.teracat.com
+HOST_ROOT=.deve.teracat.com
+```
+
+### Workflows and Services
+#### Services deployed by the AKS workflow
+- **api**: publishes the API service and its dedicated Redis.
+- **monitoring**: publishes PostgreSQL, OAuth2 Proxy, Keycloak, Prometheus, Grafana, and Zipkin.
+
+#### Deployment triggers
+- **All services (api + monitoring)**
+  - Push to `production/all`
+  - Tag `all/vX.X.X` or `vX.X.X`
+- **API only**
+  - Push to `production/api`
+  - Tag `api/vX.X.X`
+- **Monitoring only**
+  - Push to `production/monitoring`
+  - Tag `monitoring/vX.X.X`
+
+#### Tag behavior
+- Tags define the image version in ACR and the Helm release version.
+- Branch pushes use the commit SHA for image tags and the Helm release has no explicit version.
+
+### Rollbacks and Troubleshooting
+- Helm failures will trigger a rollback. Re-run the deployment to try again.
+- If a Helm deployment hangs or fails, use the logs below:
+
+```
+az login
+az aks get-credentials --resource-group deve-aks --name deve
+kubectl logs <pod-name> -n <namespace>
+```
+
+### Namespaces in AKS
+- `ingress-nginx`: entrypoint and authentication for monitoring services (first-time only).
+- `cert-manager`: SSL certificate issuance/renewal (first-time only).
+- `monitoring`: postgresql, keycloak, grafana, prometheus, zipkin.
+- `api`: API service and Redis.
+
+### Local Workflow Testing with act
+Command:
+```
+act.exe -j deploy-all --secret-file .github/production.secrets --env-file .github/production.env -e .github/push-tag.json
+```
+
+#### Example `.github/production.secrets`
+```
+ACR_PASSWORD=
+AZURE_CREDENTIALS=
+
+JWT_SIGNING_SECRET_KEY=
+JWT_ENCRYPTION_SECRET_KEY=
+
+KEYCLOAK_ADMIN_PASSWORD=
+DB_USERS_PASSWORD=
+
+COOKIE_SECRET=
+SECRET_GRAFANA=
+SECRET_PROMETHEUS=
+SECRET_ZIPKIN=
+
+YOURMODULE_DATASOURCE_CONNECTIONSTRING=
+```
+
+#### Example `.github/production.env`
+```
+DEPLOY_TYPE=aks
+ACR_LOGIN_SERVER=xxxx.azurecr.io
+ACR_USERNAME=
+AKS_PUBLIC_IP=
+AKS_CLUSTER_NAME=
+AKS_RESOURCE_GROUP=
+HOST_API=api.yourdomain.com
+HOST_GRAFANA=grafana.yourdomain.com
+HOST_KEYCLOAK=auth.yourdomain.com
+HOST_OAUTH2=oauth2.yourdomain.com
+HOST_PROMETHEUS=prometheus.yourdomain.com
+HOST_ZIPKIN=zipkin.yourdomain.com
+HOST_ROOT=.yourdomain.com
+LETSENCRYPT_EMAIL=
+```
+
+#### Example `.github/push-tag.json`
+```
+{
+  "ref": "refs/tags/v1.2.3",
+  "event_name": "push"
+}
+```
