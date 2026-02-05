@@ -81,11 +81,13 @@ For the MAUI Client sample, it can also be included by setting the _azureAppInsi
 
 This will include the AzureMonitor exporter (see it in [Extra\Diagnostics.OpenTelemetry.Maui\OpenTelemetryServiceCollectionExtensions](https://github.com/teracat/Deve/blob/main/Extra/Diagnostics.OpenTelemetry.Maui/OpenTelemetryServiceCollectionExtensions.cs#L51)):
 
+```csharp
 if (!string.IsNullOrWhiteSpace(azureAppInsightsConnectionString))
 {
     Log.Debug("{DiagnosticsProvider} - Enabling Azure Monitor...", DiagnosticsProvider);
 
     _ = otel.UseAzureMonitorExporter(options => options.ConnectionString = azureAppInsightsConnectionString);
 }
+```
 
 <a href="https://raw.githubusercontent.com/teracat/Deve/refs/heads/main/diagnostics-traces-azure.png" title="Diagnostics - Azure App Insights"><img src="https://raw.githubusercontent.com/teracat/Deve/refs/heads/main/diagnostics-traces-azure.png" width="500" alt="Diagnostics - Azure App Insights"></a> 
