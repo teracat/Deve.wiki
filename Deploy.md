@@ -120,8 +120,7 @@ All the services will be accessible throw HTTPS using a Let's encrypt certificat
 - A GitHub repository with GitHub Actions enabled.
 - An Azure subscription.
 
-1. Create the GitHub Environment  
-Create a GitHub environment named **production** (or adjust workflows if you do not use environments).
+1. Create a GitHub environment named **production** (or adjust workflows if you do not use environments).  
 
 > Official docs  
 > - Create/manage environments: https://docs.github.com/en/actions/deployment/targeting-different-environments/using-environments-for-deployment  
@@ -135,21 +134,21 @@ Create a GitHub environment named **production** (or adjust workflows if you do 
 
 3. Create an Azure Container Registry (ACR) and save the following values for GitHub:  
 
-| Name | Description | Example |
-| ------------- | ------------- | ------------- |
-| ACR_LOGIN_SERVER | The login server URL of your Azure Container Registry | deve.azurecr.io |
-| ACR_USERNAME | The username for accessing the ACR (usually the registry name) |  |
-| ACR_PASSWORD | The password or access key for the ACR |  |
+| Name | Description | Example | Type |
+| ------------- | ------------- | ------------- | ------------- |
+| ACR_LOGIN_SERVER | The login server URL of your Azure Container Registry | myacr.azurecr.io | Environment Variable |
+| ACR_USERNAME | The username for accessing the ACR (usually the registry name) | myacr | Environment Variable |
+| ACR_PASSWORD | The password or access key for the ACR |  | Secret |
 
 > Official docs  
 > - Create an ACR: https://learn.microsoft.com/azure/container-registry/container-registry-get-started-portal
 
 4. Create an AKS cluster and save:  
 
-| Name | Description | Example |
-| ------------- | ------------- | ------------- |
-| AKS_CLUSTER_NAME | The name of the AKS cluster to deploy to | deve |
-| AKS_RESOURCE_GROUP | The name of the Azure resource group containing the AKS cluster | deve-aks |
+| Name | Description | Example | Type |
+| ------------- | ------------- | ------------- | ------------- |
+| AKS_CLUSTER_NAME | The name of the AKS cluster to deploy to | myaks | Environment Variable |
+| AKS_RESOURCE_GROUP | The name of the Azure resource group containing the AKS cluster | aks | Environment Variable |
 
 During integrations, select the ACR from the previous step and **disable managed Grafana and Prometheus**.
 
@@ -157,25 +156,30 @@ During integrations, select the ACR from the previous step and **disable managed
 > - Create an AKS cluster: https://learn.microsoft.com/azure/aks/kubernetes-walkthrough-portal
 > - Integrate ACR with AKS: https://learn.microsoft.com/azure/aks/cluster-container-registry-integration
 
-5. Create Azure Credentials for GitHub Actions and store them in **AZURE_CREDENTIALS**.
+5. Create Azure Credentials for GitHub Actions and save that JSON.
 
-Run in Azure Cloud Shell (replace `<SubscriptionId>`):
+Run in Azure Cloud Shell (replace `<SubscriptionId>` with your Azure subscription id):
 ```
 az ad sp create-for-rbac --name "github-actions-deploy" --role Contributor --scopes /subscriptions/<SubscriptionId> --json-auth
 ```
+> Official docs
+> - Create a service principal for GitHub Actions: https://learn.microsoft.com/azure/developer/github/connect-from-azure?tabs=azure-portal%2Clinux#create-a-service-principal
 
-- Create a service principal for GitHub Actions (official docs): https://learn.microsoft.com/azure/developer/github/connect-from-azure?tabs=azure-portal%2Clinux#create-a-service-principal
+| Name | Description | Format | Type |
+| ------------- | ------------- | ------------- | ------------- |
+| AZURE_CREDENTIALS | The Azure credentials to authenticate when deploying | JSON | Secret |
 
 6. Create the following GitHub secrets:  
 
-| Name | Description | Format |
-| ------------- | ------------- | ------------- |
-| JWT_SIGNING_SECRET_KEY | The secret key used to sign the JWT token | 32-character string |
-| JWT_ENCRYPTION_SECRET_KEY | The secret key used to encrypt the JWT token | 32-character string |
-| COOKIE_SECRET | Key used by oauth2-proxy to encrypt and sign session cookies | 32-byte secrets (Base64) |
-| SECRET_GRAFANA | Secret for Grafana in Keycloak | 32-byte secrets (Base64) |
-| SECRET_PROMETHEUS | Secret for Prometheus in Keycloak | 32-byte secrets (Base64) |
-| SECRET_ZIPKIN | Secret for Zipkin in Keycloak | 32-byte secrets (Base64) |
+| Name | Description | Format | Type |
+| ------------- | ------------- | ------------- | ------------- |
+| AZURE_CREDENTIALS | The Azure credentials created in the previous step | JSON | Secret |
+| JWT_SIGNING_SECRET_KEY | The secret key used to sign the JWT token | 32-character string | Secret |
+| JWT_ENCRYPTION_SECRET_KEY | The secret key used to encrypt the JWT token | 32-character string | Secret |
+| COOKIE_SECRET | Key used by oauth2-proxy to encrypt and sign session cookies | 32-byte secrets (Base64) | Secret |
+| SECRET_GRAFANA | Secret for Grafana in Keycloak | 32-byte secrets (Base64) | Secret |
+| SECRET_PROMETHEUS | Secret for Prometheus in Keycloak | 32-byte secrets (Base64) | Secret |
+| SECRET_ZIPKIN | Secret for Zipkin in Keycloak | 32-byte secrets (Base64) | Secret |
 
 > Official docs  
 > - OAuth2 Proxy secret generation: https://oauth2-proxy.github.io/oauth2-proxy/configuration/overview/
@@ -183,9 +187,9 @@ az ad sp create-for-rbac --name "github-actions-deploy" --role Contributor --sco
 7. Configure Public IP and DNS  
 Find the AKS public IP resource in the **MC_*** resource group and set this environment variable to GitHub:
 
-| Name | Description | Format |
-| ------------- | ------------- | ------------- |
-| AKS_PUBLIC_IP | Public IP for AKS | IP |
+| Name | Description | Format | Type |
+| ------------- | ------------- | ------------- | ------------- |
+| AKS_PUBLIC_IP | Public IP for AKS | IP |  Environment Variable |
 
 Then configure DNS for your domain and map all subdomains to the AKS public IP (recommended: CNAME to Azure Public IP DNS label).
 
