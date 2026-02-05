@@ -131,25 +131,28 @@ Create a GitHub environment named **production** (or adjust workflows if you do 
 > - Configure GitHub secrets: https://docs.github.com/en/actions/security-guides/encrypted-secrets  
 > - Configure GitHub variables: https://docs.github.com/en/actions/learn-github-actions/variables
 
-2. Create an Azure Account  
-Create an Azure account if you do not have one.
+2. Create an Azure Account if you do not have one.  
 
 > Official docs  
 > - Azure account creation: https://azure.microsoft.com/free/
 
-3. Create Azure Container Registry (ACR)  
-Create an ACR and save the following values for GitHub:
-- **ACR_LOGIN_SERVER**
-- **ACR_USERNAME**
-- **ACR_PASSWORD**
+3. Create an Azure Container Registry (ACR) and save the following values for GitHub:  
+
+| Name | Description | Example |
+| ------------- | ------------- | ------------- |
+| ACR_LOGIN_SERVER | The login server URL of your Azure Container Registry | deve.azurecr.io |
+| ACR_USERNAME | The username for accessing the ACR (usually the registry name) |  |
+| ACR_PASSWORD | The password or access key for the ACR |  |
 
 > Official docs  
 > - Create an ACR: https://learn.microsoft.com/azure/container-registry/container-registry-get-started-portal
 
-4. Create AKS Cluster  
-Create an AKS cluster and save:
-- **AKS_CLUSTER_NAME**
-- **AKS_RESOURCE_GROUP**
+4. Create an AKS cluster and save:  
+
+| Name | Description | Example |
+| ------------- | ------------- | ------------- |
+| AKS_CLUSTER_NAME | The name of the AKS cluster to deploy to | deve |
+| AKS_RESOURCE_GROUP | The name of the Azure resource group containing the AKS cluster | deve-aks |
 
 During integrations, select the ACR from the previous step and **disable managed Grafana and Prometheus**.
 
@@ -157,8 +160,7 @@ During integrations, select the ACR from the previous step and **disable managed
 > - Create an AKS cluster: https://learn.microsoft.com/azure/aks/kubernetes-walkthrough-portal
 > - Integrate ACR with AKS: https://learn.microsoft.com/azure/aks/cluster-container-registry-integration
 
-5. Create Azure Credentials for GitHub Actions  
-Generate Azure credentials and store them in **AZURE_CREDENTIALS**.
+5. Create Azure Credentials for GitHub Actions and store them in **AZURE_CREDENTIALS**.
 
 Run in Azure Cloud Shell (replace `<SubscriptionId>`):
 ```
@@ -167,8 +169,7 @@ az ad sp create-for-rbac --name "github-actions-deploy" --role Contributor --sco
 
 - Create a service principal for GitHub Actions (official docs): https://learn.microsoft.com/azure/developer/github/connect-from-azure?tabs=azure-portal%2Clinux#create-a-service-principal
 
-6. Create JWT and OAuth2 Proxy Secrets  
-Create the following GitHub secrets:
+6. Create the following GitHub secrets:  
 
 **JWT (32 characters each)**
 - `JWT_SIGNING_SECRET_KEY`
