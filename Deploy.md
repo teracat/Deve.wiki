@@ -126,7 +126,7 @@ All the services will be accessible throw HTTPS using a Let's encrypt certificat
 - A GitHub repository with GitHub Actions enabled.
 - An Azure subscription.
 
-### 1. Create the GitHub Environment
+1. Create the GitHub Environment
 Create a GitHub environment named **production** (or adjust workflows if you do not use environments).
 
 > Official docs  
@@ -134,13 +134,13 @@ Create a GitHub environment named **production** (or adjust workflows if you do 
 > - Configure GitHub secrets: https://docs.github.com/en/actions/security-guides/encrypted-secrets  
 > - Configure GitHub variables: https://docs.github.com/en/actions/learn-github-actions/variables
 
-### 2. Create an Azure Account
+2. Create an Azure Account
 Create an Azure account if you do not have one.
 
 > Official docs  
 > - Azure account creation: https://azure.microsoft.com/free/
 
-### 3. Create Azure Container Registry (ACR)
+3. Create Azure Container Registry (ACR)
 Create an ACR and save the following values for GitHub:
 - **ACR_LOGIN_SERVER**
 - **ACR_USERNAME**
@@ -149,7 +149,7 @@ Create an ACR and save the following values for GitHub:
 > Official docs  
 > - Create an ACR: https://learn.microsoft.com/azure/container-registry/container-registry-get-started-portal
 
-### 4. Create AKS Cluster
+4. Create AKS Cluster
 Create an AKS cluster and save:
 - **AKS_CLUSTER_NAME**
 - **AKS_RESOURCE_GROUP**
@@ -160,7 +160,7 @@ During integrations, select the ACR from the previous step and **disable managed
 > - Create an AKS cluster: https://learn.microsoft.com/azure/aks/kubernetes-walkthrough-portal
 > - Integrate ACR with AKS: https://learn.microsoft.com/azure/aks/cluster-container-registry-integration
 
-### 5. Create Azure Credentials for GitHub Actions
+5. Create Azure Credentials for GitHub Actions
 Generate Azure credentials and store them in **AZURE_CREDENTIALS**.
 
 Run in Azure Cloud Shell (replace `<SubscriptionId>`):
@@ -170,7 +170,7 @@ az ad sp create-for-rbac --name "github-actions-deploy" --role Contributor --sco
 
 - Create a service principal for GitHub Actions (official docs): https://learn.microsoft.com/azure/developer/github/connect-from-azure?tabs=azure-portal%2Clinux#create-a-service-principal
 
-### 6. Create JWT and OAuth2 Proxy Secrets
+6. Create JWT and OAuth2 Proxy Secrets
 Create the following GitHub secrets:
 
 **JWT (32 characters each)**
@@ -185,7 +185,7 @@ Create the following GitHub secrets:
 
 - OAuth2 Proxy secret generation (official docs): https://oauth2-proxy.github.io/oauth2-proxy/configuration/overview/
 
-### 7. Configure Public IP and DNS
+7. Configure Public IP and DNS
 Find the AKS public IP resource in the **MC_*** resource group and set:
 - **AKS_PUBLIC_IP**
 
@@ -195,7 +195,7 @@ Then configure DNS for your domain and map all subdomains to the AKS public IP (
 > - Azure Public IP + DNS label: https://learn.microsoft.com/azure/virtual-network/ip-services/public-ip-addresses
 > - Azure DNS setup: https://learn.microsoft.com/azure/dns/dns-getstarted-portal
 
-### 8. Configure Keycloak Admin and Monitoring Access
+8. Configure Keycloak Admin and Monitoring Access
 Set the admin password in the GitHub secret:
 - **KEYCLOAK_ADMIN_PASSWORD**
 
@@ -209,13 +209,13 @@ Monitoring realm and groups:
 > Official docs  
 > - Keycloak documentation: https://www.keycloak.org/documentation
 
-### 9. Configure PostgreSQL User Password
+9. Configure PostgreSQL User Password
 Set the GitHub secret:
 - **DB_USERS_PASSWORD**
 
 This password is used by the PostgreSQL users for Keycloak and Grafana persistence.
 
-### 10. Required GitHub Variables
+10. Required GitHub Variables
 Set these GitHub variables:
 - `DEPLOY_TYPE=aks`
 - `LETSENCRYPT_EMAIL=<email for certificate issuance>`
@@ -227,7 +227,7 @@ Set these GitHub variables:
 - `HOST_ZIPKIN`
 - `HOST_ROOT` (leading dot)
 
-#### Example values
+Example values
 ```
 HOST_API=api.deve.teracat.com
 HOST_GRAFANA=grafana.deve.teracat.com
@@ -274,13 +274,13 @@ kubectl logs <pod-name> -n <namespace>
 - `monitoring`: postgresql, keycloak, grafana, prometheus, zipkin.
 - `api`: API service and Redis.
 
-### Local Workflow Testing with act
+Local Workflow Testing with act
 Command:
 ```
 act.exe -j deploy-all --secret-file .github/production.secrets --env-file .github/production.env -e .github/push-tag.json
 ```
 
-#### Example `.github/production.secrets`
+Example `.github/production.secrets`
 ```
 ACR_PASSWORD=
 AZURE_CREDENTIALS=
@@ -299,7 +299,7 @@ SECRET_ZIPKIN=
 YOURMODULE_DATASOURCE_CONNECTIONSTRING=
 ```
 
-#### Example `.github/production.env`
+Example `.github/production.env`
 ```
 DEPLOY_TYPE=aks
 ACR_LOGIN_SERVER=xxxx.azurecr.io
@@ -317,7 +317,7 @@ HOST_ROOT=.yourdomain.com
 LETSENCRYPT_EMAIL=
 ```
 
-#### Example `.github/push-tag.json`
+Example `.github/push-tag.json`
 ```
 {
   "ref": "refs/tags/v1.2.3",
