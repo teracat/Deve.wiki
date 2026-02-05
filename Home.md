@@ -71,7 +71,12 @@ In the .docker directory there are the following files:
    docker compose -f compose.yml -f compose.override.yml up --build
    ```
 
-3. Access API at: https://localhost:7245/swagger/index.html or http://localhost:8080/swagger/index.html
+3. Access API at: https://localhost:7245/swagger/index.html or http://localhost:8081/swagger/index.html
+4. Access Prometheus at: http://localhost:9090/
+5. Access Zipkin at: http://localhost:9411/zipkin/
+6. Access Grafana at: http://localhost:3000/
+
+The default user to access Grafana is _admin_ and its default password is _grafana_ (it can be changed in [compose.override.yml](https://github.com/teracat/Deve/blob/main/.docker/compose.override.yml#L42))
 
 <br><br>
 Redis will be available and used automatically.  
