@@ -15,8 +15,7 @@ It applies **when `DEPLOY_TYPE=api`**.
 
 ### Prerequisites (Azure)
 
-1. Create an Azure Web App (.NET 10)
-Create an Azure App Service (Web App) configured for **.NET 10**.
+1. Create an Azure App Service (Web App) configured for **.NET 10**.
 
 > Official docs:  
 > https://learn.microsoft.com/azure/app-service/quickstart-dotnetcore
@@ -33,7 +32,7 @@ If you enable it later, add the environment variable:
 > https://learn.microsoft.com/azure/azure-monitor/app/app-insights-overview  
 > https://learn.microsoft.com/azure/azure-monitor/app/connection-strings
 
-3. Add these **App Settings** (environment variables) in the Azure Web App:
+3. Add these environment variables for **App Settings** in the Azure Web App:
 
 | Name | Description | Format |
 | ------------- | ------------- | ------------- |
@@ -47,7 +46,7 @@ If you enable it later, add the environment variable:
 
 Create a **GitHub Actions environment** named `production` and add the following:
 
-Secrets (production environment)
+Secrets:
 
 | Name | Description |
 | ------------- | ------------- |
@@ -60,17 +59,15 @@ To obtain the publish profile:
 3. Download the publish profile from the App Service overview.
 
 > Official docs:  
-> https://learn.microsoft.com/azure/app-service/deploy-github-actions?tabs=applevel%2Caspnetcore  
 > https://learn.microsoft.com/azure/app-service/deploy-github-actions?tabs=applevel%2Caspnetcore#configure-the-github-secret  
-> https://learn.microsoft.com/azure/app-service/configure-basic-auth#scm-basic-authentication
+> https://learn.microsoft.com/azure/app-service/configure-basic-auth#scm-basic-authentication  
 
-Environment Variables (production environment)
+Environment Variables:
 
 | Name | Description | 
 | ------------- | ------------- |
 | AZURE_WEBAPP_NAME | name of the Azure Web App |
 | DEPLOY_TYPE | api (this value is required so the workflow only deploys the api project to Azure Web App) |
-
 
 > Official docs (GitHub environments & variables):  
 > https://docs.github.com/actions/deployment/targeting-different-environments/using-environments-for-deployment  
