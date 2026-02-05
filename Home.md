@@ -91,3 +91,11 @@ If you want to build but not start the production images, run this command inste
    ```bash
    docker compose -f compose.yml -f compose.prod.yml up --build --no-start  
    ```
+
+### Development certificate
+You may need to regenerate the dev certificate to be able to use HTTPS in localhost. Use the following command from the project root:
+
+```bash
+dotnet dev-certs https -ep ./.docker/https/dev_cert.pfx -p Devel-Cert-Only --trust
+```
+
