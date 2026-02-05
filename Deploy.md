@@ -1,3 +1,6 @@
+> **Note:** This documentation refers to Version 2.
+> Continuous Delivery was not available in Version 1.
+
 > This page is still in progress...
 
 The project comes with some GitHub workflows to help you deploy it. These are the options included and how to use them as a starting point:
