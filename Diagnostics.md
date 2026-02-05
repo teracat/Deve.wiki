@@ -43,4 +43,30 @@ You can also use Sentry in the MAUI Client: add the project Deve.Diagnostics.Sen
 
 ## Azure Application Insights
 
-OpenTelemetry can be configured to send the data to Azure Application Insights. To do so, you need to set the APPLICATIONINSIGHTS_CONNECTION_STRING
+OpenTelemetry can be configured to send the data to Azure Application Insights. To do so, you need to set the APPLICATIONINSIGHTS_CONNECTION_STRING.
+
+In the [Extra\Diagnostics.OpenTelemetry.AspNetCore\OpenTelemetryWebApplicationBuilderExtensions](https://github.com/teracat/Deve/blob/main/Extra/Diagnostics.OpenTelemetry.AspNetCore/OpenTelemetryWebApplicationBuilderExtensions.cs#L119) you can see how it's added:
+
+```csharp
+if (!string.IsNullOrWhiteSpace(azureAppInsightsConnectionString))
+{
+    Log.Debug("{DiagnosticsProvider} - Enabling Azure Monitor...", DiagnosticsProvider);
+
+    _ = otel.UseAzureMonitor(o => o.ConnectionString = azureAppInsightsConnectionString);
+}
+```
+
+For the MAUI Client sample, it can also be included by setting the _azureAppInsightsConnectionString_ argument when calling the method _AddDiagnosticsOpenTelemetry_:
+
+```csharp
+.AddDiagnosticsOpenTelemetry(azureAppInsightsConnectionString: "", zipkinUrl: null, funcConfigTracing: (tracing) =>
+```
+
+This will include the AzureMonitor exporter (see it in [Extra\Diagnostics.OpenTelemetry.Maui\OpenTelemetryServiceCollectionExtensions](https://github.com/teracat/Deve/blob/main/Extra/Diagnostics.OpenTelemetry.Maui/OpenTelemetryServiceCollectionExtensions.cs#L51)):
+
+if (!string.IsNullOrWhiteSpace(azureAppInsightsConnectionString))
+{
+    Log.Debug("{DiagnosticsProvider} - Enabling Azure Monitor...", DiagnosticsProvider);
+
+    _ = otel.UseAzureMonitorExporter(options => options.ConnectionString = azureAppInsightsConnectionString);
+}
