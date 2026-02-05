@@ -15,13 +15,13 @@ It applies **when `DEPLOY_TYPE=api`**.
 
 ### Prerequisites (Azure)
 
-#### 1. Create an Azure Web App (.NET 10)
+1. Create an Azure Web App (.NET 10)
 Create an Azure App Service (Web App) configured for **.NET 10**.
 
 > Official docs:  
 > https://learn.microsoft.com/azure/app-service/quickstart-dotnetcore
 
-#### 2. Enable Application Insights (Optional)
+2. Enable Application Insights (Optional)
 If you enable it during creation, the connection string is set automatically.  
 If you enable it later, add the environment variable:
 
@@ -89,11 +89,11 @@ To obtain the publish profile:
 
 The following events **trigger API deployment**:
 
-#### 1. For all production (includes API)
+1. For all production (includes API)
 - Push to branch: production/all
 - Create tags: all/vX.X.X or vX.X.X
 
-#### 2. For API only
+2. For API only
 - Push to branch: production/api
 - Create tags: api/vX.X.X
 
