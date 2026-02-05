@@ -8,18 +8,24 @@ It uses the method _AddDiagnosticsOpenTelemetry_ defined in [Extra\Diagnostics.O
 
 This method configures the logging, metrics and tracing to use Open Telemetry.
 
-By default, it uses the [Prometheus](https://prometheus.io/docs/introduction/overview/) and [Zipkin](https://zipkin.io/) exporters, but it will depend on the configuration of the following parameters:
+By default, it uses the Prometheus and Zipkin exporters, but it will depend on the configuration of the following parameters:
 
 * _PROMETHEUS_SCRAPE_ENDPOINT_: use Prometheus exporter (defaults to /metrics).
 * _ZIPKIN_URL_: use Zipkin exporter (when using Docker, it will be set to http://zipkin:9411). 
 * _OTEL_EXPORTER_OTLP_ENDPOINT_: use OTLP exporter (by default is disabled).
 * _APPLICATIONINSIGHTS_CONNECTION_STRING_: use [Azure Application Insights](https://learn.microsoft.com/es-es/azure/azure-monitor/app/app-insights-overview) as exporter (disabled by default)
 
-> _Prometheus collects metrics from configured targets at given intervals, evaluates rule expressions, displays the results, and can trigger alerts when specified conditions are observed_
-
-> _Zipkin is a distributed tracing system_
+> _[Prometheus](https://prometheus.io/docs/introduction/overview/) collects metrics from configured targets at given intervals, evaluates rule expressions, displays the results, and can trigger alerts when specified conditions are observed_
 
 > _Azure Monitor Application Insights is an OpenTelemetry feature of [Azure Monitor](https://learn.microsoft.com/en-us/azure/azure-monitor/overview) that offers application performance monitoring (APM) for live web applications_
+
+> _[Zipkin](https://zipkin.io/) is a distributed tracing system_
+
+<a href="https://raw.githubusercontent.com/teracat/Deve/refs/heads/main/diagnostics-traces-zipkin.png" title="Diagnostics - Zipkin"><img src="https://raw.githubusercontent.com/teracat/Deve/refs/heads/main/diagnostics-traces-zipkin.png" width="794" alt="Diagnostics - Zipkin"></a> 
+
+> _[Grafana](https://grafana.com/) is an open and composable observability platform_
+
+<a href="https://raw.githubusercontent.com/teracat/Deve/refs/heads/main/diagnostics-metrics-grafana.png" title="Diagnostics - Grafana"><img src="https://raw.githubusercontent.com/teracat/Deve/refs/heads/main/diagnostics-metrics-grafana.png" width="900" alt="Diagnostics - Grafana"></a> 
 
 ## Sentry
 
@@ -35,11 +41,22 @@ builder.WebHost.AddDiagnosticsSentry();
 
 To use OpenTelemetry with Sentry, you need to add the Extra\Sentry.OpenTelemetry package.
 
-You can also use Sentry in the MAUI Client: add the project Deve.Diagnostics.Sentry.Maui as a reference, uncomment the following line and change the DSN with your own. You should also modify the [ServiceProviderHelper(https://github.com/teracat/Deve/blob/main/Clients/Maui/Helpers/ServiceProviderHelper.cs) file to use Sentry instead of OpenTelemetry.
+You can also use Sentry in the MAUI Client: add the project Deve.Diagnostics.Sentry.Maui as a reference, uncomment the following line and change the DSN with your own.
 
 ```csharp
 .AddDiagnosticsSentry(sentryDsn: "Use your DSN")
 ```
+
+You should also modify the [ServiceProviderHelper](https://github.com/teracat/Deve/blob/main/Clients/Maui/Helpers/ServiceProviderHelper.cs) file to use Sentry instead of OpenTelemetry:
+
+```csharp
+// If you want to use Sentry, comment the previous two lines and uncomment the next two lines. Use SentryHttpMessageHandler to capture HTTP requests in Sentry.
+services.AddSingleton<IDiagnosticsTransactionHandler, TransactionHandlerSentry>();
+services.AddSingleton<IData, SdkMain>(provider => new SdkMain(Sdk.EnvironmentType.Staging, new SentryHttpMessageHandler(new LoggingHandlerLog())));
+```
+
+<a href="https://raw.githubusercontent.com/teracat/Deve/refs/heads/main/diagnostics-traces-sentry.png" title="Diagnostics - Sentry"><img src="https://raw.githubusercontent.com/teracat/Deve/refs/heads/main/diagnostics-traces-sentry.png" width="485" alt="Diagnostics - Sentry"></a> 
+
 
 ## Azure Application Insights
 
@@ -70,3 +87,5 @@ if (!string.IsNullOrWhiteSpace(azureAppInsightsConnectionString))
 
     _ = otel.UseAzureMonitorExporter(options => options.ConnectionString = azureAppInsightsConnectionString);
 }
+
+<a href="https://raw.githubusercontent.com/teracat/Deve/refs/heads/main/diagnostics-traces-azure.png" title="Diagnostics - Azure App Insights"><img src="https://raw.githubusercontent.com/teracat/Deve/refs/heads/main/diagnostics-traces-azure.png" width="500" alt="Diagnostics - Azure App Insights"></a> 
