@@ -33,7 +33,7 @@ If you enable it later, add the environment variable:
 > https://learn.microsoft.com/azure/azure-monitor/app/app-insights-overview  
 > https://learn.microsoft.com/azure/azure-monitor/app/connection-strings
 
-#### Azure App Service Configuration (App Settings)
+Azure App Service Configuration (App Settings)
 
 Add these **App Settings** (environment variables) in the Azure Web App:
 
@@ -50,7 +50,7 @@ Add these **App Settings** (environment variables) in the Azure Web App:
 
 Create a **GitHub Actions environment** named `production` and add the following:
 
-#### Secrets (production environment)
+Secrets (production environment)
 
 | Name | Description |
 | ------------- | ------------- |
@@ -67,7 +67,7 @@ To obtain the publish profile:
 > https://learn.microsoft.com/azure/app-service/deploy-github-actions?tabs=applevel%2Caspnetcore#configure-the-github-secret  
 > https://learn.microsoft.com/azure/app-service/configure-basic-auth#scm-basic-authentication
 
-#### Environment Variables (production environment)
+Environment Variables (production environment)
 
 | Name | Description | 
 | ------------- | ------------- |
