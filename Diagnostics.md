@@ -1,6 +1,6 @@
 ## Open Telemetry
 
-The Api project is prepared to include telemetry and metrics using the library Open Telemetry.
+The Api project is prepared to include telemetry (logs, metrics and tracing) data using the library [OpenTelemetry](https://opentelemetry.io/).
 
 Check the _AddDiagnostics_ method in [Common.Api\ApiBuilder](https://github.com/teracat/Deve/blob/main/Common.Api/ApiBuilder.cs#L411).
 
@@ -43,3 +43,4 @@ You can also use Sentry in the MAUI Client: add the project Deve.Diagnostics.Sen
 
 ## Azure Application Insights
 
+OpenTelemetry can be configured to send the data to Azure Application Insights. To do so, you need to set the APPLICATIONINSIGHTS_CONNECTION_STRING
