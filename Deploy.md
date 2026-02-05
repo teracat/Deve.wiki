@@ -1,4 +1,4 @@
-> **Note:** This documentation refers to Version 2. This page has been generated with the help of the AI [Codex](https://chatgpt.com/codex))  
+> **Note:** This documentation refers to Version 2. This page has been generated with the help of the AI [Codex](https://chatgpt.com/codex)  
 > Continuous Delivery was not available in Version 1.
 
 > This page is still in progress...
