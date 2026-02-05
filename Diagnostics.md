@@ -1,3 +1,6 @@
+> **Note:** This documentation refers to Version 2.
+> Diagnostics were not available in Version 1.
+
 ## Open Telemetry
 
 The Api project is prepared to include telemetry (logs, metrics and tracing) data using the library [OpenTelemetry](https://opentelemetry.io/).
