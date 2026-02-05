@@ -1,7 +1,7 @@
 > **Note:** This documentation refers to Version 2. This page has been generated with the help of the AI [Codex](https://chatgpt.com/codex)  
 > Continuous Delivery was not available in Version 1.
 
-> This page is still in progress...
+> **This page is not finished yet...**
 
 The project comes with some GitHub workflows to help you deploy its services. These are the options included and how to use them as a starting point:
 
@@ -15,17 +15,19 @@ It applies **when `DEPLOY_TYPE=api`**.
 
 ### Prerequisites (Azure)
 
-#### 1) Create an Azure Web App (.NET 10)
+#### 1. Create an Azure Web App (.NET 10)
 Create an Azure App Service (Web App) configured for **.NET 10**.
 
 > Official docs:  
 > https://learn.microsoft.com/azure/app-service/quickstart-dotnetcore
 
-#### 2) (Optional) Enable Application Insights
+#### 2. Enable Application Insights (Optional)
 If you enable it during creation, the connection string is set automatically.  
 If you enable it later, add the environment variable:
 
-* **APPLICATIONINSIGHTS_CONNECTION_STRING**
+| Name | Description |
+| ------------- | ------------- |
+| APPLICATIONINSIGHTS_CONNECTION_STRING | Connection String for Application Insights |
 
 > Official docs:  
 > https://learn.microsoft.com/azure/azure-monitor/app/app-insights-overview  
@@ -35,8 +37,11 @@ If you enable it later, add the environment variable:
 
 Add these **App Settings** (environment variables) in the Azure Web App:
 
-* **AppSettings__JwtKeys__EncryptionSecretKey** = 32-character string    
-* **AppSettings__JwtKeys__SigningSecretKey** = 32-character string
+| Name | Description | Format |
+| ------------- | ------------- | ------------- |
+| AppSettings__JwtKeys__SigningSecretKey | The secret key used to sign the JWT token | 32-character string |
+| AppSettings__JwtKeys__EncryptionSecretKey | The secret key used to encrypt the JWT token | 32-character string |
+
 
 > Official docs (App Settings):  
 > https://learn.microsoft.com/azure/app-service/configure-common#configure-app-settings
@@ -47,7 +52,9 @@ Create a **GitHub Actions environment** named `production` and add the following
 
 #### Secrets (production environment)
 
-* **AZURE_WEBAPP_PUBLISH_PROFILE**
+| Name | Description |
+| ------------- | ------------- |
+| AZURE_WEBAPP_PUBLISH_PROFILE | Publish profile file contents to publish the API project to Azure |
 
 To obtain the publish profile:
 
@@ -62,8 +69,11 @@ To obtain the publish profile:
 
 #### Environment Variables (production environment)
 
-* **AZURE_WEBAPP_NAME** = name of the Azure Web App    
-* **DEPLOY_TYPE** = api
+| Name | Description | 
+| ------------- | ------------- |
+| AZURE_WEBAPP_NAME | name of the Azure Web App |
+| DEPLOY_TYPE | api (this value is required so the workflow only deploys the api project to Azure Web App) |
+
 
 > Official docs (GitHub environments & variables):  
 > https://docs.github.com/actions/deployment/targeting-different-environments/using-environments-for-deployment  
@@ -79,11 +89,11 @@ To obtain the publish profile:
 
 The following events **trigger API deployment**:
 
-#### 1) For all production (includes API)
+#### 1. For all production (includes API)
 - Push to branch: production/all
 - Create tags: all/vX.X.X or vX.X.X
 
-#### 2) For API only
+#### 2. For API only
 - Push to branch: production/api
 - Create tags: api/vX.X.X
 
