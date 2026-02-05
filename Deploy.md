@@ -171,21 +171,24 @@ az ad sp create-for-rbac --name "github-actions-deploy" --role Contributor --sco
 
 6. Create the following GitHub secrets:  
 
-**JWT (32 characters each)**
-- `JWT_SIGNING_SECRET_KEY`
-- `JWT_ENCRYPTION_SECRET_KEY`
+| Name | Description | Format |
+| ------------- | ------------- | ------------- |
+| JWT_SIGNING_SECRET_KEY | The secret key used to sign the JWT token | 32-character string |
+| JWT_ENCRYPTION_SECRET_KEY | The secret key used to encrypt the JWT token | 32-character string |
+| COOKIE_SECRET | Key used by oauth2-proxy to encrypt and sign session cookies | 32-byte secrets (Base64) |
+| SECRET_GRAFANA | Secret for Grafana in Keycloak | 32-byte secrets (Base64) |
+| SECRET_PROMETHEUS | Secret for Prometheus in Keycloak | 32-byte secrets (Base64) |
+| SECRET_ZIPKIN | Secret for Zipkin in Keycloak | 32-byte secrets (Base64) |
 
-**Base64 32-byte secrets**
-- `COOKIE_SECRET`
-- `SECRET_GRAFANA`
-- `SECRET_PROMETHEUS`
-- `SECRET_ZIPKIN`
-
-- OAuth2 Proxy secret generation (official docs): https://oauth2-proxy.github.io/oauth2-proxy/configuration/overview/
+> Official docs  
+> - OAuth2 Proxy secret generation: https://oauth2-proxy.github.io/oauth2-proxy/configuration/overview/
 
 7. Configure Public IP and DNS  
-Find the AKS public IP resource in the **MC_*** resource group and set:
-- **AKS_PUBLIC_IP**
+Find the AKS public IP resource in the **MC_*** resource group and set this environment variable to GitHub:
+
+| Name | Description | Format |
+| ------------- | ------------- | ------------- |
+| AKS_PUBLIC_IP | Public IP for AKS | IP |
 
 Then configure DNS for your domain and map all subdomains to the AKS public IP (recommended: CNAME to Azure Public IP DNS label).
 
@@ -195,7 +198,10 @@ Then configure DNS for your domain and map all subdomains to the AKS public IP (
 
 8. Configure Keycloak Admin and Monitoring Access  
 Set the admin password in the GitHub secret:
-- **KEYCLOAK_ADMIN_PASSWORD**
+
+| Name | Description |
+| ------------- | ------------- |
+| KEYCLOAK_ADMIN_PASSWORD | Password for the admin user to access to the keycloak portal |
 
 The admin user is used to manage monitoring access in Keycloak.
 
@@ -207,34 +213,29 @@ Monitoring realm and groups:
 > Official docs  
 > - Keycloak documentation: https://www.keycloak.org/documentation
 
-9. Configure PostgreSQL User Password  
+9. Configure PostgreSQL Users Password  
 Set the GitHub secret:
-- **DB_USERS_PASSWORD**
+
+| Name | Description |
+| ------------- | ------------- |
+| DB_USERS_PASSWORD | PostgreSQL password for all the users (if you prefer to use a different password for each user, you'll need a secret for each service and the superuser) |
 
 This password is used by the PostgreSQL users for Keycloak and Grafana persistence.
 
 10. Required GitHub Variables  
-Set these GitHub variables:
-- `DEPLOY_TYPE=aks`
-- `LETSENCRYPT_EMAIL=<email for certificate issuance>`
-- `HOST_API`
-- `HOST_GRAFANA`
-- `HOST_KEYCLOAK`
-- `HOST_OAUTH2`
-- `HOST_PROMETHEUS`
-- `HOST_ZIPKIN`
-- `HOST_ROOT` (leading dot)
 
-Example values
-```
-HOST_API=api.deve.teracat.com
-HOST_GRAFANA=grafana.deve.teracat.com
-HOST_KEYCLOAK=auth.deve.teracat.com
-HOST_OAUTH2=oauth2.deve.teracat.com
-HOST_PROMETHEUS=prometheus.deve.teracat.com
-HOST_ZIPKIN=zipkin.deve.teracat.com
-HOST_ROOT=.deve.teracat.com
-```
+| Name | Description | Example |
+| ------------- | ------------- | ------------- |
+| DEPLOY_TYPE | The value must be aks to deploy to AKS | aks |
+| LETSENCRYPT_EMAIL | Email for certificate issuance | youremail@domain.com |
+| HOST_API | Host name for the Api endpoint | api.deve.teracat.com |
+| HOST_GRAFANA | Host name for the Grafana endpoint | grafana.deve.teracat.com |
+| HOST_KEYCLOAK | Host name for the Keycloak endpoint | auth.deve.teracat.com |
+| HOST_OAUTH2 |  | oauth2.deve.teracat.com |
+| HOST_PROMETHEUS | Host name for the Prometheus endpoint | prometheus.deve.teracat.com |
+| HOST_ZIPKIN | Host name for the Zipkin endpoint | zipkin.deve.teracat.com |
+| HOST_ROOT | (leading dot) | .deve.teracat.com |
+
 
 ### Workflows and Services
 #### Services deployed by the AKS workflow
