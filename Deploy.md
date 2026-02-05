@@ -33,15 +33,12 @@ If you enable it later, add the environment variable:
 > https://learn.microsoft.com/azure/azure-monitor/app/app-insights-overview  
 > https://learn.microsoft.com/azure/azure-monitor/app/connection-strings
 
-Azure App Service Configuration (App Settings)
-
-Add these **App Settings** (environment variables) in the Azure Web App:
+3. Add these **App Settings** (environment variables) in the Azure Web App:
 
 | Name | Description | Format |
 | ------------- | ------------- | ------------- |
 | AppSettings__JwtKeys__SigningSecretKey | The secret key used to sign the JWT token | 32-character string |
 | AppSettings__JwtKeys__EncryptionSecretKey | The secret key used to encrypt the JWT token | 32-character string |
-
 
 > Official docs (App Settings):  
 > https://learn.microsoft.com/azure/app-service/configure-common#configure-app-settings
