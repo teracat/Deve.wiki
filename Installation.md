@@ -3,7 +3,7 @@
 
 ## Prerequisites
 - .NET 10
-- Visual Studio or Visual Studio Code
+- Visual Studio or Visual Studio Code (it has been developed using Visual Studio 2026)
 
 ## Step-by-Step Installation Guide
 
