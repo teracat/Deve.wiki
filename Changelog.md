@@ -9,6 +9,15 @@ Each version is listed in reverse chronological order, highlighting key changes:
 
 ***
 
+## [Version 2.2.0](https://www.nuget.org/packages/Teracat.Deve/2.2.0) (February 6, 2026)
+- **[Added]** OpenTelemetry, Sentry and Azure Application Insights to the Api and Maui projects. Read more in [Diagnostics](https://github.com/teracat/Deve/wiki/Diagnostics).
+- **[Added]** Monitoring services to Docker compose files.
+- **[Added]** Continuous Delivery to Azure App Service (only Api project) or to Azure Kubernetes Service (AKS) to deploy Api with Redis and monitoring services: prometheus, zipkin, grafana and keyckoak with postgres to protect monitoring services. Read more in [Deploy](https://github.com/teracat/Deve/wiki/Deploy).
+- **[Added]** New template commands to add new Modules, Features and Methods. Read more in [New commands in Version 2](https://github.com/teracat/Deve/wiki/Installation#new-commands-in-version-2).
+- **[Changed]** Global refactor to include CQRS, Mediator, Modules and Vertical Slices.
+- **[Changed]** The Api will use Minimal APIs instead of Controllers.
+- **[Removed]** Internal/External projects.
+
 ## [Version 1.2.4](https://www.nuget.org/packages/Teracat.Deve/1.2.4) (October 10, 2025)
 - **[Added]** Debug and Error methods with args to Log.
 - **[Added]** Serilog as a supported Log provider.
@@ -40,6 +49,15 @@ Each version is listed in reverse chronological order, highlighting key changes:
 
 <br><br>
 ***
+
+## [Version 2.1.0](https://www.nuget.org/packages/Teracat.Deve/2.1.0) (February 6, 2026)
+- **[Added]** OpenTelemetry, Sentry and Azure Application Insights to the Api and Maui projects. Read more in [Diagnostics](https://github.com/teracat/Deve/wiki/Diagnostics).
+- **[Added]** Monitoring services to Docker compose files.
+- **[Added]** Continuous Delivery to Azure App Service (only Api project) or to Azure Kubernetes Service (AKS) to deploy Api with Redis and monitoring services: prometheus, zipkin, grafana and keyckoak with postgres to protect monitoring services. Read more in [Deploy](https://github.com/teracat/Deve/wiki/Deploy).
+- **[Added]** New template commands to add new Modules, Features and Methods. Read more in [New commands in Version 2](https://github.com/teracat/Deve/wiki/Installation#new-commands-in-version-2).
+- **[Changed]** Global refactor to include CQRS, Mediator, Modules and Vertical Slices.
+- **[Changed]** The Api will use Minimal APIs instead of Controllers.
+- **[Removed]** Internal/External projects.
 
 ## [Version 1.1.9](https://www.nuget.org/packages/Teracat.Deve/1.1.9) (October 10, 2025)
 - **[Added]** Debug and Error methods with args to Log.
@@ -99,6 +117,15 @@ Each version is listed in reverse chronological order, highlighting key changes:
 
 <br><br>
 ***
+
+## [Version 2.0.0](https://www.nuget.org/packages/Teracat.Deve/2.0.0) (February 6, 2026)
+- **[Added]** OpenTelemetry, Sentry and Azure Application Insights to the Api and Maui projects. Read more in [Diagnostics](https://github.com/teracat/Deve/wiki/Diagnostics).
+- **[Added]** Monitoring services to Docker compose files.
+- **[Added]** Continuous Delivery to Azure App Service (only Api project) or to Azure Kubernetes Service (AKS) to deploy Api with Redis and monitoring services: prometheus, zipkin, grafana and keyckoak with postgres to protect monitoring services. Read more in [Deploy](https://github.com/teracat/Deve/wiki/Deploy).
+- **[Added]** New template commands to add new Modules, Features and Methods. Read more in [New commands in Version 2](https://github.com/teracat/Deve/wiki/Installation#new-commands-in-version-2).
+- **[Changed]** Global refactor to include CQRS, Mediator, Modules and Vertical Slices.
+- **[Changed]** The Api will use Minimal APIs instead of Controllers.
+- **[Removed]** Internal/External projects.
 
 ## [Version 1.0.14](https://www.nuget.org/packages/Teracat.Deve/1.0.14) (October 10, 2025)
 - **[Added]** Debug and Error methods with args to Log.
