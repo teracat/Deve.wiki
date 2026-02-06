@@ -24,7 +24,7 @@ It applies **when `DEPLOY_TYPE=api`**.
 If you enable it during creation, the connection string is set automatically.  
 If you enable it later, add the environment variable:
 
-| Name | Description |
+| Name | Description
 | ------------- | ------------- |
 | APPLICATIONINSIGHTS_CONNECTION_STRING | Connection String for Application Insights |
 
@@ -48,9 +48,9 @@ Create a **GitHub Actions environment** named `production` and add the following
 
 Secrets:
 
-| Name | Description |
-| ------------- | ------------- |
-| AZURE_WEBAPP_PUBLISH_PROFILE | Publish profile file contents to publish the API project to Azure |
+| Name | Description | Type |
+| ------------- | ------------- | ------------- |
+| AZURE_WEBAPP_PUBLISH_PROFILE | Publish profile file contents to publish the API project to Azure | Secret |
 
 To obtain the publish profile:
 
@@ -62,12 +62,12 @@ To obtain the publish profile:
 > https://learn.microsoft.com/azure/app-service/deploy-github-actions?tabs=applevel%2Caspnetcore#configure-the-github-secret  
 > https://learn.microsoft.com/azure/app-service/configure-basic-auth#scm-basic-authentication  
 
-Environment Variables:
+Variables:
 
-| Name | Description | 
-| ------------- | ------------- |
-| AZURE_WEBAPP_NAME | name of the Azure Web App |
-| DEPLOY_TYPE | api (this value is required so the workflow only deploys the api project to Azure Web App) |
+| Name | Description | Type |
+| ------------- | ------------- | ------------- |
+| AZURE_WEBAPP_NAME | name of the Azure Web App | Variable |
+| DEPLOY_TYPE | api (this value is required so the workflow only deploys the api project to Azure Web App) | Variable |
 
 > Official docs (GitHub environments & variables):  
 > https://docs.github.com/actions/deployment/targeting-different-environments/using-environments-for-deployment  
@@ -120,7 +120,7 @@ All the services will be accessible throw HTTPS using a Let's encrypt certificat
 - A GitHub repository with GitHub Actions enabled.
 - An Azure subscription.
 
-1. Create a GitHub environment named **production** (or adjust workflows if you do not use environments).  
+1. Create a GitHub environment named **production** (or adjust workflows if you don't use environments).  
 
 > Official docs  
 > - Create/manage environments: https://docs.github.com/en/actions/deployment/targeting-different-environments/using-environments-for-deployment  
@@ -136,8 +136,8 @@ All the services will be accessible throw HTTPS using a Let's encrypt certificat
 
 | Name | Description | Example | Type |
 | ------------- | ------------- | ------------- | ------------- |
-| ACR_LOGIN_SERVER | The login server URL of your Azure Container Registry | myacr.azurecr.io | Environment Variable |
-| ACR_USERNAME | The username for accessing the ACR (usually the registry name) | myacr | Environment Variable |
+| ACR_LOGIN_SERVER | The login server URL of your Azure Container Registry | myacr.azurecr.io | Variable |
+| ACR_USERNAME | The username for accessing the ACR (usually the registry name) | myacr | Variable |
 | ACR_PASSWORD | The password or access key for the ACR |  | Secret |
 
 > Official docs  
@@ -147,8 +147,8 @@ All the services will be accessible throw HTTPS using a Let's encrypt certificat
 
 | Name | Description | Example | Type |
 | ------------- | ------------- | ------------- | ------------- |
-| AKS_CLUSTER_NAME | The name of the AKS cluster to deploy to | myaks | Environment Variable |
-| AKS_RESOURCE_GROUP | The name of the Azure resource group containing the AKS cluster | aks | Environment Variable |
+| AKS_CLUSTER_NAME | The name of the AKS cluster to deploy to | myaks | Variable |
+| AKS_RESOURCE_GROUP | The name of the Azure resource group containing the AKS cluster | aks | Variable |
 
 During integrations, select the ACR from the previous step and **disable managed Grafana and Prometheus**.
 
@@ -184,12 +184,11 @@ az ad sp create-for-rbac --name "github-actions-deploy" --role Contributor --sco
 > Official docs  
 > - OAuth2 Proxy secret generation: https://oauth2-proxy.github.io/oauth2-proxy/configuration/overview/
 
-7. Configure Public IP and DNS  
-Find the AKS public IP resource in the **MC_*** resource group and set this environment variable to GitHub:
+7. Find the AKS public IP resource in the **MC_*** resource group and set this environment variable to GitHub:
 
 | Name | Description | Format | Type |
 | ------------- | ------------- | ------------- | ------------- |
-| AKS_PUBLIC_IP | Public IP for AKS | IP |  Environment Variable |
+| AKS_PUBLIC_IP | Public IP for AKS | IP | Variable |
 
 Then configure DNS for your domain and map all subdomains to the AKS public IP (recommended: CNAME to Azure Public IP DNS label).
 
@@ -197,12 +196,11 @@ Then configure DNS for your domain and map all subdomains to the AKS public IP (
 > - Azure Public IP + DNS label: https://learn.microsoft.com/azure/virtual-network/ip-services/public-ip-addresses
 > - Azure DNS setup: https://learn.microsoft.com/azure/dns/dns-getstarted-portal
 
-8. Configure Keycloak Admin and Monitoring Access  
-Set the admin password in the GitHub secret:
+8. Set the Keycloak admin password in the GitHub secret:
 
-| Name | Description |
-| ------------- | ------------- |
-| KEYCLOAK_ADMIN_PASSWORD | Password for the admin user to access to the keycloak portal |
+| Name | Description | Type |
+| ------------- | ------------- | ------------- |
+| KEYCLOAK_ADMIN_PASSWORD | Password for the admin user to access to the keycloak portal | Secret |
 
 The admin user is used to manage monitoring access in Keycloak.
 
@@ -217,31 +215,34 @@ Monitoring realm and groups:
 9. Configure PostgreSQL Users Password  
 Set the GitHub secret:
 
-| Name | Description |
-| ------------- | ------------- |
-| DB_USERS_PASSWORD | PostgreSQL password for all the users (if you prefer to use a different password for each user, you'll need a secret for each service and the superuser) |
+| Name | Description | Type |
+| ------------- | ------------- | ------------- |
+| DB_USERS_PASSWORD | PostgreSQL password for all the users (if you prefer to use a different password for each user, you'll need a secret for each service and the superuser) | Secret |
 
 This password is used by the PostgreSQL users for Keycloak and Grafana persistence.
 
 10. Required GitHub Variables  
 
-| Name | Description | Example |
-| ------------- | ------------- | ------------- |
-| DEPLOY_TYPE | The value must be aks to deploy to AKS | aks |
-| LETSENCRYPT_EMAIL | Email for certificate issuance | youremail@domain.com |
-| HOST_API | Host name for the Api endpoint | api.deve.teracat.com |
-| HOST_GRAFANA | Host name for the Grafana endpoint | grafana.deve.teracat.com |
-| HOST_KEYCLOAK | Host name for the Keycloak endpoint | auth.deve.teracat.com |
-| HOST_OAUTH2 |  | oauth2.deve.teracat.com |
-| HOST_PROMETHEUS | Host name for the Prometheus endpoint | prometheus.deve.teracat.com |
-| HOST_ZIPKIN | Host name for the Zipkin endpoint | zipkin.deve.teracat.com |
-| HOST_ROOT | (leading dot) | .deve.teracat.com |
+| Name | Description | Example | Type |
+| ------------- | ------------- | ------------- | ------------- |
+| DEPLOY_TYPE | The value must be aks to deploy to AKS | aks | Variable |
+| LETSENCRYPT_EMAIL | Email for certificate issuance | youremail@domain.com | Variable |
+| HOST_API | Host name for the Api endpoint | api.deve.teracat.com | Variable |
+| HOST_GRAFANA | Host name for the Grafana endpoint | grafana.deve.teracat.com | Variable |
+| HOST_KEYCLOAK | Host name for the Keycloak endpoint | auth.deve.teracat.com | Variable |
+| HOST_OAUTH2 |  | oauth2.deve.teracat.com | Variable |
+| HOST_PROMETHEUS | Host name for the Prometheus endpoint | prometheus.deve.teracat.com | Variable |
+| HOST_ZIPKIN | Host name for the Zipkin endpoint | zipkin.deve.teracat.com | Variable |
+| HOST_ROOT | (leading dot) | .deve.teracat.com | Variable |
 
 
 ### Workflows and Services
+
+Once all the secrets an variables are set in GitHub environment, you can deploy the services to your AKS.
+
 #### Services deployed by the AKS workflow
 - **api**: publishes the API service and its dedicated Redis.
-- **monitoring**: publishes PostgreSQL, OAuth2 Proxy, Keycloak, Prometheus, Grafana, and Zipkin.
+- **monitoring**: publishes PostgreSQL, OAuth2 Proxy, Cert Manager, Keycloak, Prometheus, Grafana, and Zipkin.
 
 #### Deployment triggers
 - **All services (api + monitoring)**
@@ -264,7 +265,7 @@ This password is used by the PostgreSQL users for Keycloak and Grafana persisten
 
 ```
 az login
-az aks get-credentials --resource-group deve-aks --name deve
+az aks get-credentials --resource-group <your-aks-resource-group> --name <your-aks-service-name>
 kubectl logs <pod-name> -n <namespace>
 ```
 
@@ -274,9 +275,10 @@ kubectl logs <pod-name> -n <namespace>
 - `monitoring`: postgresql, keycloak, grafana, prometheus, zipkin.
 - `api`: API service and Redis.
 
-Local Workflow Testing with act
-Command:
-```
+Local Workflow Testing with [act](https://github.com/nektos/act)
+Command to deploy all services:
+
+```bash
 act.exe -j deploy-all --secret-file .github/production.secrets --env-file .github/production.env -e .github/push-tag.json
 ```
 
@@ -318,9 +320,43 @@ LETSENCRYPT_EMAIL=
 ```
 
 Example `.github/push-tag.json`
-```
+```json
 {
   "ref": "refs/tags/v1.2.3",
   "event_name": "push"
 }
+```
+
+You can also use [Helm](https://github.com/helm/helm) to deploy the services (run them from the project root):
+
+Install ingress-nginx (before executing, change the AKS public IP):
+
+```bash
+helm upgrade --install ingress-nginx .github/helm/ingress-nginx -f .github/helm/ingress-nginx/values.yaml --set ingress-nginx.controller.service.loadBalancerIP=x.x.x.x --dependency-update --namespace ingress-nginx --create-namespace --wait --timeout 20m --debug --atomic
+```
+
+Install cert-manager:
+
+```bash
+helm upgrade --install cert-manager .github/helm/cert-manager -f .github/helm/cert-manager/values.yaml --dependency-update --namespace cert-manager --create-namespace --wait --timeout 20m --debug --atomic
+```
+
+Install let's encrypt:
+
+```bash
+helm upgrade --install letsencrypt .github/helm/letsencrypt -f .github/helm/letsencrypt/values.yaml -f .github/helm/letsencrypt/values.override.yaml --debug --wait --timeout 20m
+```
+
+
+Install monitoring services (before executing, change the ACR server):
+
+```bash
+helm upgrade --install monitoring .github/helm/monitoring -f .github/helm/monitoring/values.yaml -f .github/helm/monitoring/values.override.yaml --dependency-update --namespace monitoring --create-namespace --debug --set "acrLoginServer=xxxx.azurecr.io" --set namespace.name=monitoring --wait --timeout 20m --atomic
+```
+
+
+Install Api (before executing, change the ACR server):
+
+```bash
+helm upgrade --install api .github/helm/api -f .github/helm/api/values.yaml -f .github/helm/api/values.override.yaml --namespace "api" --create-namespace --install --set "acrLoginServer=xxxx.azurecr.io" --set "image.tag=latest" --wait --timeout 20m --debug --atomic
 ```
