@@ -16,6 +16,7 @@ Each version is listed in reverse chronological order, highlighting key changes:
 - **[Added]** New template commands to add new Modules, Features and Methods. Read more in [New commands in Version 2](https://github.com/teracat/Deve/wiki/Installation#new-commands-in-version-2).
 - **[Changed]** Global refactor to include CQRS, Mediator, Modules and Vertical Slices.
 - **[Changed]** The Api will use Minimal APIs instead of Controllers.
+- **[Fixed]** .docker and .github folders were not included in the nuget package.
 - **[Removed]** Internal/External projects.
 
 ## [Version 1.2.4](https://www.nuget.org/packages/Teracat.Deve/1.2.4) (October 10, 2025)
@@ -57,6 +58,7 @@ Each version is listed in reverse chronological order, highlighting key changes:
 - **[Added]** New template commands to add new Modules, Features and Methods. Read more in [New commands in Version 2](https://github.com/teracat/Deve/wiki/Installation#new-commands-in-version-2).
 - **[Changed]** Global refactor to include CQRS, Mediator, Modules and Vertical Slices.
 - **[Changed]** The Api will use Minimal APIs instead of Controllers.
+- **[Fixed]** .docker and .github folders were not included in the nuget package.
 - **[Removed]** Internal/External projects.
 
 ## [Version 1.1.9](https://www.nuget.org/packages/Teracat.Deve/1.1.9) (October 10, 2025)
@@ -125,6 +127,7 @@ Each version is listed in reverse chronological order, highlighting key changes:
 - **[Added]** New template commands to add new Modules, Features and Methods. Read more in [New commands in Version 2](https://github.com/teracat/Deve/wiki/Installation#new-commands-in-version-2).
 - **[Changed]** Global refactor to include CQRS, Mediator, Modules and Vertical Slices.
 - **[Changed]** The Api will use Minimal APIs instead of Controllers.
+- **[Fixed]** .docker and .github folders were not included in the nuget package.
 - **[Removed]** Internal/External projects.
 
 ## [Version 1.0.14](https://www.nuget.org/packages/Teracat.Deve/1.0.14) (October 10, 2025)
