@@ -399,3 +399,5 @@ api:
   jwtSigningSecretKey: 'YouShouldChangeThisKey_MustBe32B'
   jwtEncryptionSecretKey: 'YouShouldChangeThisKey_MustBe32B'
 ```
+
+You will have access to diagnostics, read more about it in the [Diagnostics](https://github.com/teracat/Deve/wiki/Diagnostics) section.
