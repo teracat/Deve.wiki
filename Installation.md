@@ -100,6 +100,10 @@ After creating an empty feature, you must add at least one method, for example:
 dotnet new deve-method-command -n SetDelivered -PL Deliveries -S Delivery -M Sales -P MyProject --allow-scripts yes
 ```
 
+This will generate the following structure:
+
+<a href="https://raw.githubusercontent.com/teracat/Deve/refs/heads/main/module-structure.png" title="Module structure"><img src="https://raw.githubusercontent.com/teracat/Deve/refs/heads/main/module-structure.png" width="237" alt="Module structure"></a> 
+
 
 ## Uninstall
 
