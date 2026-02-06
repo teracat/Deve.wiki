@@ -8,6 +8,8 @@ Each version is listed in reverse chronological order, highlighting key changes:
 - **[Removed]** Deprecated or removed features.
 
 ***
+## [Version 2.2.1](https://www.nuget.org/packages/Teracat.Deve/2.2.1) (February 6, 2026)
+- **[Added]** Missing file in Nuget package which is used in new template commands.
 
 ## [Version 2.2.0](https://www.nuget.org/packages/Teracat.Deve/2.2.0) (February 6, 2026)
 - **[Added]** OpenTelemetry, Sentry and Azure Application Insights to the Api and Maui projects. Read more in [Diagnostics](https://github.com/teracat/Deve/wiki/Diagnostics).
@@ -50,6 +52,9 @@ Each version is listed in reverse chronological order, highlighting key changes:
 
 <br><br>
 ***
+
+## [Version 2.1.1](https://www.nuget.org/packages/Teracat.Deve/2.1.1) (February 6, 2026)
+- **[Added]** Missing file in Nuget package which is used in new template commands.
 
 ## [Version 2.1.0](https://www.nuget.org/packages/Teracat.Deve/2.1.0) (February 6, 2026)
 - **[Added]** OpenTelemetry, Sentry and Azure Application Insights to the Api and Maui projects. Read more in [Diagnostics](https://github.com/teracat/Deve/wiki/Diagnostics).
@@ -119,6 +124,9 @@ Each version is listed in reverse chronological order, highlighting key changes:
 
 <br><br>
 ***
+
+## [Version 2.0.1](https://www.nuget.org/packages/Teracat.Deve/2.0.1) (February 6, 2026)
+- **[Added]** Missing file in Nuget package which is used in new template commands.
 
 ## [Version 2.0.0](https://www.nuget.org/packages/Teracat.Deve/2.0.0) (February 6, 2026)
 - **[Added]** OpenTelemetry, Sentry and Azure Application Insights to the Api and Maui projects. Read more in [Diagnostics](https://github.com/teracat/Deve/wiki/Diagnostics).
