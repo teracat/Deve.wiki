@@ -20,7 +20,7 @@ There will be different versions so everyone can choose which implementation pre
 ✖ Adds an external dependency.  
 
 🌿 [Branch main](https://github.com/teracat/Deve/tree/main)  
-📦 [NuGet v2.2.0](https://www.nuget.org/packages/Teracat.Deve/2.2.0)  
+📦 [NuGet v2.2.1](https://www.nuget.org/packages/Teracat.Deve/2.2.1)  
 
 ***
 
@@ -42,7 +42,7 @@ There will be different versions so everyone can choose which implementation pre
 ✖ Requires more manual state management compared to ReactiveUI.  
 
 🌿 [Branch v2.1](https://github.com/teracat/Deve/tree/v2.1)  
-📦 [NuGet v2.1.0](https://www.nuget.org/packages/Teracat.Deve/2.1.0)  
+📦 [NuGet v2.1.1](https://www.nuget.org/packages/Teracat.Deve/2.1.1)  
 
 ***
 
@@ -55,7 +55,7 @@ There will be different versions so everyone can choose which implementation pre
 - New template commands to add a new Module, Feature and Methods (read more in [New commands in Version 2](https://github.com/teracat/Deve/wiki/Installation#new-commands-in-version-2))
 
 🌿 [Branch v2.0](https://github.com/teracat/Deve/tree/v2.0)  
-📦 [NuGet v2.0.0](https://www.nuget.org/packages/Teracat.Deve/2.0.0)  
+📦 [NuGet v2.0.1](https://www.nuget.org/packages/Teracat.Deve/2.0.1)  
 
 ***
 ***
