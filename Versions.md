@@ -7,6 +7,8 @@ There will be different versions so everyone can choose which implementation pre
 - .NET 10
 - Observability: OpenTelemetry, Application Insights, Sentry (including Prometheus, Grafana and Zipkin)
 - Continuous Deployment: Azure Web App or Azure Kubernetes Service (AKS)
+- Code refactored to include CQRS, Mediator, Modules and Vertical Slices
+- New template commands to add a new Module, Feature and Methods (read more in [New commands in Version 2](https://github.com/teracat/Deve/wiki/Installation#new-commands-in-version-2))
 
 **Pros:**  
 ✔ Powerful reactive programming model.  
@@ -27,6 +29,8 @@ There will be different versions so everyone can choose which implementation pre
 - .NET 10
 - Observability: OpenTelemetry, Application Insights, Sentry (including Prometheus, Grafana and Zipkin)
 - Continuous Deployment: Azure Web App or Azure Kubernetes Service (AKS)
+- Code refactored to include CQRS, Mediator, Modules and Vertical Slices
+- New template commands to add a new Module, Feature and Methods (read more in [New commands in Version 2](https://github.com/teracat/Deve/wiki/Installation#new-commands-in-version-2))
 
 **Pros:**  
 ✔ Lightweight and efficient.  
@@ -47,6 +51,8 @@ There will be different versions so everyone can choose which implementation pre
 - .NET 10
 - Observability: OpenTelemetry, Application Insights, Sentry (including Prometheus, Grafana and Zipkin)
 - Continuous Deployment: Azure Web App or Azure Kubernetes Service (AKS)
+- Code refactored to include CQRS, Mediator, Modules and Vertical Slices
+- New template commands to add a new Module, Feature and Methods (read more in [New commands in Version 2](https://github.com/teracat/Deve/wiki/Installation#new-commands-in-version-2))
 
 🌿 [Branch v2.0](https://github.com/teracat/Deve/tree/v2.0)  
 📦 NuGet v2.0.0 (not published yet)  
