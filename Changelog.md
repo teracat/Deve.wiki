@@ -8,6 +8,11 @@ Each version is listed in reverse chronological order, highlighting key changes:
 - **[Removed]** Deprecated or removed features.
 
 ***
+
+## [Version 2.2.2](https://www.nuget.org/packages/Teracat.Deve/2.2.2) (February 20, 2026)
+- **[Changed]** Rename interface name IModuleItem to IFeature.
+- **[Changed]** Move PublishAsync method from IMediator to new IPublisher interface to separate concerns.
+
 ## [Version 2.2.1](https://www.nuget.org/packages/Teracat.Deve/2.2.1) (February 6, 2026)
 - **[Added]** Missing file in Nuget package which is used in new template commands.
 
@@ -52,6 +57,10 @@ Each version is listed in reverse chronological order, highlighting key changes:
 
 <br><br>
 ***
+
+## [Version 2.1.2](https://www.nuget.org/packages/Teracat.Deve/2.1.2) (February 20, 2026)
+- **[Changed]** Rename interface name IModuleItem to IFeature.
+- **[Changed]** Move PublishAsync method from IMediator to new IPublisher interface to separate concerns.
 
 ## [Version 2.1.1](https://www.nuget.org/packages/Teracat.Deve/2.1.1) (February 6, 2026)
 - **[Added]** Missing file in Nuget package which is used in new template commands.
@@ -124,6 +133,10 @@ Each version is listed in reverse chronological order, highlighting key changes:
 
 <br><br>
 ***
+
+## [Version 2.0.2](https://www.nuget.org/packages/Teracat.Deve/2.0.2) (February 20, 2026)
+- **[Changed]** Rename interface name IModuleItem to IFeature.
+- **[Changed]** Move PublishAsync method from IMediator to new IPublisher interface to separate concerns.
 
 ## [Version 2.0.1](https://www.nuget.org/packages/Teracat.Deve/2.0.1) (February 6, 2026)
 - **[Added]** Missing file in Nuget package which is used in new template commands.
