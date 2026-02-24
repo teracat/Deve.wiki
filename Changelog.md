@@ -23,6 +23,7 @@ Each version is listed in reverse chronological order, highlighting key changes:
 - **[Added]** New template commands to add new Modules, Features and Methods. Read more in [New commands in Version 2](https://github.com/teracat/Deve/wiki/Installation#new-commands-in-version-2).
 - **[Changed]** Global refactor to include CQRS, Mediator, Modules and Vertical Slices.
 - **[Changed]** The Api will use Minimal APIs instead of Controllers.
+- **[Changed]** Solution files from .sln to .slnx.
 - **[Fixed]** .docker and .github folders were not included in the nuget package.
 - **[Removed]** Internal/External projects.
 
@@ -72,6 +73,7 @@ Each version is listed in reverse chronological order, highlighting key changes:
 - **[Added]** New template commands to add new Modules, Features and Methods. Read more in [New commands in Version 2](https://github.com/teracat/Deve/wiki/Installation#new-commands-in-version-2).
 - **[Changed]** Global refactor to include CQRS, Mediator, Modules and Vertical Slices.
 - **[Changed]** The Api will use Minimal APIs instead of Controllers.
+- **[Changed]** Solution files from .sln to .slnx.
 - **[Fixed]** .docker and .github folders were not included in the nuget package.
 - **[Removed]** Internal/External projects.
 
@@ -148,6 +150,7 @@ Each version is listed in reverse chronological order, highlighting key changes:
 - **[Added]** New template commands to add new Modules, Features and Methods. Read more in [New commands in Version 2](https://github.com/teracat/Deve/wiki/Installation#new-commands-in-version-2).
 - **[Changed]** Global refactor to include CQRS, Mediator, Modules and Vertical Slices.
 - **[Changed]** The Api will use Minimal APIs instead of Controllers.
+- **[Changed]** Solution files from .sln to .slnx.
 - **[Fixed]** .docker and .github folders were not included in the nuget package.
 - **[Removed]** Internal/External projects.
 
