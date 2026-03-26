@@ -9,6 +9,11 @@ Each version is listed in reverse chronological order, highlighting key changes:
 
 ***
 
+## [Version 2.2.3](https://www.nuget.org/packages/Teracat.Deve/2.2.3) (March 26, 2026)
+- **[Changed]** Refactor logger to use dependency injection instead of static methods.
+- **[Fixed]** Fix issues with Options configuration in sample Service and Console clients.
+- **[Fixed]** Fix commented alternative code that does not compile when uncommented.
+
 ## [Version 2.2.2](https://www.nuget.org/packages/Teracat.Deve/2.2.2) (February 20, 2026)
 - **[Changed]** Rename interface name IModuleItem to IFeature.
 - **[Changed]** Move PublishAsync method from IMediator to new IPublisher interface to separate concerns.
@@ -58,6 +63,11 @@ Each version is listed in reverse chronological order, highlighting key changes:
 
 <br><br>
 ***
+
+## [Version 2.1.3](https://www.nuget.org/packages/Teracat.Deve/2.1.3) (March 26, 2026)
+- **[Changed]** Refactor logger to use dependency injection instead of static methods.
+- **[Fixed]** Fix issues with Options configuration in sample Service and Console clients.
+- **[Fixed]** Fix commented alternative code that does not compile when uncommented.
 
 ## [Version 2.1.2](https://www.nuget.org/packages/Teracat.Deve/2.1.2) (February 20, 2026)
 - **[Changed]** Rename interface name IModuleItem to IFeature.
@@ -135,6 +145,11 @@ Each version is listed in reverse chronological order, highlighting key changes:
 
 <br><br>
 ***
+
+## [Version 2.0.3](https://www.nuget.org/packages/Teracat.Deve/2.0.3) (March 26, 2026)
+- **[Changed]** Refactor logger to use dependency injection instead of static methods.
+- **[Fixed]** Fix issues with Options configuration in sample Service and Console clients.
+- **[Fixed]** Fix commented alternative code that does not compile when uncommented.
 
 ## [Version 2.0.2](https://www.nuget.org/packages/Teracat.Deve/2.0.2) (February 20, 2026)
 - **[Changed]** Rename interface name IModuleItem to IFeature.
