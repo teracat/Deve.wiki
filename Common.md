@@ -43,36 +43,38 @@ You can see a sample in [Common\Customers\Countries](https://github.com/teracat/
 [ErrorLocalize](https://github.com/teracat/Deve/blob/main/Common/Localize/ErrorLocalize.cs) is used to return the error description for a [ResultErrorType](https://github.com/teracat/Deve/blob/main/Common/Model/Result/ResultErrorType.cs) in the preferred language using the [ErrorTypesResource](https://github.com/teracat/Deve/blob/main/Common/Resources/ErrorTypesResource.resx).
 
 
-## [Log](https://github.com/teracat/Deve/blob/main/Common/Logging/Log.cs)
+## [Log](https://github.com/teracat/Deve/tree/main/Common/Logging)
 
-The Log class allows to generate logs in any project, you just need to add the Providers you want to use.
+The ILog interface is used to log messages in any project, you just need to inject the implementation you want to use.
 
 There are some basic providers included in the Common library:
 
-- [Console](https://github.com/teracat/Deve/blob/main/Common/Logging/LogProviderConsole.cs): it can be added using this code: `Log.Providers.AddConsole();`
-- [Debug](https://github.com/teracat/Deve/blob/main/Common/Logging/LogProviderDebug.cs): it can be added using this code: `Log.Providers.AddDebug();`
-- [Trace](https://github.com/teracat/Deve/blob/main/Common/Logging/LogProviderTrace.cs): it can be added using this code: `Log.Providers.AddTrace();`
+- [Multi](https://github.com/teracat/Deve/blob/main/Common/Logging/MultiLog.cs): it allows to log the messages to different log providers. You can add them creating a new instance of MultiLog and then using the method to add every provider. Check the following lines to see some examples.
+- [Console](https://github.com/teracat/Deve/blob/main/Common/Logging/ConsoleLog.cs): it can be added using this code: `multiLog.AddConsole();`
+- [Debug](https://github.com/teracat/Deve/blob/main/Common/Logging/DebugLog.cs): it can be added using this code: `multiLog.AddDebug();`
+- [Trace](https://github.com/teracat/Deve/blob/main/Common/Logging/TraceLog.cs): it can be added using this code: `multiLog.AddTrace();`
 
 There are some extra Log providers that require additional Nugget packages:
 
-- [Log4net](https://github.com/teracat/Deve/blob/main/Extra/Log.Log4net/LogProviderLog4net.cs): it can be added using this code (after adding the project [Extra/Log.Log4net](https://github.com/teracat/Deve/tree/main/Extra/Log.Log4net) as a reference): `Log.Providers.AddLog4net();`
-- [NLog](https://github.com/teracat/Deve/blob/main/Extra/Log.NLog/LogProviderNLog.cs): it can be added using this code (after adding the project [Extra/Log.NLog](https://github.com/teracat/Deve/tree/main/Extra/Log.NLog) as a reference): `Log.Providers.AddNLog();`
-- [NetCore](https://github.com/teracat/Deve/blob/main/Extra/Log.NetCore/LogProviderNetCore.cs): it can be added using this code (after adding the project [Extra/Log.NetCore](https://github.com/teracat/Deve/tree/main/Extra/Log.NetCore) as a reference): `Log.Providers.AddNetCore(logger);`
-- [SeriLog](https://github.com/teracat/Deve/blob/main/Extra/Log.Serilog/LogProviderSerilog.cs): it can be added using this code (after adding the project [Extra/Log.Serilog](https://github.com/teracat/Deve/tree/main/Extra/Log.Serilog) as a reference): `Log.Providers.AddSerilog();`
+- [Log4net](https://github.com/teracat/Deve/blob/main/Extra/Log.Log4net/Log4NetLog.cs): it can be added using this code (after adding the project [Extra/Log.Log4net](https://github.com/teracat/Deve/tree/main/Extra/Log.Log4net) as a reference): `multiLog.AddLog4net();`
+- [NLog](https://github.com/teracat/Deve/blob/main/Extra/Log.NLog/NLogLog.cs): it can be added using this code (after adding the project [Extra/Log.NLog](https://github.com/teracat/Deve/tree/main/Extra/Log.NLog) as a reference): `multiLog.AddNLog();`
+- [NetCore](https://github.com/teracat/Deve/blob/main/Extra/Log.NetCore/NetCoreLog.cs): it can be added using this code (after adding the project [Extra/Log.NetCore](https://github.com/teracat/Deve/tree/main/Extra/Log.NetCore) as a reference): `multiLog.AddNetCore(logger);`
+- [SeriLog](https://github.com/teracat/Deve/blob/main/Extra/Log.Serilog/SerilogLog.cs): it can be added using this code (after adding the project [Extra/Log.Serilog](https://github.com/teracat/Deve/tree/main/Extra/Log.Serilog) as a reference): `multiLog.AddSerilog();`
+- [Sentry](https://github.com/teracat/Deve/blob/main/Extra/Diagnostics.Sentry/SentryLog.cs): it can be added using this code (after adding the project [Extra/Diagnostics.Sentry](https://github.com/teracat/Deve/tree/main/Extra/Diagnostics.Sentry) as a reference): `multiLog.AddSentry();`
+
+MultiLog is the default class used as the ILog implementation, but you can change it to use any of the providers available (or create your own implementation). MultiLog and all the other classes implement the interface ILog, so they all can be used.
 
 To log some message, you can do it like this:
 
-- Debug: `Log.Debug("Some text");`
-- Error: `Log.Error("Some text");`
-- Exception: `Log.Error(ex);`
+- Debug: `log.Debug("Some text");`
+- Error: `log.Error("Some text");`
+- Exception: `log.Error(ex);`
 
 You can also include arguments in log messages. Depending on the logging provider, these arguments may be processed (e.g., structured logging) or simply replaced in the message string:
 
-- Debug: `Log.Debug("Some text with {Argument}", "Value");`
-- Error: `Log.Error("Some text with {Argument}", "Value");`
+- Debug: `log.Debug("Some text with {Argument}", "Value");`
+- Error: `log.Error("Some text with {Argument}", "Value");`
 
-
-This messages with be sent to all the providers registered in _Log.Providers_.
 
 ## [Cache](https://github.com/teracat/Deve/blob/main/Common/Cache/)
 
@@ -131,6 +133,7 @@ if (cache.TryGet(cacheKey, out ClientResponse value))
 {
     return Result.OkGet(value);
 }
+```
 
 ...
 
