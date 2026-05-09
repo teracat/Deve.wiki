@@ -357,22 +357,16 @@ Install let's encrypt:
 helm upgrade --install letsencrypt .github/helm/letsencrypt -f .github/helm/letsencrypt/values.yaml -f .github/helm/letsencrypt/values.override.yaml --debug --wait --timeout 20m
 ```
 
-Install monitoring services (before executing, change the ACR server):  
-
-```bash
-helm upgrade --install monitoring .github/helm/monitoring -f .github/helm/monitoring/values.yaml -f .github/helm/monitoring/values.override.yaml --dependency-update --namespace monitoring --create-namespace --debug --set "acrLoginServer=xxxx.azurecr.io" --set namespace.name=monitoring --wait --timeout 20m --atomic
-```
-
-Install Api (before executing, change the ACR server):  
-
-```bash
-helm upgrade --install api .github/helm/api -f .github/helm/api/values.yaml -f .github/helm/api/values.override.yaml --namespace "api" --create-namespace --install --set "acrLoginServer=xxxx.azurecr.io" --set "image.tag=latest" --wait --timeout 20m --debug --atomic
-```
-
 Example `.github/helm/letsencrypt/values.override.yaml`
 ```
 letsEncrypt:
   email: 'youremail@domain.com'
+```
+
+Install monitoring services (before executing, change the ACR server):  
+
+```bash
+helm upgrade --install monitoring .github/helm/monitoring -f .github/helm/monitoring/values.yaml -f .github/helm/monitoring/values.override.yaml --dependency-update --namespace monitoring --create-namespace --debug --set "acrLoginServer=xxxx.azurecr.io" --set namespace.name=monitoring --wait --timeout 20m --atomic
 ```
 
 Example `.github/helm/monitoring/values.override.yaml`
@@ -399,6 +393,12 @@ prometheus:
 zipkin:
   host: 'zipkin.yourdomain.com'
   clientSecret: '32-byte secrets (Base64). Read above how to generate one'
+```
+
+Install Api (before executing, change the ACR server):  
+
+```bash
+helm upgrade --install api .github/helm/api -f .github/helm/api/values.yaml -f .github/helm/api/values.override.yaml --namespace "api" --create-namespace --install --set "acrLoginServer=xxxx.azurecr.io" --set "image.tag=latest" --wait --timeout 20m --debug --atomic
 ```
 
 Example `.github/helm/api/values.override.yaml`
