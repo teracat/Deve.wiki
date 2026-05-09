@@ -333,6 +333,13 @@ Example `.github/push-tag.json`
 #### Helm
 You can also use [Helm](https://github.com/helm/helm) to deploy the services (run them from the project root):
 
+First, you will need to login to Azure and get the AKS credentials:
+
+```bash
+az login
+az aks get-credentials --resource-group <your-aks-resource-group> --name <your-aks-service-name>
+```
+
 Install ingress-nginx (before executing, change the AKS public IP):
 
 ```bash
