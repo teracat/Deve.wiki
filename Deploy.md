@@ -438,11 +438,17 @@ helm upgrade --install api .github/helm/api -f .github/helm/api/values.yaml -f .
 Example `.github/helm/api/values.override.yaml`
 ```
 api:
-  host: 'ap.yourdomain.com'
+  host: 'api.yourdomain.com'
   port: 8080
   yourModuleConnectionString: ''
   jwtSigningSecretKey: 'YouShouldChangeThisKey_MustBe32B'
   jwtEncryptionSecretKey: 'YouShouldChangeThisKey_MustBe32B'
 ```
 
-You will have access to diagnostics, read more about it in the [Diagnostics](https://github.com/teracat/Deve/wiki/Diagnostics) section.
+To test the API, you can access it using the Swagger (if not disabled in the project source code): https://api.yourdomain.com/swagger/index.html
+
+You will have access to diagnostics, read more about it in the [Diagnostics](https://github.com/teracat/Deve/wiki/Diagnostics) section. But first, you will need to create a user using the Keycloak portal in auth.yourdomain.com, assign a Group and a password. After creating the user, you will use it to access the monitoring services:
+
+- Prometheus: prometheus.yourdomain.com
+- Grafana: grafana.yourdomain.com
+- Zipkin: zipkin.yourdomain.com
