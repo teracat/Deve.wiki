@@ -333,7 +333,7 @@ Example `.github/push-tag.json`
 #### Helm
 You can also use [Helm](https://github.com/helm/helm) to deploy the services (run them from the project root):
 
-First, you will need to login to Azure and get the AKS credentials:
+First, you will need to create the files specified in the [Act](#Act) section and, then, login to Azure and get the AKS credentials:
 
 ```bash
 az login
