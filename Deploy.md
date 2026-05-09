@@ -261,7 +261,7 @@ Once all the secrets an variables are set in GitHub environment, you can deploy 
 
 ### Rollbacks and Troubleshooting
 - Helm failures will trigger a rollback. Re-run the deployment to try again.
-- If a Helm deployment hangs or fails, use the logs below:
+- If a Helm deployment hangs or fails, check the logs using the following commands:
 
 ```
 az login
@@ -275,8 +275,7 @@ kubectl logs <pod-name> -n <namespace>
 - `monitoring`: postgresql, keycloak, grafana, prometheus, zipkin.
 - `api`: API service and Redis.
 
-Local Workflow Testing with [act](https://github.com/nektos/act)
-Command to deploy all services:
+### Local Workflow Testing with [act](https://github.com/nektos/act) Command to deploy all services:
 
 ```bash
 act.exe -j deploy-all --secret-file .github/production.secrets --env-file .github/production.env -e .github/push-tag.json
