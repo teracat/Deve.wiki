@@ -320,6 +320,7 @@ HOST_PROMETHEUS=prometheus.yourdomain.com
 HOST_ZIPKIN=zipkin.yourdomain.com
 HOST_ROOT=.yourdomain.com
 LETSENCRYPT_EMAIL=
+IMAGE_TAG=latest
 ```
 
 Example `.github/push-tag.json`
@@ -328,6 +329,39 @@ Example `.github/push-tag.json`
   "ref": "refs/tags/v1.2.3",
   "event_name": "push"
 }
+```
+
+#### ACR
+To use the Docker images with Helm, you will need to push the images to ACR.
+
+ACR Log in (before executing, change the ACR name):
+
+```bash
+az acr login -n <your-acr-name>
+```
+
+Build monitoring services (run them from the project root):
+
+```bash
+docker compose -f .docker/compose.yml -f .docker/compose.prod.yml --project-directory .docker --env-file .github/production.env build prometheus zipkin grafana
+```
+
+Push monitoring services:
+
+```bash
+docker compose -f .docker/compose.yml -f .docker/compose.prod.yml --project-directory .docker --env-file .github/production.env push prometheus zipkin grafana
+```
+
+Build API:
+
+```bash
+docker compose -f .docker/compose.yml -f .docker/compose.prod.yml --project-directory .docker --env-file .github/production.env build api
+```
+
+Push API:
+
+```bash
+docker compose -f .docker/compose.yml -f .docker/compose.prod.yml --project-directory .docker --env-file .github/production.env push api
 ```
 
 #### Helm
