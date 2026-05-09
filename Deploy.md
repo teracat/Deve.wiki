@@ -275,7 +275,11 @@ kubectl logs <pod-name> -n <namespace>
 - `monitoring`: postgresql, keycloak, grafana, prometheus, zipkin.
 - `api`: API service and Redis.
 
-### Local Workflow Testing with [act](https://github.com/nektos/act) Command to deploy all services:
+### Local Execution
+
+#### Act
+
+You can test workflows execution using the [act](https://github.com/nektos/act) command to deploy all services:
 
 ```bash
 act.exe -j deploy-all --secret-file .github/production.secrets --env-file .github/production.env -e .github/push-tag.json
@@ -326,6 +330,7 @@ Example `.github/push-tag.json`
 }
 ```
 
+#### Helm
 You can also use [Helm](https://github.com/helm/helm) to deploy the services (run them from the project root):
 
 Install ingress-nginx (before executing, change the AKS public IP):
