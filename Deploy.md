@@ -282,7 +282,7 @@ kubectl logs <pod-name> -n <namespace>
 You can test workflows execution using the [act](https://github.com/nektos/act) command to deploy all services:
 
 ```bash
-act.exe -j deploy-all --secret-file .github/production.secrets --env-file .github/production.env -e .github/push-tag.json
+act.exe -j deploy-all-aks --secret-file .github/production.secrets --env-file .github/production.env -e .github/push-tag.json
 ```
 
 Example `.github/production.secrets`
