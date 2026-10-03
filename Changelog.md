@@ -9,6 +9,24 @@ Each version is listed in reverse chronological order, highlighting key changes:
 
 ***
 
+## [Version 2.2.4](https://www.nuget.org/packages/Teracat.Deve/2.2.4) (September 23, 2026)
+- **[Added]** Directory.Build.props to the Tests directory.
+- **[Added]** Directory.Packages.props to centrally manage package versions.
+- **[Added]** Template tests excluded from the generated template.
+- **[Added]** OTEL collector to Helm.
+- **[Added]** Created new github workflow to test template actions.
+- **[Added]** Add global.json for test runner configuration.
+- **[Changed]** Migrate Zipkin integration to OTLP.
+- **[Changed]** Segregate IRepository into IRepositoryRead and IRepositoryWrite.
+- **[Changed]** Update several packages to their latest versions.
+- **[Changed]** Increase Zipkin resources in AKS.
+- **[Changed]** Rename Log4net to Log4Net to prevent naming issues.
+- **[Changed]** Change in github workflow to install maui workload instead of android.
+- **[Changed]** Enrich Redis instrumentation to display traces in Zipkin when used by the API service.
+- **[Fixed]** Fix cert-manager helm chart and upgrade its version to 1.20.2.
+- **[Fixed]** Fix api port in prometheus.prod.yml.
+- **[Fixed]** Use the configured scrape endpoint for Prometheus.
+
 ## [Version 2.2.3](https://www.nuget.org/packages/Teracat.Deve/2.2.3) (March 26, 2026)
 - **[Changed]** Refactor logger to use dependency injection instead of static methods.
 - **[Fixed]** Fix issues with Options configuration in sample Service and Console clients.
@@ -63,6 +81,24 @@ Each version is listed in reverse chronological order, highlighting key changes:
 
 <br><br>
 ***
+
+## [Version 2.1.4](https://www.nuget.org/packages/Teracat.Deve/2.1.4) (September 23, 2026)
+- **[Added]** Directory.Build.props to the Tests directory.
+- **[Added]** Directory.Packages.props to centrally manage package versions.
+- **[Added]** Template tests excluded from the generated template.
+- **[Added]** OTEL collector to Helm.
+- **[Added]** Created new github workflow to test template actions.
+- **[Added]** Add global.json for test runner configuration.
+- **[Changed]** Migrate Zipkin integration to OTLP.
+- **[Changed]** Segregate IRepository into IRepositoryRead and IRepositoryWrite.
+- **[Changed]** Update several packages to their latest versions.
+- **[Changed]** Increase Zipkin resources in AKS.
+- **[Changed]** Rename Log4net to Log4Net to prevent naming issues.
+- **[Changed]** Change in github workflow to install maui workload instead of android.
+- **[Changed]** Enrich Redis instrumentation to display traces in Zipkin when used by the API service.
+- **[Fixed]** Fix cert-manager helm chart and upgrade its version to 1.20.2.
+- **[Fixed]** Fix api port in prometheus.prod.yml.
+- **[Fixed]** Use the configured scrape endpoint for Prometheus.
 
 ## [Version 2.1.3](https://www.nuget.org/packages/Teracat.Deve/2.1.3) (March 26, 2026)
 - **[Changed]** Refactor logger to use dependency injection instead of static methods.
@@ -145,6 +181,24 @@ Each version is listed in reverse chronological order, highlighting key changes:
 
 <br><br>
 ***
+
+## [Version 2.0.4](https://www.nuget.org/packages/Teracat.Deve/2.0.4) (September 23, 2026)
+- **[Added]** Directory.Build.props to the Tests directory.
+- **[Added]** Directory.Packages.props to centrally manage package versions.
+- **[Added]** Template tests excluded from the generated template.
+- **[Added]** OTEL collector to Helm.
+- **[Added]** Created new github workflow to test template actions.
+- **[Added]** Add global.json for test runner configuration.
+- **[Changed]** Migrate Zipkin integration to OTLP.
+- **[Changed]** Segregate IRepository into IRepositoryRead and IRepositoryWrite.
+- **[Changed]** Update several packages to their latest versions.
+- **[Changed]** Increase Zipkin resources in AKS.
+- **[Changed]** Rename Log4net to Log4Net to prevent naming issues.
+- **[Changed]** Change in github workflow to install maui workload instead of android.
+- **[Changed]** Enrich Redis instrumentation to display traces in Zipkin when used by the API service.
+- **[Fixed]** Fix cert-manager helm chart and upgrade its version to 1.20.2.
+- **[Fixed]** Fix api port in prometheus.prod.yml.
+- **[Fixed]** Use the configured scrape endpoint for Prometheus.
 
 ## [Version 2.0.3](https://www.nuget.org/packages/Teracat.Deve/2.0.3) (March 26, 2026)
 - **[Changed]** Refactor logger to use dependency injection instead of static methods.
